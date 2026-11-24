@@ -39,7 +39,7 @@ const AFTER_SCHEMA_1 = ["sentence-builder", "conditionals"];
 const ALL_IDS = ACTIVITY_REGISTRY.map((entry) => entry.id).filter((id) => !AFTER_SCHEMA_1.includes(id));
 const REINSTATED_KEY = "spanish-quiz-reinstated-v1";
 /** The fixture after every step: the Board replaces the "show on main screen" choices (schema 2), and the
- * notebook stores rule keys instead of labels (schema 3, decision 0015). */
+ * notebook stores rule keys instead of labels (schema 3, decision 0017). */
 const upgradedFixture = () => {
   const rest = { ...FIXTURE };
   delete rest[REINSTATED_KEY];

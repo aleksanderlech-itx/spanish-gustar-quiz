@@ -92,6 +92,9 @@ content. Each links to the record that explains it.
 20. Conditionals owns every si clause with the imperfect or pluperfect
     subjunctive. Other subjunctive activities do not use si clauses or como si,
     and never share its chip prefix. See [0015](0015-conditionals-own-si-clauses.md).
+21. Store a group, or any value a learner's browser keeps, by a fixed key,
+    never by the text shown; the label lives in config. See
+    [0017](0017-group-keys-not-labels.md).
 
 ## Index
 
@@ -113,3 +116,4 @@ content. Each links to the record that explains it.
 | [0014](0014-one-shared-footer.md) | One footer, shared by every page | Accepted | 2026-11-23 |
 | [0015](0015-conditionals-own-si-clauses.md) | Conditionals: one activity owns every si clause | Accepted | 2026-11-28 |
 | [0016](0016-flashcards-number-of-words.md) | Flashcards: chosen number of words sets the round and the daily goal | Accepted | 2026-12-05 |
+| [0017](0017-group-keys-not-labels.md) | Groups are stored by key, never by the text on screen | Accepted | 2026-11-24 |

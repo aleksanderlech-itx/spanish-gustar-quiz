@@ -65,7 +65,7 @@ test("every quiz declares a rule label it owns, a chart and an icon", () => {
 const { ruleFromSchema2Label } = await import("../app/schema-2-labels.ts");
 const KEY = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-test("every group and rule key is a fixed slug, and each has a label (decision 0015)", () => {
+test("every group and rule key is a fixed slug, and each has a label (decision 0017)", () => {
   for (const id of registry.QUIZ_IDS) {
     for (const key of registry.groupKeys(id)) {
       assert.match(key, KEY, `${id}: group key ${key}`);

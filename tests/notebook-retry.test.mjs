@@ -97,7 +97,7 @@ test("with no sentence explanation and a skipped answer, only the rule is shown"
   assert.equal(explanation.sentence, null);
 });
 
-test("a rule= link made before schema 3 names a label; it still opens that rule (decision 0015)", async () => {
+test("a rule= link made before schema 3 names a label; it still opens that rule (decision 0017)", async () => {
   const { ruleKeyFromParam } = await import("../app/notebook-retry.ts");
   assert.equal(ruleKeyFromParam("saber-conocer", "Saber vs conocer: past meaning"), "past-meaning");
   assert.equal(ruleKeyFromParam("saber-conocer", "past-meaning"), "past-meaning");

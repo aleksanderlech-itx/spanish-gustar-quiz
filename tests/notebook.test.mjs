@@ -67,7 +67,7 @@ test("v1 entries migrate to rule entries with rule keys, without losing any or t
   assert.equal(entries.find((entry) => entry.id === "rule:Preterite").quizId, "preterite-imperfect");
 });
 
-test("every schema 2 rule label maps to its activity and rule key (decision 0015)", () => {
+test("every schema 2 rule label maps to its activity and rule key (decision 0017)", () => {
   const cases = {
     "Ser vs estar": ["ser-estar", "ser-estar"],
     "Por vs para": ["por-para", "por-para"],

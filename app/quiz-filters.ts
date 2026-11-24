@@ -5,7 +5,7 @@ export const DEFAULT_FILTERS: QuizFilters = { level: "all", verb: "all" };
 
 /**
  * Reuses each quiz's existing filterKey and {level, verb} shape from before the redesign. `verb` holds a
- * group key (decision 0015); one that is not in `groups` (a group since removed) reads as "all".
+ * group key (decision 0017); one that is not in `groups` (a group since removed) reads as "all".
  */
 export const readQuizFilters = (filterKey: string, groups: readonly string[]): QuizFilters => {
   if (typeof window === "undefined") return DEFAULT_FILTERS;

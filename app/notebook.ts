@@ -15,7 +15,7 @@ export type NotebookEntry = {
   kind: "question" | "rule";
   /** The Activity the entry belongs to (named quizId in stored data, so it never changes). */
   quizId: ProgressActivityId;
-  /** The rule key (decision 0015): the grammar point's group key, fixed for good. `ruleLabel` gives its text. */
+  /** The rule key (decision 0017): the grammar point's group key, fixed for good. `ruleLabel` gives its text. */
   rule: string;
   questionId?: number;
   /** The most recent wrong answer given in a regular round. */
@@ -84,7 +84,7 @@ export const parseNotebook = (raw: string | null): Record<string, NotebookEntry>
 };
 
 /**
- * Schema 2 to 3 (decision 0015): the stored notebook in whatever shape it is, with every rule label
+ * Schema 2 to 3 (decision 0017): the stored notebook in whatever shape it is, with every rule label
  * turned into its rule key. A rule that is already a key is left alone, so running it twice is harmless.
  */
 export const upgradeNotebookToRuleKeys = (stored: unknown): StoredNotebook => {

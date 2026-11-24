@@ -75,7 +75,7 @@ export const retryExplanation = (quizId: QuizId, question: Question, answer: str
 };
 
 /** The rule key a `rule=` link names. Links made before schema 3 carry the rule's label instead, which maps
- * through the frozen schema 2 labels (decision 0015). */
+ * through the frozen schema 2 labels (decision 0017). */
 export const ruleKeyFromParam = (activityId: ProgressActivityId, param: string | null): string | null => {
   if (!param) return null;
   const fromLabel = ruleFromSchema2Label(param);

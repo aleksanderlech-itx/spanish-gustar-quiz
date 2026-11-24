@@ -28,7 +28,7 @@ test("readQuizFilters recovers from corrupt stored JSON", () => {
   assert.deepEqual(readQuizFilters("corrupt-key", []), DEFAULT_FILTERS);
 });
 
-test("a stored filter naming a group that no longer exists reads as all (decision 0015)", () => {
+test("a stored filter naming a group that no longer exists reads as all (decision 0017)", () => {
   writeQuizFilters("present-perfect-quiz-filters-v1", { level: "basic", verb: "haber not tener" });
   assert.deepEqual(readQuizFilters("present-perfect-quiz-filters-v1", ["haber-not-tener"]), { level: "basic", verb: "all" });
 });

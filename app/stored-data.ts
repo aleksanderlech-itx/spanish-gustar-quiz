@@ -46,7 +46,7 @@ const STEPS: Record<number, (data: StoreSnapshot) => StoreSnapshot> = {
     const board = boardFromSchema1(data, new Date());
     return board ? { ...rest, [BOARD_KEY]: board } : rest;
   },
-  /** 2 to 3: groups are stored by key, not by the text on screen (decision 0015). Saved filters and notebook
+  /** 2 to 3: groups are stored by key, not by the text on screen (decision 0017). Saved filters and notebook
    * rules turn their schema 2 labels into keys, read from the frozen copy in `schema-2-labels.ts`. */
   2: (data) => {
     const next = { ...data };

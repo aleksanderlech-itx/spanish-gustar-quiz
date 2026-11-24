@@ -2,7 +2,7 @@ import type { ProgressActivityId } from "./activity-registry.ts";
 
 /**
  * Until schema 3, learners' browsers stored group and notebook rule *labels*, the text shown on screen
- * (decision 0015). This is a frozen copy of those labels and the key each one became. Only the schema 2
+ * (decision 0017). This is a frozen copy of those labels and the key each one became. Only the schema 2
  * to 3 upgrade, v1 notebook entries and old `rule=` links read it. Never edit it: later label changes
  * go in the quiz config, and keys never change.
  */

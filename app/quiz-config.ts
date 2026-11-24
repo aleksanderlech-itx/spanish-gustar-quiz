@@ -69,11 +69,11 @@ type QuizConfigEntry = {
   /** Name of the reference chart linked from the topic page and the round's
    * "Stuck?" button. Defaults to "Verb conjugation chart". */
   chartLabel?: string;
-  /** What a learner sees for each group key, where it differs from the key (decision 0015). Keys are stored in
+  /** What a learner sees for each group key, where it differs from the key (decision 0017). Keys are stored in
    * learners' browsers and never change; a label can change freely. */
   groupLabels?: Record<string, string>;
   /** The mistake notebook's key for the grammar point a missed question exercises: stored in learners'
-   * browsers, so a key never changes (decision 0015). Usually the question's group. */
+   * browsers, so a key never changes (decision 0017). Usually the question's group. */
   ruleKey: (question: Question) => string;
   /** The text shown for a rule key: the notebook chip and the mistakes activity's title. */
   ruleLabel: (ruleKey: string) => string;
