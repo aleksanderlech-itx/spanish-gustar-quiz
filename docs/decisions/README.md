@@ -112,3 +112,4 @@ content. Each links to the record that explains it.
 | [0013](0013-sentence-builder.md) | Sentence Builder: one Activity, every Token in the answer, right or wrong as a whole | Accepted | 2026-11-23 |
 | [0014](0014-one-shared-footer.md) | One footer, shared by every page | Accepted | 2026-11-23 |
 | [0015](0015-conditionals-own-si-clauses.md) | Conditionals: one activity owns every si clause | Accepted | 2026-11-28 |
+| [0016](0016-flashcards-number-of-words.md) | Flashcards: chosen number of words sets the round and the daily goal | Accepted | 2026-12-05 |
