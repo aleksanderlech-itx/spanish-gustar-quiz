@@ -190,6 +190,7 @@ Conditionals starts on the shelf for existing users and is not part of the start
 | 6.2a | T | Choose 5, 10 and 20 under Number of words, then reload | Default is 20. The round restarts with up to that many cards. Difficulty and number of words are kept after the reload |
 | 6.3 | T | Reload | Progress and box counts persist |
 | 6.4 | T | Finish today's flashcard round | Flashcards count toward the daily goal and streak like any other activity |
+| 6.4a | T | Choose 5 under Number of words, review 5 cards, open the board. Then choose 10 | With 5 the flashcards daily gauge reads 5 of 5 and is done. With 10 it reads 5 of 10 and is not done |
 | 6.5 | T | Read 10 example sentences | Short, neutral standard Spanish. No regional forms unless it is the point |
 
 ## 7. Backup, restore, reset

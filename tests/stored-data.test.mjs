@@ -212,6 +212,14 @@ test("the flashcard key names match the ones flashcards.tsx writes", () => {
   assert.match(source, /ROUND_SIZE_STORAGE_KEY = "spanish-flashcards-round-size-v1"/);
 });
 
+test("the board's daily flashcard goal follows the chosen number of words", () => {
+  const selector = readFileSync(new URL("../app/quiz-selector.tsx", import.meta.url), "utf8");
+  assert.match(selector, /readStoredRoundSize as readFlashcardRoundSize/);
+  assert.match(selector, /roundLength: roundSize,/);
+  assert.match(selector, /done: reviewedToday >= roundSize,/);
+  assert.doesNotMatch(selector, /FLASHCARDS_ROUND_SIZE/);
+});
+
 test("the root layout runs the page-load upgrade", () => {
   const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
   assert.match(layout, /<StoredDataUpgrade \/>/);

@@ -24,11 +24,11 @@ const STORAGE_KEY = "spanish-flashcards-leitner-v2";
 const LEGACY_STORAGE_KEY = "spanish-flashcards-progress-v1";
 const DIFFICULTY_STORAGE_KEY = "spanish-flashcards-difficulty-v1";
 const ROUND_SIZE_STORAGE_KEY = "spanish-flashcards-round-size-v1";
-/** The default round size, and the daily flashcard goal on the board. */
+/** The default round size. The board's daily flashcard goal follows the chosen size. */
 export const ROUND_SIZE = 20;
 const ROUND_SIZE_OPTIONS = [5, 10, 20];
 
-const readStoredRoundSize = (): number => {
+export const readStoredRoundSize = (): number => {
   if (typeof window === "undefined") return ROUND_SIZE;
   const saved = Number(appStorage.getItem(ROUND_SIZE_STORAGE_KEY));
   return ROUND_SIZE_OPTIONS.includes(saved) ? saved : ROUND_SIZE;
