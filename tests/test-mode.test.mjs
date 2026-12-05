@@ -50,6 +50,7 @@ const REAL_SEED = {
   "gustar-quiz-progress-v1": JSON.stringify([{ date: "2026-10-01T08:00:00.000Z", score: 5, percent: 100, questionIds: [9], answers: [], missedIds: [], mode: "regular" }]),
   "spanish-quiz-notebook-v1": JSON.stringify({ Imperfect: { rule: "Imperfect", count: 2, lastMissedAt: "2026-10-02T08:00:00.000Z" } }),
   "spanish-flashcards-leitner-v2": JSON.stringify({ ser: { box: 2, attempts: 1, correct: 1, updatedAt: "2026-10-03T08:00:00.000Z", nextReviewAt: "2026-10-04T08:00:00.000Z" } }),
+  "spanish-flashcards-round-size-v1": "10",
   "spanish-quiz-theme": "dark",
 };
 

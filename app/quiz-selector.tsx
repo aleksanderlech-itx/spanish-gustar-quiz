@@ -14,7 +14,7 @@ import { TUTORIAL_OFFERED_KEY } from "./tutorials";
 import SuggestionDialog, { type SuggestionContent } from "./suggestion-dialog";
 import WelcomeDialog from "./welcome-dialog";
 import { isCompletionUnearned, type QuizResult } from "./quiz-logic";
-import { ROUND_SIZE as FLASHCARDS_ROUND_SIZE, MAX_BOX as MAX_FLASHCARD_BOX } from "./flashcards";
+import { readStoredRoundSize as readFlashcardRoundSize, MAX_BOX as MAX_FLASHCARD_BOX } from "./flashcards";
 import Drawer from "./drawer";
 import TutorialModal from "./tutorial-modal";
 import DayCompleteDialog from "./day-complete-dialog";
@@ -89,8 +89,8 @@ const boardItem = (entry: ActivityRegistryEntry, progress: QuizProgress, daily: 
 /**
  * Flashcards has no round history to read back (each card writes only its current
  * Leitner box, not a per-day log), so the daily gauge is a proxy: cards reviewed today
- * (right or wrong, the Leitner box mechanics stay untouched) against the fixed
- * session size, capped at 100%.
+ * (right or wrong, the Leitner box mechanics stay untouched) against the number of
+ * words the user chose for a round (5, 10 or 20), capped at 100%.
  */
 const readFlashcardProgress = (): { progress: Omit<BoardTileProgress, "id">; daily: DailyRoundProgress } => {
   try {
@@ -108,11 +108,12 @@ const readFlashcardProgress = (): { progress: Omit<BoardTileProgress, "id">; dai
 
     const today = dayKey(new Date());
     const reviewedToday = entries.filter((item) => item.updatedAt && dayKey(new Date(item.updatedAt)) === today).length;
+    const roundSize = readFlashcardRoundSize();
     const daily: DailyRoundProgress = {
       correct: reviewedToday,
-      roundLength: FLASHCARDS_ROUND_SIZE,
-      percent: Math.min(100, Math.round((reviewedToday / FLASHCARDS_ROUND_SIZE) * 100)),
-      done: reviewedToday >= FLASHCARDS_ROUND_SIZE,
+      roundLength: roundSize,
+      percent: Math.min(100, Math.round((reviewedToday / roundSize) * 100)),
+      done: reviewedToday >= roundSize,
     };
 
     return {

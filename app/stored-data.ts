@@ -22,6 +22,7 @@ export const SCHEMA_VERSION_KEY = "spanish-quiz-schema-version";
 export const FLASHCARD_PROGRESS_KEY = "spanish-flashcards-leitner-v2";
 export const FLASHCARD_LEGACY_KEY = "spanish-flashcards-progress-v1";
 export const FLASHCARD_DIFFICULTY_KEY = "spanish-flashcards-difficulty-v1";
+export const FLASHCARD_ROUND_SIZE_KEY = "spanish-flashcards-round-size-v1";
 
 const [STREAK_KEY, FLASHCARD_DAYS_KEY, COMPLETED_DAYS_KEY, STREAK_COUNTER_KEY] = STREAK_STORAGE_KEYS;
 const [COMPLETION_KEY, REINSTATED_KEY] = QUIZ_COMPLETION_STORAGE_KEYS;
@@ -83,6 +84,7 @@ const GUARDS = {
   notebook: (value: unknown) => isObject(value) && (isObject(value.entries) || Object.values(value).every(isObject)),
   settings: isObject,
   difficulty: (value: unknown) => value === "all" || value === "easy" || value === "medium" || value === "hard",
+  roundSize: (value: unknown) => value === "5" || value === "10" || value === "20",
 };
 
 
@@ -96,6 +98,7 @@ export const BACKUP_KEYS: readonly KeySpec[] = [
   { key: topicSettingsKey(SENTENCE_BUILDER_ID), format: "json", guard: GUARDS.settings },
   { key: FLASHCARD_PROGRESS_KEY, format: "json", guard: GUARDS.flashcards },
   { key: FLASHCARD_DIFFICULTY_KEY, format: "text", guard: GUARDS.difficulty },
+  { key: FLASHCARD_ROUND_SIZE_KEY, format: "text", guard: GUARDS.roundSize },
   { key: STREAK_KEY, format: "json", guard: GUARDS.dayLists },
   { key: FLASHCARD_DAYS_KEY, format: "json", guard: GUARDS.days },
   { key: COMPLETED_DAYS_KEY, format: "json", guard: GUARDS.dayLists },

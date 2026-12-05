@@ -124,7 +124,7 @@ export default function HowToUsePage() {
         <div className={styles.sectionBody}>
           <h2>How to use Spanish Verb Flashcards</h2>
           <p>Flashcards use the Leitner system: cards you remember return less often, while cards you miss come back quickly.</p>
-          <p>Choose <UiLabel>All</UiLabel>, <UiLabel>Easy</UiLabel>, <UiLabel>Medium</UiLabel>, or <UiLabel>Hard</UiLabel> to filter the deck. A session has up to 20 cards, with due cards shown before new ones.</p>
+          <p>Choose <UiLabel>All</UiLabel>, <UiLabel>Easy</UiLabel>, <UiLabel>Medium</UiLabel>, or <UiLabel>Hard</UiLabel> under Difficulty to filter the deck, and 5, 10, or 20 under Number of words. A session has up to that many cards (20 unless you change it), with due cards shown before new ones. Your daily flashcard goal on the board is the same number of cards.</p>
           <ol>
             <li>Read the Spanish verb and think of its English meaning.</li>
             <li>Select <UiLabel>Reveal</UiLabel>, or tap the card, to see the answer and example sentence.</li>
