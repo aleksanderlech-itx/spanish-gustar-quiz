@@ -61,6 +61,7 @@ test("the fixture covers every key a backup carries that today's app writes", ()
   for (const { key } of BACKUP_KEYS) {
     if (key === BOARD_KEY) continue; // schema 2: not in a schema 1 device
     if (key.startsWith("sentence-builder-")) continue; // Sentence Builder came after schema 1 (decision 0013)
+    if (key === "spanish-flashcards-round-size-v1") continue; // round size came after schema 1
     if (/-quiz-progress-v1$|-quiz-filters-v1$|-topic-settings-v1$/.test(key)) continue;
     assert.ok(stored.has(key), `fixture is missing ${key}`);
   }
@@ -208,6 +209,7 @@ test("the flashcard key names match the ones flashcards.tsx writes", () => {
   assert.match(source, new RegExp(`STORAGE_KEY = "${FLASHCARD_PROGRESS_KEY}"`));
   assert.match(source, new RegExp(`LEGACY_STORAGE_KEY = "${FLASHCARD_LEGACY_KEY}"`));
   assert.match(source, new RegExp(`DIFFICULTY_STORAGE_KEY = "${FLASHCARD_DIFFICULTY_KEY}"`));
+  assert.match(source, /ROUND_SIZE_STORAGE_KEY = "spanish-flashcards-round-size-v1"/);
 });
 
 test("the root layout runs the page-load upgrade", () => {

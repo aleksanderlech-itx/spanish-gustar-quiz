@@ -187,6 +187,7 @@ Conditionals starts on the shelf for existing users and is not part of the start
 |---|------|------|----------|
 | 6.1 | T | Start a flashcard round, reveal a card, press Got it and the other recall buttons | Card records the answer. Boxes run from 1 to 4. Due copy reads "due now", "due in 1 day", "due in 3 days" or "due in 7 days" |
 | 6.2 | T | Use the difficulty filters | Each filter changes the pool without errors |
+| 6.2a | T | Choose 5, 10 and 20 under Number of words, then reload | Default is 20. The round restarts with up to that many cards. Difficulty and number of words are kept after the reload |
 | 6.3 | T | Reload | Progress and box counts persist |
 | 6.4 | T | Finish today's flashcard round | Flashcards count toward the daily goal and streak like any other activity |
 | 6.5 | T | Read 10 example sentences | Short, neutral standard Spanish. No regional forms unless it is the point |
@@ -196,8 +197,8 @@ Conditionals starts on the shelf for existing users and is not part of the start
 | # | Mode | Step | Expected |
 |---|------|------|----------|
 | 7.1 | N | Menu > Backup & restore > Download backup | File `spanish-quiz-studio-backup.json` downloads |
-| 7.2 | N | Settings > Reset all progress, confirm | Prompt reads "Delete all progress and settings on this device?" Board, streak, notebook, flashcards, history, quiz settings (round length, answer mode, filters) and flashcard difficulty are cleared. Flashcard progress does not come back after a reload |
-| 7.3 | N | Import backup with the file from 7.1. First cancel the prompt, then import again and confirm | Prompt reads "This replaces the progress on this device." Cancel changes nothing. Confirm restores streak, completed days, flashcards, notebook, topic settings, filters, flashcard difficulty, history and completions, matching the values you noted |
+| 7.2 | N | Settings > Reset all progress, confirm | Prompt reads "Delete all progress and settings on this device?" Board, streak, notebook, flashcards, history, quiz settings (round length, answer mode, filters), flashcard difficulty and number of words are cleared. Flashcard progress does not come back after a reload |
+| 7.3 | N | Import backup with the file from 7.1. First cancel the prompt, then import again and confirm | Prompt reads "This replaces the progress on this device." Cancel changes nothing. Confirm restores streak, completed days, flashcards, notebook, topic settings, filters, flashcard difficulty, flashcard number of words, history and completions, matching the values you noted |
 | 7.4 | N | Import a non-JSON file, a JSON file from another source, and a backup with one value edited to the wrong type (for example a quiz history set to `{}`) | Each shows "This backup file is damaged or not a Spanish Quizzes backup. Nothing was changed." No existing data changes, no crash |
 | 7.5 | N | Edit a backup file's `version` to `99` and import it | Shows "This file is from a newer version of Spanish Quizzes. Reload the page to update, then try again." Nothing changes |
 | 7.6 | N | Make progress in a quiz that is not in an older backup file, then import that file and confirm | The newer quiz's progress is cleared: the device matches the backup exactly, not a mix |
