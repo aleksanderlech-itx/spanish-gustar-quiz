@@ -30,7 +30,6 @@
 }
 
 html {
-  background: var(--paper);
   overflow-x: hidden;
 }
 
@@ -38,12 +37,6 @@ body {
   margin: 0;
   overflow-x: hidden;
   color: var(--ink);
-  background:
-    linear-gradient(90deg, rgba(29, 92, 115, .07) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(191, 213, 47, .1) 1px, transparent 1px),
-    var(--paper);
-  background-size: 24px 24px;
-  font-family: var(--font-body);
   font-size: 16px;
   letter-spacing: 0;
 }
@@ -80,22 +73,14 @@ summary:focus-visible {
 
 .flashcard-stage {
   position: relative;
-  display: grid;
-  gap: 14px;
 }
 
 .flashcard {
-  display: grid;
-  min-height: 360px;
   width: 100%;
   place-content: center;
   gap: 20px;
-  padding: 36px 28px;
   border: 2px solid color-mix(in srgb, var(--primary) 42%, var(--line));
-  border-radius: var(--radius);
   color: var(--ink);
-  background: var(--quiz-surface);
-  box-shadow: var(--shadow);
   text-align: center;
 }
 
@@ -111,14 +96,10 @@ summary:focus-visible {
 
 .flashcard-again {
   border: 1px solid var(--danger);
-  color: #d1273d;
-  background: var(--danger-soft);
 }
 
 .flashcard-known {
   border: 1px solid color-mix(in srgb, var(--success) 64%, var(--line));
-  color: #1a9c4a;
-  background: var(--success-soft);
 }
 
 .flashcard-complete .primary {
@@ -183,9 +164,7 @@ summary:focus-visible {
   margin: 12px 0 16px;
   padding: 13px 15px;
   border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
-  border-radius: var(--radius);
   color: var(--muted);
-  background: var(--panel);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -208,9 +187,7 @@ summary:focus-visible {
 }
 
 .app-shell {
-  width: min(100% - 32px, 1160px);
   margin: 0 auto;
-  padding: 18px 0 32px;
 }
 
 /* Every current .app-shell screen (results, topic detail, verb chart, the
@@ -232,13 +209,7 @@ summary:focus-visible {
 }
 
 .brand-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--line));
-  border-radius: var(--radius);
-  background: var(--primary-soft);
   color: var(--primary-dark);
   font-size: 13px;
   font-weight: 700;
@@ -252,14 +223,7 @@ p {
 }
 
 .mode-switch {
-  display: inline-grid;
-  width: 42px;
-  min-height: 42px;
   border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--surface);
-  color: var(--ink);
-  place-items: center;
 }
 
 .mode-switch {
@@ -287,7 +251,6 @@ p {
 h1 {
   margin-bottom: 0;
   font-size: clamp(18px, 4.3vw, 24px);
-  font-weight: 700;
   line-height: 1.15;
 }
 
@@ -298,11 +261,7 @@ h1 em {
 
 .progress {
   width: 100%;
-  height: 8px;
   margin-top: 8px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--line) 62%, transparent);
 }
 
 .progress span {
@@ -313,25 +272,15 @@ h1 em {
   transition: width .3s ease;
 }
 
-.filters,
-.stats {
-  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
-  border-radius: var(--radius);
-  background: var(--panel);
-}
-
 .filters {
-  margin-bottom: 16px;
   overflow: hidden;
 }
 
 .filters summary {
-  min-height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 16px;
   cursor: pointer;
   color: var(--ink);
   list-style: none;
@@ -349,8 +298,6 @@ h1 em {
   place-items: center;
   flex: 0 0 auto;
   border-radius: 50%;
-  color: var(--primary-dark);
-  background: var(--primary-soft);
   font-size: 20px;
   font-weight: 700;
 }
@@ -380,7 +327,6 @@ h1 em {
   min-height: 44px;
   padding: 0 34px 0 12px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
   color: var(--ink);
   background: var(--surface);
   font-weight: 700;
@@ -388,14 +334,10 @@ h1 em {
 
 .completion-card {
   margin-top: 18px;
-  border-radius: var(--radius);
 }
 
 .completion-card {
-  padding: 24px;
   text-align: center;
-  background: var(--success-soft);
-  border: 1px solid color-mix(in srgb, var(--success) 46%, var(--line));
 }
 
 .completion-card h2 {
@@ -414,27 +356,13 @@ h1 em {
   margin-top: 18px;
 }
 
-.questions {
-  padding: 0 14px 14px;
-}
-
 .number {
   display: grid;
   width: 34px;
   height: 34px;
   place-items: center;
   border-radius: 999px;
-  color: var(--primary-dark);
-  background: var(--primary-soft);
   font-weight: 700;
-}
-
-.feedback {
-  width: 100%;
-  margin: 4px 0 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--success);
 }
 
 .wrong .feedback {
@@ -446,10 +374,8 @@ h1 em {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
   padding: 0 16px;
   border: 0;
-  border-radius: var(--radius);
   font-weight: 700;
   transition: background .14s, transform .14s, opacity .14s;
 }
@@ -458,17 +384,6 @@ h1 em {
 .secondary:disabled {
   cursor: not-allowed;
   opacity: .42;
-}
-
-.primary {
-  color: white;
-  background: var(--primary);
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--primary) 24%, transparent);
-}
-
-.primary:hover:not(:disabled) {
-  background: var(--primary-dark);
-  transform: translateY(-1px);
 }
 
 .secondary {
@@ -489,11 +404,6 @@ h1 em {
   color: var(--primary-dark);
 }
 
-.stats {
-  margin-top: 16px;
-  padding: 16px;
-}
-
 .stats h2 {
   margin: 0;
   color: var(--ink);
@@ -509,9 +419,7 @@ h1 em {
 
 .insights > div {
   padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 46%, transparent);
 }
 
 .insights strong,
@@ -528,8 +436,6 @@ h1 em {
 footer {
   padding: 28px 0 0;
   text-align: center;
-  color: var(--muted);
-  font-size: 12px;
 }
 
 .sr-only {

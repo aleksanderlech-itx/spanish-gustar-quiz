@@ -120,11 +120,7 @@ body {
 }
 
 .primary {
-  background: var(--primary);
   border: 1px solid var(--border-ink);
-  box-shadow: none;
-  color: var(--primary-ink);
-  border-color: var(--primary);
 }
 
 .primary:hover:not(:disabled),
@@ -240,7 +236,6 @@ body {
 .flashcard-shell {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
   min-height: 100dvh;
   margin: 0 auto;
   /* Same vertical rhythm as .app-shell/.quiz-library. */
@@ -266,12 +261,9 @@ body {
 .flashcard {
   flex: 1;
   border: 1px solid var(--border-ink);
-  border-radius: 18px 26px 14px 26px;
   box-shadow: var(--hard-shadow);
   display: flex;
   flex-direction: column;
-  border-color: var(--line);
-  min-height: 320px;
 }
 
 .flashcard-inner {
@@ -294,10 +286,6 @@ body {
 .flashcard-known {
   border: 1px solid var(--border-ink);
   border-radius: 10px;
-  box-shadow: var(--hard-shadow);
-  gap: 8px;
-  padding: 12px;
-  box-shadow: none;
 }
 
 .flashcard-again {
@@ -1378,7 +1366,6 @@ body {
 .round-translation {
   margin: 8px 0 0;
   color: var(--muted);
-  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -1472,12 +1459,6 @@ body {
   flex: none;
   gap: 10px;
   padding: 14px 18px;
-  border-top: 1px solid var(--line);
-  background: var(--paper);
-  flex-wrap: wrap;
-  padding-left: 0;
-  padding-right: 0;
-  margin-top: auto;
 }
 
 .round-skip {

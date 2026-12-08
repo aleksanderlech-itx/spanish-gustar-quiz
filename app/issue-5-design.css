@@ -1,43 +1,20 @@
-html,
-body {
-  background: var(--paper);
-  background-image: none;
-}
-
-.app-shell {
-  width: min(100% - 28px, 720px);
-  padding: 18px 0 36px;
-}
-
 .filters,
 .completion-card,
 .stats {
-  background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: none;
-}
-
-.brand-mark {
-  border-radius: 10px;
 }
 
 .progress {
   overflow: hidden;
-  height: 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--line) 72%, var(--surface));
 }
 
 .progress > span {
   display: block;
   height: 100%;
-  border-radius: inherit;
-  background: var(--primary);
 }
 
 .filters {
   margin-bottom: 12px;
-  border-radius: 14px;
 }
 
 .filters summary {
@@ -65,12 +42,10 @@ body {
 .completion-card {
   padding: 18px;
   margin-bottom: 12px;
-  border-radius: 16px;
 }
 
 .stats {
   margin-top: 14px;
-  border-radius: 16px;
 }
 
 .stats {
