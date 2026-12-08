@@ -38,8 +38,32 @@
 }
 
 .completion-card {
+  border: 1px solid var(--line);
+}
+
+.completion-card {
   padding: 18px;
   margin-bottom: 12px;
+}
+
+/* Editorial Boutique: final visual owner. Keep behavior in earlier rules. */
+
+.completion-card {
+  border: 1px solid var(--border-ink);
+  box-shadow: none;
+}
+
+.completion-card {
+  background: var(--paper-white);
+  border-color: var(--line);
+}
+
+.completion-card {
+  border-radius: 18px 26px 14px 26px;
+}
+
+@media (max-width: 380px) {
+  .round-question-card { padding: 16px; }
 }
 
 .round-length-picker {

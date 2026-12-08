@@ -67,7 +67,7 @@ test("editorial design uses approved light tokens and semantic surfaces", async 
   assert.match(css, /--border-ink:\s*#807366/);
   assert.match(css, /--hard-shadow:\s*var\(--shadow\)/);
   assert.match(flashcardCss, /\.flashcard-term-row strong\s*\{[\s\S]*font-size:\s*48px/);
-  for (const file of ["base", "tokens", "buttons", "cards", "board", "topic", "round", "results", "flashcards", "verb-chart", "drawer", "dialogs"]) {
+  for (const file of ["base", "tokens", "buttons", "board", "topic", "round", "results", "flashcards", "verb-chart", "drawer", "dialogs"]) {
     assert.doesNotMatch(await readFile(new URL(`../app/${file}.css`, import.meta.url), "utf8"), /background(?:-image)?:\s*linear-gradient/, file);
   }
 });

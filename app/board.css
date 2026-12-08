@@ -718,6 +718,7 @@ body.quiz-library-open .loading {
 
 @media (max-width: 380px) {
   .board-title { font-size: 18px; }
+  .board-tile { padding: 16px; }
 }
 
 /* Drawer: see design handoff README "Drawer". */

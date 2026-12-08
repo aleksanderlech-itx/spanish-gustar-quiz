@@ -4,7 +4,6 @@ import { cookies, headers } from "next/headers";
 import "./base.css";
 import "./tokens.css";
 import "./buttons.css";
-import "./cards.css";
 import "./board.css";
 import "./topic.css";
 import "./round.css";

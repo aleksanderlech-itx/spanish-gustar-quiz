@@ -122,11 +122,33 @@
 }
 
 .stats {
+  border: 1px solid var(--line);
+}
+
+.stats {
   margin-top: 14px;
 }
 
 .stats {
   padding: 18px;
+}
+
+.stats,
+.leitner-note {
+  border: 1px solid var(--border-ink);
+  box-shadow: none;
+}
+
+.stats,
+.leitner-note,
+.flashcard {
+  background: var(--paper-white);
+  border-color: var(--line);
+}
+
+.stats,
+.leitner-note {
+  border-radius: 18px 26px 14px 26px;
 }
 
 /* Flashcard content grows naturally, including examples and Leitner progress. */
@@ -201,6 +223,10 @@
 }
 
 .recall-label { font-family: var(--font-body); font-size: 16px; font-weight: 600; }
+
+@media (max-width: 380px) {
+  .flashcard { padding: 16px; }
+}
 
 .flashcard-footer button:disabled { opacity: .5; cursor: not-allowed; }
 
