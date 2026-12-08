@@ -186,15 +186,6 @@
   font-size: 14px;
 }
 
-/* Collapsed Shelf section on the Board. */
-.board-shelf {
-  margin-top: 20px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-}
-
 .board-shelf summary {
   display: flex;
   align-items: center;
@@ -273,7 +264,14 @@
   initial-value: 0deg;
 }
 
+/* Collapsed Shelf section on the Board. */
+
 .board-shelf {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
   position: relative;
   scroll-margin-top: 16px;
 }

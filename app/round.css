@@ -7,9 +7,12 @@
 
 .completion-card {
   margin-top: 18px;
-}
-
-.completion-card {
+  margin-bottom: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px 26px 14px 26px;
+  background: var(--paper-white);
+  box-shadow: none;
   text-align: center;
 }
 
@@ -30,73 +33,23 @@
 }
 
 @media (max-width: 767px) {
-
   .completion-card div {
     align-items: stretch;
     flex-direction: column;
   }
 }
 
-.completion-card {
-  border: 1px solid var(--line);
-}
-
-.completion-card {
-  padding: 18px;
-  margin-bottom: 12px;
-}
-
-/* Editorial Boutique: final visual owner. Keep behavior in earlier rules. */
-
-.completion-card {
-  border: 1px solid var(--border-ink);
-  box-shadow: none;
-}
-
-.completion-card {
-  background: var(--paper-white);
-  border-color: var(--line);
-}
-
-.completion-card {
-  border-radius: 18px 26px 14px 26px;
-}
-
-@media (max-width: 380px) {
-  .round-question-card { padding: 16px; }
-}
-
-.round-length-picker {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.round-length-picker button {
-  min-height: 48px;
-  border: 1px solid var(--border-ink);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.round-length-picker button.active {
-  background: var(--primary-soft);
-}
-
-:root[data-theme="dark"] .round-length-picker button.active {
-  border-color: var(--primary);
-  color: var(--ink);
-}
-
 /* Round screen, Choose mode: see design handoff README "Round: Choose mode". */
 
 @keyframes fadein {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .round-shell {
@@ -117,7 +70,6 @@
 }
 
 @media (max-width: 767px) {
-
 /* Matches .app-shell's/.quiz-library's mobile gutter and top padding (see the
    (max-width: 767px) block above), so the round screen doesn't run edge to edge or
    sit flush against the top of the viewport at a different breakpoint than every
@@ -233,12 +185,6 @@
   color: var(--ink);
 }
 
-.round-translation {
-  margin: 8px 0 0;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
 .round-answer-area {
   display: flex;
   flex: none;
@@ -324,13 +270,6 @@
   line-height: 1.55;
 }
 
-.round-footer {
-  display: flex;
-  flex: none;
-  gap: 10px;
-  padding: 14px 18px;
-}
-
 .round-skip {
   flex: none;
   min-height: 48px;
@@ -377,8 +316,12 @@
 }
 
 @media (max-width: 380px) {
-  .round-sentence { font-size: 28px; }
-  .round-question-card { padding: 16px; }
+  .round-sentence {
+    font-size: 28px;
+  }
+  .round-question-card {
+    padding: 16px;
+  }
 }
 
 /* Round screen, Type mode: see design handoff README "Round: Type mode". */
@@ -448,6 +391,10 @@
 }
 
 .round-footer {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  padding: 14px 18px;
   padding-bottom: calc(14px + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px));
   flex-wrap: wrap;
   padding-left: 0;
@@ -460,6 +407,9 @@
 /* Keep the English prompt comfortably readable without competing with Spanish. */
 
 .round-translation {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
   font-family: var(--font-gloss);
   font-size: 16px;
   font-style: italic;

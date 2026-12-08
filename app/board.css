@@ -10,7 +10,6 @@ body.quiz-library-open .loading {
 }
 
 @media (max-width: 600px) {
-
   .quiz-library {
     width: min(100% - 32px, 1120px);
     padding-top: 22px;
@@ -18,7 +17,6 @@ body.quiz-library-open .loading {
 }
 
 @media (max-width: 767px) {
-
   .quiz-library {
     width: min(100% - 32px, 1120px);
     padding-top: 22px;
@@ -250,7 +248,6 @@ body.quiz-library-open .loading {
 }
 
 @media (max-width: 767px) {
-
 /* Both actions share one row on phones: smaller text and padding so
    "Continue practice" + "Pick another topic" fit from ~360px up. */
   .board-tile-pinned-actions {
@@ -461,7 +458,6 @@ body.quiz-library-open .loading {
 }
 
 @media (min-width: 900px) {
-
 /* Board home, desktop: the mobile board (hamburger + full-bleed streak strip +
  * 2-up tile grid) just stretched wider looked like a phone screen blown up: an
  * unused hamburger, two oversized tiles with mostly empty card, a streak panel
@@ -700,25 +696,55 @@ body.quiz-library-open .loading {
 
 /* Featured learning introduction and live progress share the topic destination. */
 
-.board-feature-intro { margin-bottom: 20px; }
+.board-feature-intro {
+  margin-bottom: 20px;
+}
 
-.board-feature-intro .eyebrow { color: var(--primary); }
+.board-feature-intro .eyebrow {
+  color: var(--primary);
+}
 
-.board-tile .board-feature-intro h2 { margin: 8px 0 12px; font-size: 32px; line-height: 1.15; letter-spacing: -.7px; }
+.board-tile .board-feature-intro h2 {
+  margin: 8px 0 12px;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -.7px;
+}
 
-.board-feature-intro p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.board-feature-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
 
-.board-feature-progress { height: 6px; margin-top: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.board-feature-progress {
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
 
-.board-feature-progress > span { display: block; height: 100%; background: var(--primary); }
+.board-feature-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
 
 @media (min-width: 768px) {
-  .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 380px) {
-  .board-title { font-size: 18px; }
-  .board-tile { padding: 16px; }
+  .board-title {
+    font-size: 18px;
+  }
+  .board-tile {
+    padding: 16px;
+  }
 }
 
 /* Drawer: see design handoff README "Drawer". */
@@ -734,4 +760,10 @@ body.quiz-library-open .loading {
 .hamburger-icon > span {
   height: 2px;
   background: currentColor;
+}
+
+.library-note {
+  margin: 18px 2px 0;
+  color: var(--muted);
+  font-size: 13px;
 }

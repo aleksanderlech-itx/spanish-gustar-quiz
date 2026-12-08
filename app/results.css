@@ -1,4 +1,8 @@
-.results-accuracy { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+.results-accuracy {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
 
 /* Results, mistake notebook, support prompt: see design handoff README "Results". */
 
