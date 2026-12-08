@@ -22,6 +22,9 @@ const SCHEMA_2_GROUP_KEYS: Partial<Record<ProgressActivityId, Record<string, str
     "regular -ando": "regular-ando", "regular -iendo": "regular-iendo", "irregular gerund": "irregular-gerund",
     "pronoun placement": "pronoun-placement", "gerund or infinitive": "gerund-or-infinitive",
   },
+  conditionals: {
+    "real condition": "real-condition", "imperfect subjunctive": "imperfect-subjunctive", "regular conditional": "regular-conditional", "irregular conditional": "irregular-conditional", "past unreal": "past-unreal", "polite conditional": "polite-conditional",
+  },
   "sentence-builder": { "object pronouns": "object-pronouns", "ser and estar": "ser-and-estar", "present and past": "present-and-past" },
 };
 
@@ -34,6 +37,7 @@ export const SCHEMA_2_FILTER_KEYS: Partial<Record<ProgressActivityId, string>> =
   "reflexive-verbs": "reflexive-verbs-quiz-filters-v1",
   "present-perfect": "present-perfect-quiz-filters-v1",
   "present-continuous": "present-continuous-quiz-filters-v1",
+  conditionals: "conditionals-quiz-filters-v1",
   "sentence-builder": "sentence-builder-filters-v1",
 };
 
@@ -52,6 +56,7 @@ const RULE_PREFIXES: Array<[string, ProgressActivityId]> = [
   ["Reflexive verbs: ", "reflexive-verbs"],
   ["Present perfect: ", "present-perfect"],
   ["Present continuous: ", "present-continuous"],
+  ["Conditionals: ", "conditionals"],
   ["Sentence Builder: ", "sentence-builder"],
 ];
 

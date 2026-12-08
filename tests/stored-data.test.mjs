@@ -228,3 +228,14 @@ test("the root layout runs the page-load upgrade", () => {
   const component = readFileSync(new URL("../app/stored-data-upgrade.tsx", import.meta.url), "utf8");
   assert.match(component, /if \(typeof window !== "undefined"\) upgradeStoredData\(\);/);
 });
+
+test("Conditionals shipped before schema 3: its saved filter and notebook rule become keys", () => {
+  const upgraded = upgradeSnapshot({
+    "conditionals-quiz-filters-v1": { level: "all", verb: "past unreal" },
+    "spanish-quiz-notebook-v1": { version: 2, entries: {
+      "q:conditionals:11101": { id: "q:conditionals:11101", kind: "question", quizId: "conditionals", rule: "Conditionals: past unreal", questionId: 11101, missCount: 1, lastMissedAt: "2026-12-01T08:00:00.000Z", retryCount: 0, retryCorrectCount: 0 },
+    } },
+  }, 2);
+  assert.equal(upgraded["conditionals-quiz-filters-v1"].verb, "past-unreal");
+  assert.equal(upgraded["spanish-quiz-notebook-v1"].entries["q:conditionals:11101"].rule, "past-unreal");
+});

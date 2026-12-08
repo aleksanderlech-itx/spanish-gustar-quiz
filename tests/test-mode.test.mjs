@@ -111,7 +111,7 @@ test("a conditionals test session leaves every real key unchanged and writes onl
   assert.equal(readTopicSettings("conditionals").mode, "choose", "test mode starts in choice mode");
   updateStoredProgress("conditionals-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-11-28T08:00:00.000Z", score: 5, percent: 100, questionIds: [11002, 11027, 11057, 11077, 11131], answers: [], missedIds: [], mode: "regular" }]);
   recordActivityToday("conditionals", new Date("2026-11-28T08:00:00"));
-  recordMistakes("conditionals", [{ question: { id: 11026, infinitive: "imperfect subjunctive", tense: "present" }, answer: "tendría" }]);
+  recordMistakes("conditionals", [{ question: { id: 11026, group: "imperfect-subjunctive" }, answer: "tendría" }]);
   markQuizCompleted("conditionals", new Date("2026-11-28T08:00:00"));
   writeTopicSettings("conditionals", { roundLength: 5, mode: "choose" });
   assert.deepEqual(snapshot(localStorage, false), before);
@@ -120,12 +120,11 @@ test("a conditionals test session leaves every real key unchanged and writes onl
 
 test("conditionals choice mode offers the answer the test hint highlights, plus one different wrong option", async () => {
   const { QUIZ_CONFIG } = await import("../app/quiz-config.ts");
-  // "pair" choices are exactly [answer, objectPronoun] (app/answer-choices.ts), and round-question.tsx
-  // highlights the option equal to question.answer only in test mode.
-  assert.equal(QUIZ_CONFIG.conditionals.choices, "pair");
+  // Choice mode offers the answer plus the sentence's distractors (app/answer-choices.ts), and
+  // round-question.tsx highlights the option equal to question.answer only in test mode.
   for (const question of QUIZ_CONFIG.conditionals.questions) {
-    assert.ok(question.answer && question.objectPronoun, `#${question.id}: two options`);
-    assert.notEqual(question.objectPronoun, question.answer, `#${question.id}: the highlighted answer is offered once`);
+    assert.equal(question.distractors.length, 1, `#${question.id}: two options`);
+    assert.notEqual(question.distractors[0], question.answer, `#${question.id}: the highlighted answer is offered once`);
   }
 });
 

@@ -92,6 +92,7 @@ type QuizConfigEntry = {
 const prefixed = (prefix: string, labels: Record<string, string> = {}) => (key: string) => `${prefix}: ${labels[key] ?? key}`;
 
 const OBJECT_PRONOUN_LABELS = { "direct-object": "direct object", "indirect-object": "indirect object", "double-pronouns": "double pronouns" };
+const CONDITIONALS_LABELS = { "real-condition": "real condition", "imperfect-subjunctive": "imperfect subjunctive", "regular-conditional": "regular conditional", "irregular-conditional": "irregular conditional", "past-unreal": "past unreal", "polite-conditional": "polite conditional" };
 const SABER_CONOCER_LABELS = { "past-meaning": "past meaning" };
 const REFLEXIVE_LABELS = { "daily-routine": "daily routine", "meaning-change": "meaning change" };
 const PRESENT_PERFECT_LABELS = {
@@ -331,9 +332,9 @@ export const QUIZ_CONFIG: Record<QuizId, QuizConfigEntry> = {
     chartLabel: "Conditionals chart",
     // Set to the production go-live day so the streak never requires this activity on earlier days.
     introducedOn: "2026-11-28",
-    choices: "pair",
-    ruleLabel: (question) => `Conditionals: ${question.infinitive}`,
-    ownsRule: (rule) => rule.startsWith("Conditionals:"),
+    groupLabels: CONDITIONALS_LABELS,
+    ruleKey: (question) => question.group,
+    ruleLabel: prefixed("Conditionals", CONDITIONALS_LABELS),
     chart: { blocks: CHART_BLOCKS.conditionals, sections: "shared", link: "chart" },
     // A path that forks in two: if one thing happens, then another.
     iconPath: "M6 21V12a6 6 0 0 1 6-6h6M6 12a6 6 0 0 0 6 6h6M15 3l3 3-3 3M15 15l3 3-3 3",
