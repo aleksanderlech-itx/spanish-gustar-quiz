@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@source not "../design-system";
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/literata-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/literata-italic-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-shell {
+  margin: 0 auto;
+}
+
+@media (min-width: 820px){
+
+/* Every current .app-shell screen (results, topic detail, verb chart, the
+   round's "set completed" state) is a single reading column, not the old
+   two-column quiz-with-sidebar-stats layout the 820px rule below used to
+   serve: that page no longer exists. Cap the column at a comfortable
+   reading width on wide viewports instead of stretching cards edge to edge. */
+  .app-shell {
+    max-width: 640px;
+  }
+}
+
+.brand-mark {
+  place-items: center;
+  color: var(--primary-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eyebrow,
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Dark mode: --muted alone reads a touch flat on uppercase labels at this
+   size: a brighter tone and wider tracking keep them legible without
+   promoting them to body-text contrast. See design handoff "Dark mode:
+   muted text". */
+
+:root[data-theme="dark"] .eyebrow {
+  color: #CFC5B4;
+  letter-spacing: .14em;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(18px, 4.3vw, 24px);
+  line-height: 1.15;
+}
+
+h1 em {
+  color: var(--primary);
+  font-style: normal;
+}
+
+footer {
+  padding: 28px 0 0;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px){
+  .app-shell {
+    padding-bottom: 110px;
+  }
+}
+
+@media (max-width: 390px){
+  .app-shell {
+    width: min(100% - 24px, 1160px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+footer {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.library-note {
+  margin: 18px 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px){
+  .app-shell {
+    width: min(100% - 32px, 720px);
+    padding-top: 10px;
+  }
+}
+
+html,
+body {
+  background: var(--paper);
+}
+
+body {
+  --font-display: "Literata", Georgia, serif;
+  --font-display-weight: 500;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  /* English glosses under Spanish text: Literata italic, like a dictionary entry. */
+  --font-gloss: "Literata", Georgia, serif;
+}
+
+body,
+button,
+input,
+select {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+}
+
+body {
+  background-image: none;
+}
+
+.app-shell {
+  width: min(100% - 32px, 640px);
+  /* Matches .quiz-library's vertical rhythm so activity pages and the
+     front page share the same top/bottom spacing. */
+  padding: 34px 0 42px;
+}
+
+@media (max-width: 767px){
+  .app-shell {
+    width: min(100% - 32px, 640px);
+    padding-top: 22px;
+  }
+}
+
+/* The fixed 24px brand mark keeps its original fills in both themes. */
+
+.brand-mark {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:root[data-theme="dark"] .brand-mark {
+  background: #FFFAF3;
+  box-shadow: 0 0 0 4px #FFFAF3;
+  border-radius: 2px;
+}

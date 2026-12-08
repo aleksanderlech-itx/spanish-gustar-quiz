@@ -1,0 +1,96 @@
+.mode-switch {
+  border: 1px solid var(--line);
+}
+
+.mode-switch {
+  padding: 0;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 0;
+  font-weight: 700;
+  transition: background .14s, transform .14s, opacity .14s;
+}
+
+.primary:disabled,
+.secondary:disabled {
+  cursor: not-allowed;
+  opacity: .42;
+}
+
+.secondary {
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+}
+
+@media (max-width: 390px) {
+
+  .mode-switch {
+    width: 38px;
+    min-height: 38px;
+  }
+}
+
+.primary,
+.secondary {
+  min-height: 46px;
+  border-radius: 11px;
+}
+
+.primary {
+  border: 1px solid var(--border-ink);
+}
+
+.primary:hover:not(:disabled),
+.secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.primary:active:not(:disabled),
+.secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+
+.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--ink));
+  color: var(--primary-ink);
+}
+
+/* 44px header icon squares (theme toggle, listen button): see design
+   handoff README "Board home" header row. */
+
+.mode-switch {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--border-ink);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.mode-switch svg {
+  width: 55%;
+  height: 55%;
+}
+
+.secondary {
+  border: 1px solid var(--border-ink);
+  border-radius: 8px;
+  box-shadow: none;
+}

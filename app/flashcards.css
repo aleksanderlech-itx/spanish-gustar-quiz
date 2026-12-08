@@ -1,0 +1,399 @@
+.flashcard-stage {
+  position: relative;
+}
+
+.flashcard {
+  width: 100%;
+  place-content: center;
+  gap: 20px;
+  border: 2px solid color-mix(in srgb, var(--primary) 42%, var(--line));
+  color: var(--ink);
+  text-align: center;
+}
+
+.flashcard:hover:not(.revealed) {
+  border-color: var(--primary);
+}
+
+.flashcard > strong {
+  color: var(--primary-dark);
+  font-size: clamp(46px, 10vw, 76px);
+  line-height: 1;
+}
+
+.flashcard-again {
+  border: 1px solid var(--danger);
+}
+
+.flashcard-known {
+  border: 1px solid color-mix(in srgb, var(--success) 64%, var(--line));
+}
+
+.flashcard-complete .primary {
+  min-width: 190px;
+  padding: 0 20px;
+}
+
+.leitner-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.leitner-stats div {
+  position: relative;
+  padding: 15px 8px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+.leitner-stats div:last-child {
+  border-right: 0;
+}
+
+.leitner-stats div::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--box-color, var(--danger));
+  content: "";
+}
+
+.leitner-stats div:nth-child(2) { --box-color: var(--accent); }
+
+.leitner-stats div:nth-child(3) { --box-color: var(--primary); }
+
+.leitner-stats div:nth-child(4) { --box-color: var(--success); }
+
+.leitner-stats strong,
+.leitner-stats span {
+  display: block;
+}
+
+.leitner-stats strong {
+  margin: 4px 0 2px;
+  font-size: 24px;
+}
+
+.leitner-stats span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.leitner-box-label {
+  color: var(--ink) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.leitner-note {
+  margin: 12px 0 16px;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.leitner-note strong {
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .flashcard {
+    min-height: 330px;
+    padding: 30px 18px;
+  }
+
+  .leitner-stats {
+    grid-template-columns: repeat(4, minmax(62px, 1fr));
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+  }
+}
+
+.stats h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.stats {
+  margin-top: 14px;
+}
+
+.stats {
+  padding: 18px;
+}
+
+/* Flashcard content grows naturally, including examples and Leitner progress. */
+
+/* Width comes from .app-shell, applied alongside this class in flashcards.tsx. */
+
+.flashcard-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0 auto;
+  /* Same vertical rhythm as .app-shell/.quiz-library. */
+  padding: 34px 0 42px;
+}
+
+.flashcard-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+}
+
+.flashcard-complete {
+  flex: 1;
+}
+
+/* Card content is revealed by swapping which face is shown (aria-hidden), not by a
+ * 3D flip: the design has no flip animation, and the card is tall enough that a
+ * centered, always-both-rendered flip stack put the speak button (which stops
+ * propagation) right under a tap aimed at the card's visual center. */
+
+.flashcard {
+  flex: 1;
+  border: 1px solid var(--border-ink);
+  box-shadow: var(--hard-shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.flashcard-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.flashcard-face {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.flashcard-face[aria-hidden="false"] {
+  display: flex;
+}
+
+.flashcard-again,
+.flashcard-known {
+  border: 1px solid var(--border-ink);
+  border-radius: 10px;
+}
+
+.flashcard-again {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.flashcard-known {
+  color: var(--primary-ink);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.recall-label { font-family: var(--font-body); font-size: 16px; font-weight: 600; }
+
+.flashcard-footer button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Flashcards restyle: see design handoff README "Flashcards". */
+
+.flashcard-top-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.flashcard-counter {
+  flex: 1;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flashcard-box-row {
+  display: flex;
+  gap: 4px;
+}
+
+.flashcard-box-dot {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--border-ink);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+.flashcard-box-dot-current {
+  background: var(--clay-soft);
+}
+
+.flashcard-box-dot-next {
+  background: var(--sun-soft);
+}
+
+.flashcard-box-dot-mastered {
+  background: var(--sage-soft);
+}
+
+.flashcard-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.flashcard-setting {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.flashcard-setting select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border-ink);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.flashcard {
+  padding: 24px 20px;
+  border-radius: 18px 26px 14px 26px;
+  cursor: pointer;
+  border-color: var(--line);
+  min-height: 320px;
+}
+
+/* The word sits inside .flashcard-term-row, one level deeper than .flashcard-face:
+ * a direct-child selector targeting .flashcard-face's own strong child never matched
+ * anything, so this was rendering as an unstyled <strong> (default size/weight/color)
+ * the whole time. */
+
+.flashcard-term-row strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: var(--font-display-weight);
+  overflow-wrap: anywhere;
+}
+
+.flashcard-term-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.flashcard-speak {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--border-ink);
+  border-radius: 50%;
+  background: var(--sun-soft);
+  place-items: center;
+  font-size: 18px;
+}
+
+.flashcard-due-pill {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--border-ink);
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flashcard-reveal-divider {
+  height: 1px;
+  background: var(--line);
+}
+
+.flashcard-meaning {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-gloss);
+  font-size: 21px;
+  font-style: italic;
+  font-weight: var(--font-display-weight);
+}
+
+.flashcard-example {
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.flashcard-example-english {
+  margin: -10px 0 0;
+  color: var(--muted);
+  font-family: var(--font-gloss);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.flashcard-example-english + .flashcard-due-pill {
+  margin-top: 32px;
+}
+
+.flashcard-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.flashcard-reveal {
+  grid-column: 1 / -1;
+  flex: 1;
+  min-height: 54px;
+  border: 1px solid var(--border-ink);
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.flashcard-again,
+.flashcard-known {
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  gap: 8px;
+  padding: 12px;
+  box-shadow: none;
+}

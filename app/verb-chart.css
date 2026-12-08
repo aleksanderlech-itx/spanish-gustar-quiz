@@ -1,0 +1,132 @@
+/* Verb conjugation chart: see design handoff README "Verb conjugation chart". */
+
+.verb-chart-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.verb-chart-header h1 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: var(--font-display-weight);
+}
+
+.verb-chart-regularity-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--clay-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.verb-chart-verb + .verb-chart-verb {
+  margin-top: 22px;
+}
+
+.verb-chart-verb-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: var(--font-display-weight);
+}
+
+.verb-chart-block {
+  border: 1px solid var(--border-ink);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.verb-chart-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.verb-chart-block-primary .verb-chart-block-header {
+  background: var(--primary-soft);
+}
+
+.verb-chart-block-sun .verb-chart-block-header {
+  background: var(--sun-soft);
+}
+
+.verb-chart-tense-name {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.verb-chart-play-all {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border-ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.verb-chart-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+}
+
+.verb-chart-row:last-child {
+  border-bottom: 0;
+}
+
+.verb-chart-row-speaking {
+  background: var(--sun-soft);
+}
+
+.verb-chart-pronoun {
+  padding: 11px 14px;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.verb-chart-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.verb-chart-speaker {
+  opacity: .25;
+}
+
+.round-chart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow-y: auto;
+  background: var(--paper);
+}

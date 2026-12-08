@@ -45,7 +45,7 @@ test("old /?quiz= links still redirect to the topic's own page", async () => {
 });
 
 test("the page never scrolls sideways on mobile", async () => {
-  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const css = await readFile(new URL("../app/base.css", import.meta.url), "utf8");
   assert.doesNotMatch(css, /@media \(max-width:\s*760px\)/);
   assert.match(css, /html\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /body\s*\{[^}]*overflow-x:\s*hidden/s);
@@ -54,8 +54,9 @@ test("the page never scrolls sideways on mobile", async () => {
 });
 
 test("editorial design uses approved light tokens and semantic surfaces", async () => {
-  const fonts = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-  const css = await readFile(new URL("../app/quiz-layout-fix.css", import.meta.url), "utf8");
+  const fonts = await readFile(new URL("../app/base.css", import.meta.url), "utf8");
+  const css = await readFile(new URL("../app/tokens.css", import.meta.url), "utf8");
+  const flashcardCss = await readFile(new URL("../app/flashcards.css", import.meta.url), "utf8");
   assert.match(fonts, /font-family: "Literata"/);
   assert.match(fonts, /font-family: "Literata";\s*font-style: italic/);
   assert.match(fonts, /font-family: "Atkinson Hyperlegible Next"/);
@@ -65,11 +66,14 @@ test("editorial design uses approved light tokens and semantic surfaces", async 
   assert.match(css, /--primary:\s*#0F766E/);
   assert.match(css, /--border-ink:\s*#807366/);
   assert.match(css, /--hard-shadow:\s*var\(--shadow\)/);
-  assert.match(css, /\.flashcard-term-row strong\s*\{[\s\S]*font-size:\s*48px/);
-  assert.doesNotMatch(css, /background(?:-image)?:\s*linear-gradient/);
+  assert.match(flashcardCss, /\.flashcard-term-row strong\s*\{[\s\S]*font-size:\s*48px/);
+  for (const file of ["base", "tokens", "buttons", "cards", "board", "topic", "round", "results", "flashcards", "verb-chart", "drawer", "dialogs"]) {
+    assert.doesNotMatch(await readFile(new URL(`../app/${file}.css`, import.meta.url), "utf8"), /background(?:-image)?:\s*linear-gradient/, file);
+  }
 });
 test("dark runtime tokens match the approved palette", async () => {
-  const css = await readFile(new URL("../app/quiz-layout-fix.css", import.meta.url), "utf8");
+  const css = await readFile(new URL("../app/tokens.css", import.meta.url), "utf8");
+  const topicCss = await readFile(new URL("../app/topic.css", import.meta.url), "utf8");
   const tokens = JSON.parse(await readFile(new URL("../docs/design-system-gpt/tokens.json", import.meta.url), "utf8"));
   const dark = css.split(':root[data-theme="dark"] {')[1]?.split("}")[0];
   assert.ok(dark, "dark token block exists");
@@ -85,14 +89,14 @@ test("dark runtime tokens match the approved palette", async () => {
     assert.match(dark, new RegExp(`^\\s*--${name}:\\s*${tokens.darkColor[role]};`, "im"), role);
   }
   assert.match(dark, /--focus-ring:\s*var\(--primary\)/);
-  assert.match(css, /:root\[data-theme="dark"\] \.mode-segmented button\.active\s*\{[^}]*background:\s*var\(--primary-soft\)/s);
+  assert.match(topicCss, /:root\[data-theme="dark"\] \.mode-segmented button\.active\s*\{[^}]*background:\s*var\(--primary-soft\)/s);
 });
 test("the flashcard word's font/color/size rule actually matches the DOM (the word sits inside .flashcard-term-row, not a direct child of .flashcard-face)", async () => {
   const flashcards = await readFile(new URL("../app/flashcards.tsx", import.meta.url), "utf8");
   // A `.flashcard-face > strong` child selector silently never matched, since the
   // word is nested one level deeper: the whole time, it rendered with the
   // browser's default <strong> styling (16px, no color, no display face) instead.
-  assert.doesNotMatch(await readFile(new URL("../app/quiz-layout-fix.css", import.meta.url), "utf8"), /\.flashcard-face > strong/);
+  assert.doesNotMatch(await readFile(new URL("../app/flashcards.css", import.meta.url), "utf8"), /\.flashcard-face > strong/);
   assert.match(flashcards, /className="flashcard-term-row">\s*<strong/);
 });
 
@@ -169,7 +173,7 @@ test("topic detail persists round length and answer mode per topic", async () =>
 });
 
 test("round shell permits natural scrolling and respects the viewport height", async () => {
-  const css = await readFile(new URL("../app/quiz-layout-fix.css", import.meta.url), "utf8");
+  const css = await readFile(new URL("../app/round.css", import.meta.url), "utf8");
   assert.match(css, /\.round-shell \{[^}]*height:\s*auto;/);
   assert.match(css, /\.round-shell \{[^}]*min-height:\s*100dvh;/);
   assert.match(css, /\.round-shell \{[^}]*overflow:\s*visible;/);
@@ -177,7 +181,7 @@ test("round shell permits natural scrolling and respects the viewport height", a
 test("round screen falls back to a JS-measured keyboard inset for iOS Safari, where dvh doesn't always react", async () => {
   // The round view is split: round.tsx owns the round, round-question.tsx renders one question.
   const round = (await readFile(new URL("../app/round.tsx", import.meta.url), "utf8")) + (await readFile(new URL("../app/round-question.tsx", import.meta.url), "utf8"));
-  const css = await readFile(new URL("../app/quiz-layout-fix.css", import.meta.url), "utf8");
+  const css = await readFile(new URL("../app/round.css", import.meta.url), "utf8");
   assert.match(round, /const viewport = window\.visualViewport;/);
   assert.match(round, /document\.documentElement\.style\.setProperty\("--keyboard-inset", `\$\{inset\}px`\);/);
   assert.match(round, /viewport\.addEventListener\("resize", updateKeyboardInset\);/);

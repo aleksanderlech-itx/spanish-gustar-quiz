@@ -1,0 +1,31 @@
+.completion-card,
+.stats {
+  border: 1px solid var(--line);
+}
+
+/* Editorial Boutique: final visual owner. Keep behavior in earlier rules. */
+
+.completion-card,
+.stats,
+.leitner-note {
+  border: 1px solid var(--border-ink);
+  box-shadow: none;
+}
+
+.completion-card,
+.stats,
+.leitner-note,
+.flashcard {
+  background: var(--paper-white);
+  border-color: var(--line);
+}
+
+.completion-card,
+.stats,
+.leitner-note {
+  border-radius: 18px 26px 14px 26px;
+}
+
+@media (max-width: 380px) {
+  .round-question-card, .board-tile, .flashcard { padding: 16px; }
+}
