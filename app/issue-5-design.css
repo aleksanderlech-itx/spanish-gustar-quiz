@@ -1,36 +1,6 @@
-.filters,
 .completion-card,
 .stats {
   border: 1px solid var(--line);
-}
-
-.progress {
-  overflow: hidden;
-}
-
-.progress > span {
-  display: block;
-  height: 100%;
-}
-
-.filters {
-  margin-bottom: 12px;
-}
-
-.filters summary {
-  min-height: 50px;
-  padding: 12px 16px;
-}
-
-.feedback {
-  flex-basis: 100%;
-  margin: 8px 0 0;
-  padding: 11px 13px;
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.45;
 }
 
 .primary,

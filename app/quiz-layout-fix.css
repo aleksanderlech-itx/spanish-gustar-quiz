@@ -106,19 +106,6 @@ body {
   padding: 34px 0 42px;
 }
 
-.questions {
-  padding: 0 24px 24px;
-}
-
-.feedback {
-  display: block;
-  width: 100%;
-}
-
-.feedback {
-  margin-top: 14px;
-}
-
 .primary {
   border: 1px solid var(--border-ink);
 }
@@ -165,20 +152,10 @@ body {
   height: 55%;
 }
 
-.filters summary::after,
-.number {
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-}
-
 @media (max-width: 767px) {
   .app-shell {
     width: min(100% - 32px, 640px);
     padding-top: 22px;
-  }
-
-  .questions {
-    padding: 0 14px 14px;
   }
 
   .quiz-library {
@@ -188,7 +165,6 @@ body {
 }
 
 /* Editorial Boutique: final visual owner. Keep behavior in earlier rules. */
-.filters,
 .completion-card,
 .stats,
 .leitner-note {
@@ -196,7 +172,6 @@ body {
   box-shadow: none;
 }
 
-.filters,
 .completion-card,
 .stats,
 .leitner-note,
@@ -205,26 +180,12 @@ body {
   border-color: var(--line);
 }
 
-.filters,
 .completion-card,
 .stats,
 .leitner-note {
   border-radius: 18px 26px 14px 26px;
 }
 
-.progress {
-  height: 12px;
-  border: 1px solid var(--border-ink);
-  border-radius: 4px;
-  background: var(--paper-white);
-}
-
-.progress > span {
-  border-radius: 0;
-  background: var(--primary);
-}
-
-.filters select,
 .secondary {
   border: 1px solid var(--border-ink);
   border-radius: 8px;

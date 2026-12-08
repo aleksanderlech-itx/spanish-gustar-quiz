@@ -1,13 +1,4 @@
 /* Spanish Editorial Learning: finish the shared surfaces that predate this system. */
-.insights > div {
-  border: 1px solid var(--line);
-  background: var(--paper-white);
-  box-shadow: none;
-}
-
-.insights > div {
-  border-color: var(--line);
-}
 
 .drawer-help-link {
   text-decoration: none;
