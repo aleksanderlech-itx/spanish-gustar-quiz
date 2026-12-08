@@ -1269,6 +1269,7 @@ h1 em {
   align-items: center;
   justify-content: center;
   min-height: 46px;
+  padding: 0 16px;
   border: 0;
   border-radius: var(--radius);
   font-weight: 700;
