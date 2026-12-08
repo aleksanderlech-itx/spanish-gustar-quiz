@@ -38,10 +38,12 @@ const { ACTIVITY_REGISTRY } = await import("../app/activity-registry.ts");
 const AFTER_SCHEMA_1 = ["sentence-builder", "conditionals"];
 const ALL_IDS = ACTIVITY_REGISTRY.map((entry) => entry.id).filter((id) => !AFTER_SCHEMA_1.includes(id));
 const REINSTATED_KEY = "spanish-quiz-reinstated-v1";
-/** The fixture after the schema 2 step: the Board replaces the "show on main screen" choices. */
+/** The fixture after every step: the Board replaces the "show on main screen" choices (schema 2), and the
+ * notebook stores rule keys instead of labels (schema 3, decision 0017). */
 const upgradedFixture = () => {
   const rest = { ...FIXTURE };
   delete rest[REINSTATED_KEY];
+  rest["spanish-quiz-notebook-v1"] = FIXTURE["spanish-quiz-notebook-v1"].replace('"rule":"Gustar pattern: encantar"', '"rule":"encantar"');
   return rest;
 };
 const { readStreakSummary } = await import("../app/streak.ts");
@@ -225,4 +227,15 @@ test("the root layout runs the page-load upgrade", () => {
   assert.match(layout, /<StoredDataUpgrade \/>/);
   const component = readFileSync(new URL("../app/stored-data-upgrade.tsx", import.meta.url), "utf8");
   assert.match(component, /if \(typeof window !== "undefined"\) upgradeStoredData\(\);/);
+});
+
+test("Conditionals shipped before schema 3: its saved filter and notebook rule become keys", () => {
+  const upgraded = upgradeSnapshot({
+    "conditionals-quiz-filters-v1": { level: "all", verb: "past unreal" },
+    "spanish-quiz-notebook-v1": { version: 2, entries: {
+      "q:conditionals:11101": { id: "q:conditionals:11101", kind: "question", quizId: "conditionals", rule: "Conditionals: past unreal", questionId: 11101, missCount: 1, lastMissedAt: "2026-12-01T08:00:00.000Z", retryCount: 0, retryCorrectCount: 0 },
+    } },
+  }, 2);
+  assert.equal(upgraded["conditionals-quiz-filters-v1"].verb, "past-unreal");
+  assert.equal(upgraded["spanish-quiz-notebook-v1"].entries["q:conditionals:11101"].rule, "past-unreal");
 });
