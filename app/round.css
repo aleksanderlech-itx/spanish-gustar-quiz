@@ -369,7 +369,7 @@
   flex: none;
   gap: 10px;
   padding: var(--space-4) var(--space-5);
-  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0));
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px));
   flex-wrap: wrap;
   padding-left: 0;
   padding-right: 0;

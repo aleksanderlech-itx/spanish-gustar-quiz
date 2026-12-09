@@ -19,7 +19,8 @@ test("the spacing scale is defined once, in tokens.css", () => {
 test("no padding uses a literal pixel value", () => {
   for (const file of stylesheets) {
     const css = readFileSync(new URL(file, appDir), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    const literal = css.match(/\bpadding(?:-[a-z-]+)?:[^;}]*\b\d+(?:\.\d+)?px/g) ?? [];
+    // 0px is allowed: a calc() fallback needs a unit, and zero is not a spacing value.
+    const literal = css.match(/\bpadding(?:-[a-z-]+)?:[^;}]*\b(?:[1-9]\d*|0\.\d+)(?:\.\d+)?px/g) ?? [];
     assert.deepEqual(literal, [], file);
   }
 });
