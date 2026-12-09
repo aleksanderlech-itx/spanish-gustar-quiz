@@ -113,6 +113,7 @@ export default function HowToUsePage() {
             <li><UiLabel>Skip</UiLabel> moves on without scoring the current question. It can return in a later round.</li>
             <li><UiLabel>Next question</UiLabel> continues after an answer has been checked.</li>
             <li><UiLabel>See results</UiLabel> finishes the final question and opens the result summary.</li>
+            <li>The <UiLabel>‹</UiLabel> button next to <UiLabel>Skip</UiLabel> shows the questions you have already answered in this round, with your answer and the explanation. You can read them but not change them. Use <UiLabel>‹</UiLabel> and <UiLabel>›</UiLabel>, the left and right arrow keys, or swipe, then <UiLabel>Back to question</UiLabel> returns to where you were.</li>
             <li>The back arrow in the round header returns to the topic setup screen.</li>
           </ul>
           <p>Choose mode grades an option as soon as you select it. In Type mode, select <UiLabel>Check</UiLabel> or press Enter. Read the feedback before continuing. Your score and misses are saved when the round ends. Results offer <UiLabel>Practise the misses</UiLabel> whenever you have saved mistakes, even after a perfect round.</p>

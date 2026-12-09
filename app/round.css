@@ -127,6 +127,11 @@
   background: var(--line);
 }
 
+/* The answered question under review, in ink so it reads as "you are here". */
+.round-step-reviewing {
+  background: var(--ink);
+}
+
 .round-counter {
   flex: none;
   color: var(--muted);
@@ -281,6 +286,16 @@
   flex: 1;
   min-height: 48px;
   font-size: 17px;
+}
+
+/* Previous and next for reviewing answered questions (#104): square, like the header icons. */
+.round-review-arrow {
+  flex: none;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
