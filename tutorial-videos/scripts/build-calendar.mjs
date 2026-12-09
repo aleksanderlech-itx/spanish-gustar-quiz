@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const md = readFileSync(new URL("../SOCIAL-POSTS.md", import.meta.url), "utf8");
-const MONTHS = { Oct: "10", Nov: "11", Dec: "12" };
+const MONTHS = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
 
 // "### Reel, Mon 19 Oct, 12:00, `reflexive-verbs-reel.mp4`", then **Title:** and a ``` caption block.
 const heading = /^### (Reel|Feed post), \w{3} (\d{1,2}) (\w{3}), (\d{2}):(\d{2}), `([^`]+)`$/gm;
@@ -16,12 +16,18 @@ for (const m of md.matchAll(heading)) {
   const rest = md.slice(m.index + m[0].length);
   const title = rest.match(/\*\*Title:\*\* (.+)/)[1].trim();
   const caption = rest.match(/```\n([\s\S]*?)\n```/)[1];
-  const activity = [...md.slice(0, m.index).matchAll(/^## Cycle \d+ · (.+?) · /gm)].pop()[1];
-  events.push({ format, date: `2026${MONTHS[month]}${day.padStart(2, "0")}`, time: `${hh}${mm}00`, clip, title, caption, activity });
+  // The section heading, "## Cycle 5 · Sentence Builder · live Tue 24 Nov 2026" or "## Off-cycle · …", gives
+  // the activity and the release date. A post dated in an earlier month than the release is in the next year.
+  const section = [...md.slice(0, m.index).matchAll(/^## [^·\n]+ · (.+?) · .* (\w{3}) (\d{4})$/gm)].pop();
+  if (!section) throw new Error(`No section heading above "${m[0]}"`);
+  const [, activity, releaseMonth, releaseYear] = section;
+  if (!MONTHS[month] || !MONTHS[releaseMonth]) throw new Error(`Unknown month in "${m[0]}" or its section heading`);
+  const year = Number(releaseYear) + (MONTHS[month] < MONTHS[releaseMonth] ? 1 : 0);
+  events.push({ format, date: `${year}${MONTHS[month]}${day.padStart(2, "0")}`, time: `${hh}${mm}00`, clip, title, caption, activity });
 }
 if (events.length === 0) throw new Error("No posts found in SOCIAL-POSTS.md");
 
-const escape = (s) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+const escape = (s) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 // RFC 5545 lines are at most 75 octets; continuation lines start with a space.
 const fold = (line) => {
   const bytes = Buffer.from(line, "utf8");
