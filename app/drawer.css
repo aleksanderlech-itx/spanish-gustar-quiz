@@ -13,7 +13,7 @@
   width: 290px;
   max-width: 85vw;
   height: 100%;
-  padding: 20px 18px;
+  padding: var(--space-5) var(--space-5);
   border-right: 1px solid var(--line);
   background: var(--surface);
   overflow-y: auto;
@@ -68,7 +68,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 12px 14px;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-ink);
   border-radius: 14px;
   background: var(--paper);
@@ -94,7 +94,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 52px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border-ink);
   border-radius: 10px;
   background: var(--surface);
@@ -106,7 +106,7 @@
 }
 
 .drawer-pill {
-  padding: 3px 10px;
+  padding: var(--space-1) var(--space-3);
   border-radius: 999px;
   background: var(--sun);
   color: var(--sun-ink);
@@ -116,7 +116,7 @@
 
 .drawer-count {
   min-width: 24px;
-  padding: 2px 8px;
+  padding: var(--space-1) var(--space-2);
   border-radius: 999px;
   background: var(--clay-soft);
   color: var(--muted);
@@ -127,7 +127,7 @@
 
 .drawer-row-panel {
   margin-top: -4px;
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   border-radius: 10px;
   background: var(--panel-soft);
   color: var(--muted);
@@ -170,7 +170,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px 0;
+  padding: var(--space-1) 0;
   border-bottom: 1px solid var(--line);
   font-size: 12px;
 }
@@ -216,7 +216,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px 10px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -242,7 +242,7 @@
 .drawer-finished-toggle {
   align-self: flex-start;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--border-ink);
   border-radius: 6px;
   background: var(--panel-soft);
@@ -258,7 +258,7 @@
   justify-content: center;
   min-height: 52px;
   margin-top: auto;
-  padding: 8px 14px;
+  padding: var(--space-2) var(--space-4);
   border: 2px solid var(--clay);
   border-radius: 10px;
   background: var(--clay-soft);

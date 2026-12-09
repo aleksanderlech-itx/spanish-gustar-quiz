@@ -21,7 +21,7 @@
 }
 
 .results-score-card {
-  padding: 20px;
+  padding: var(--space-5);
   border: 1px solid var(--line);
   border-radius: 18px 26px 14px 26px;
   background: var(--surface);
@@ -71,7 +71,7 @@
 }
 
 .results-notebook {
-  padding: 16px;
+  padding: var(--space-4);
   border-radius: 18px 26px 14px 26px;
   background: var(--panel);
   margin-bottom: 18px;
@@ -88,7 +88,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 30px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--border-ink);
   border-radius: 999px;
   background: var(--clay-soft);
@@ -108,7 +108,7 @@
   flex-direction: column;
   gap: 10px;
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: var(--space-5);
 }
 
 .results-practise {
@@ -127,7 +127,7 @@
 }
 
 .results-support {
-  padding: 14px;
+  padding: var(--space-4);
   border: 2px dashed var(--line);
   border-radius: 12px;
   margin-top: 18px;

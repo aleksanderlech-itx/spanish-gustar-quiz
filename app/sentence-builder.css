@@ -18,7 +18,7 @@
   align-items: center;
   gap: 8px;
   min-height: 56px;
-  padding: 10px;
+  padding: var(--space-3);
   border: 2px dashed var(--line);
   border-radius: 10px;
   background: var(--paper);
@@ -53,7 +53,7 @@
 
 .sb-token {
   min-height: 44px;
-  padding: 8px 14px;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--border-ink);
   border-radius: 10px;
   background: var(--surface);
@@ -101,7 +101,7 @@
 
 .sb-tools button {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 var(--space-5);
 }
 
 .sb-yours,

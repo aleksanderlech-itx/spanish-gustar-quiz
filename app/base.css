@@ -116,7 +116,7 @@ h1 em {
 }
 
 footer {
-  padding: 28px 0 0;
+  padding: var(--space-8) 0 0;
   color: var(--muted);
   font-size: 12px;
   text-align: center;
@@ -139,12 +139,12 @@ footer {
 .app-shell {
   width: min(100% - 32px, 640px);
   margin: 0 auto;
-  padding: 34px 0 42px;
+  padding: var(--space-8) 0 var(--space-10);
 }
 
 @media (max-width: 767px) {
   .app-shell {
-    padding-top: 22px;
+    padding-top: var(--space-6);
   }
 }
 
