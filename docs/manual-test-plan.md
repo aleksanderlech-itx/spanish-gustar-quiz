@@ -257,6 +257,17 @@ Normal mode, fresh profile (private window). Analytics only ever load on the pro
 | 10a.9 | N | `/sitemap.xml` and `/llms.txt` on production | Both list `/privacy` |
 | 10a.10 | T | Any page with `?test=1` | No cookie bar, no analytics requests |
 
+## 10b. Buttons and spacing
+
+Decision 0018 (issue #178): every filled and outlined button shares one look, and padding follows a 4px scale. Check at 360 px and desktop width, light and dark.
+
+| # | Mode | Step | Expected |
+|---|------|------|----------|
+| 10b.1 | T | Play a round of an activity on the Shelf, finish it | On the results screen, "Add to your board" has the same side padding and look as "Back to board": outlined, the label clear of the border |
+| 10b.2 | T | Board, topic page, round, results, flashcards, Your activities, the welcome, tutorial, Suggestion and day complete dialogs, cookie bar, drawer | Filled buttons are teal with 10px corners and semibold text. Outlined buttons have a surface fill, an ink border and text, and turn soft teal on hover. Each keeps its own height and width |
+| 10b.3 | T | Round before choosing an answer; flashcard before Reveal | The disabled filled button ("Pick an answer", "Got it") is grey with muted text, never faded teal. A disabled outlined button ("Again") is half transparent |
+| 10b.4 | T | Every screen in 10b.2, plus the mistake notebook, Notes, How to use, About, Privacy | Spacing looks even; nothing touches a border or overflows at 360 px. Padding is a little roomier than before in places (up to 4px) |
+
 ## 11. Copy and UI
 
 - No em dashes or en dashes anywhere in UI, explanations or Notes.

@@ -23,7 +23,7 @@ Light and dark are equal citizens.
 This folder is the one design system for `aleksanderlech-itx/spanish-gustar-quiz` (branch `main`).
 It is derived from the repo and does not introduce values of its own:
 
-- **Colour tokens** mirror `app/quiz-layout-fix.css` (`:root` and `:root[data-theme="dark"]`),
+- **Colour tokens** mirror `app/tokens.css` (`:root` and `:root[data-theme="dark"]`),
   which stays the runtime source of truth for the live app. `tokens/colors.css` repeats those values
   name for name, including the legacy aliases (`--primary-dark`, `--success`, `--accent`,
   `--paper-white`, `--quiz-surface`, `--footer`, `--hard-shadow`).
@@ -31,7 +31,7 @@ It is derived from the repo and does not introduce values of its own:
 - **Behaviour** (Leitner boxes, recall buttons, round flow, drawer) comes from `UX-CONTRACT.md`.
 - **Brand mark** is `public/brand/` and `app/logo.tsx`, copied to `assets/brand/`.
 
-If a value changes in the repo, change it in `app/quiz-layout-fix.css` first, then here. `github.md`
+If a value changes in the repo, change it in `app/tokens.css` first, then here. `github.md`
 records the last sync and which files map to what.
 
 ### Adding this folder to the repo
@@ -190,7 +190,7 @@ Root files:
 Tokens (`tokens/`, all reached from `styles.css`):
 
 - `fonts.css`: Fraunces + Karla via Google Fonts CDN, plus `--font-display` / `--font-body` / `--font-mono`.
-- `colors.css`: base palette (mirrors the repo's `app/quiz-layout-fix.css`), `--key`, legacy aliases (`--success`, `--accent`, `--paper-white`), the `[data-theme="dark"]` scope, and semantic aliases (`--text-body`, `--surface-card`, `--state-correct`, `--focus-ring`, …).
+- `colors.css`: base palette (mirrors the repo's `app/tokens.css`), `--key`, legacy aliases (`--success`, `--accent`, `--paper-white`), the `[data-theme="dark"]` scope, and semantic aliases (`--text-body`, `--surface-card`, `--state-correct`, `--focus-ring`, …).
 - `typography.css`: display / body / label scales and the quiz-prompt clamp.
 - `spacing.css`: 4px scale plus touch and control heights.
 - `shape.css`: radii, the four organic radius sets, border widths, solid ink offsets, focus outline.
@@ -205,7 +205,7 @@ Components (each directory has `<Name>.jsx`, `<Name>.d.ts`, `<Name>.prompt.md` a
 - `components/progress/`: **ProgressBar**, **ScoreRing**, **StreakStrip**, **LeitnerBoxes**
 - `components/shell/`: **Logo**, **IconSquare**, **AppHeader**, **QuizHeader**, **BoardTile**, **FlashCard**, **PhoneFrame**, **Glyph**
 
-Every family above has a counterpart in the repo's CSS (`app/quiz-layout-fix.css`). **Intentional
+Every family above has a counterpart in the repo's CSS (`app/tokens.css` and the area stylesheets). **Intentional
 additions** with no single class of their own:
 
 - **Glyph** wraps the unicode marks the app uses inline, so the set is enumerable and consistent.
