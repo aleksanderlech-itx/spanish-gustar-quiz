@@ -85,33 +85,13 @@
   gap: 8px;
   min-height: 54px;
   padding: 12px;
-  border-radius: 10px;
-  box-shadow: none;
   font-size: 20px;
-  font-weight: 600;
-}
-
-.flashcard-again {
-  border: 1px solid var(--border-ink);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.flashcard-known {
-  border: 1px solid var(--primary);
-  background: var(--primary);
-  color: var(--primary-ink);
 }
 
 .recall-label {
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 600;
-}
-
-.flashcard-footer button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
 }
 
 /* Leitner box summary and note. */
@@ -367,13 +347,6 @@
   grid-column: 1 / -1;
   flex: 1;
   min-height: 54px;
-  border: 1px solid var(--border-ink);
-  border-radius: 10px;
-  background: var(--primary);
-  color: var(--primary-ink);
-  font-family: var(--font-body);
   font-size: 17px;
-  font-weight: 600;
-  box-shadow: none;
 }
 

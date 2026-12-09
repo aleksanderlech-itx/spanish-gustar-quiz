@@ -31,21 +31,7 @@
 .activity-selection-save {
   min-height: 44px;
   padding: 10px 16px;
-  border-radius: 10px;
-  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.activity-selection-all {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-}
-
-.activity-selection-all:hover {
-  background: var(--primary-soft);
 }
 
 .activity-selection-list {
@@ -104,17 +90,6 @@
   align-items: center;
   gap: 12px;
   margin-top: 20px;
-}
-
-.activity-selection-save {
-  border: 1px solid var(--primary);
-  background: var(--primary);
-  color: var(--primary-ink);
-}
-
-.activity-selection-save:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .activity-selection-hint {

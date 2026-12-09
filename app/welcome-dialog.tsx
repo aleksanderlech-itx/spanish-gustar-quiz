@@ -70,7 +70,7 @@ export default function WelcomeDialog({ open, onClose }: { open: boolean; onClos
         the whole choice under Your activities. You can do both any time from the menu.
       </p>
       <div className="activity-selection-actions">
-        <button type="button" className="activity-selection-save" onClick={() => dialogRef.current?.close()} autoFocus>
+        <button type="button" className="primary activity-selection-save" onClick={() => dialogRef.current?.close()} autoFocus>
           Got it
         </button>
       </div>

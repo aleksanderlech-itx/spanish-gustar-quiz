@@ -51,8 +51,8 @@ export default function TutorialModal() {
         <img className="tutorial-dialog-poster" src={poster} alt="" width={720} height={900} />
         <p className="tutorial-dialog-question">Want a quick tour of the app? Four short videos cover the features, playing a round, reviewing and support.</p>
         <div className="tutorial-dialog-actions">
-          <a className="tutorial-dialog-primary" href={TUTORIALS_HREF} onClick={close}>Show me around</a>
-          <button type="button" className="tutorial-dialog-secondary" onClick={close}>Not now</button>
+          <a className="primary tutorial-dialog-primary" href={TUTORIALS_HREF} onClick={close}>Show me around</a>
+          <button type="button" className="secondary tutorial-dialog-secondary" onClick={close}>Not now</button>
         </div>
         <label className="tutorial-dialog-optout">
           <input type="checkbox" checked={dontShowAgain} onChange={(event) => onOptOutChange(event.target.checked)} />

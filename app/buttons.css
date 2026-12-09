@@ -1,4 +1,5 @@
-/* Buttons: every variant is defined here once. Screens may size or place a button, never restyle a variant. */
+/* Buttons: every variant is defined here once. A screen may size or place a button (height, width,
+   padding, font size), never restyle its variant. Primary is filled, secondary is outlined. */
 
 .primary,
 .secondary {
@@ -7,46 +8,55 @@
   justify-content: center;
   min-height: 46px;
   padding: 0 16px;
-  font-weight: 700;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
   box-shadow: none;
+  cursor: pointer;
   transition: background .14s, transform .14s, opacity .14s;
 }
 
 .primary {
   border: 1px solid var(--primary);
-  border-radius: 11px;
   background: var(--primary);
   color: var(--primary-ink);
 }
 
 .secondary {
   border: 1px solid var(--border-ink);
-  border-radius: 8px;
-  background: var(--primary-soft);
-  color: var(--primary-dark);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .primary:hover:not(:disabled),
 .secondary:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: none;
 }
 
 .primary:hover:not(:disabled) {
   background: color-mix(in srgb, var(--primary) 88%, var(--ink));
-  color: var(--primary-ink);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--primary-soft);
 }
 
 .primary:active:not(:disabled),
 .secondary:active:not(:disabled) {
   transform: translateY(1px);
-  box-shadow: none;
 }
 
-.primary:disabled,
-.secondary:disabled {
+.primary:disabled {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--muted);
   cursor: not-allowed;
-  opacity: .42;
+}
+
+.secondary:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 /* 44px header icon squares (theme toggle, menu, help): see design handoff README "Board home" header row. */

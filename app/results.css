@@ -123,14 +123,7 @@
   align-items: center;
   justify-content: center;
   min-height: 50px;
-  border: 1px solid var(--border-ink);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
 }
 
 .results-support {

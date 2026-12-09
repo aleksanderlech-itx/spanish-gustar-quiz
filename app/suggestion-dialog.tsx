@@ -107,11 +107,11 @@ export default function SuggestionDialog({ content, onAnswered }: Props) {
         </>
       )}
       <div className="activity-selection-actions">
-        <button type="button" className="activity-selection-save" disabled={!ticked.size} onClick={() => finish(true)}>
+        <button type="button" className="primary activity-selection-save" disabled={!ticked.size} onClick={() => finish(true)}>
           Add to board
         </button>
         {!content.required && (
-          <button type="button" className="activity-selection-all" onClick={() => finish(false)}>Not now</button>
+          <button type="button" className="secondary activity-selection-all" onClick={() => finish(false)}>Not now</button>
         )}
         <Link className="suggestion-all-link" href="/activities">See all activities</Link>
       </div>

@@ -203,7 +203,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
                       Missed {times(entry.missCount)} · Retried {times(entry.retryCount)}{entry.retryCount ? `, ${entry.retryCorrectCount} correct` : ""}
                     </p>
                   </div>
-                  <button type="button" className="mistakes-dismiss" onClick={() => dismiss(entry.id)} aria-label={`Dismiss ${ruleLabel(quizId, entry.rule)}${sentence ? `: ${question?.before} ${question?.answer} ${question?.after}` : ""}`}>
+                  <button type="button" className="secondary mistakes-dismiss" onClick={() => dismiss(entry.id)} aria-label={`Dismiss ${ruleLabel(quizId, entry.rule)}${sentence ? `: ${question?.before} ${question?.answer} ${question?.after}` : ""}`}>
                     Dismiss
                   </button>
                 </li>

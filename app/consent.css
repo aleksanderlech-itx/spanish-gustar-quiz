@@ -40,14 +40,7 @@
   min-width: 110px;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid var(--primary);
-  border-radius: 10px;
-  background: var(--primary);
-  color: var(--primary-ink);
-  font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 .consent-banner-actions button:focus-visible,

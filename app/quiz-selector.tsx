@@ -423,9 +423,9 @@ export default function QuizSelector() {
             </div>
             <span className="board-icon board-icon-pinned"><BoardIcon id={featuredItem.id} /></span>
             <div className="board-tile-pinned-actions">
-              <a className="board-tile-pinned-cta" href={featuredItem.href}>{featuredItem.completed > 0 ? "Continue practice" : "Start practice"}</a>
+              <a className="primary board-tile-pinned-cta" href={featuredItem.href}>{featuredItem.completed > 0 ? "Continue practice" : "Start practice"}</a>
               {restItems.length > 0 && (
-                <button type="button" className="board-tile-pinned-alt" onClick={scrollToAllTopics}>Pick another topic</button>
+                <button type="button" className="secondary board-tile-pinned-alt" onClick={scrollToAllTopics}>Pick another topic</button>
               )}
             </div>
           </div>
@@ -497,7 +497,7 @@ export default function QuizSelector() {
                     </span>
                     <button
                       type="button"
-                      className="board-tile-pinned-alt"
+                      className="secondary board-tile-pinned-alt"
                       onClick={() => { addToBoard([entry.id]); setBoardVersion((version) => version + 1); }}
                     >
                       Add to board
