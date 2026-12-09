@@ -15,14 +15,17 @@ The Reel goes out on release day (Monday) for reach. The feed post follows on th
 Thursday as a reminder that carries the quiz question. Both are published at
 **12:00 Europe/Madrid** on Instagram and Facebook.
 
-| Date | Time (Madrid) | Cycle | Activity | Issue | Format | Clip |
-|---|---|---|---|---|---|---|
-| Mon 19 Oct 2026 | 12:00 CEST | 2 | Reflexive verbs | #68 | Reel | `reflexive-verbs-reel.mp4` |
-| Thu 22 Oct 2026 | 12:00 CEST | 2 | Reflexive verbs | #68 | Feed post | `reflexive-verbs-feed.mp4` |
-| Mon 2 Nov 2026 | 12:00 CET | 3 | Present perfect | #69 | Reel | `present-perfect-reel.mp4` |
-| Thu 5 Nov 2026 | 12:00 CET | 3 | Present perfect | #69 | Feed post | `present-perfect-feed.mp4` |
-| Mon 16 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Reel | `present-continuous-reel.mp4` |
-| Thu 19 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Feed post | `present-continuous-feed.mp4` |
+| Date | Time (Madrid) | Cycle | Activity | Issue | Format | Clip | Published |
+|---|---|---|---|---|---|---|---|
+| Mon 19 Oct 2026 | 12:00 CEST | 2 | Reflexive verbs | #68 | Reel | `reflexive-verbs-reel.mp4` | Not recorded |
+| Thu 22 Oct 2026 | 12:00 CEST | 2 | Reflexive verbs | #68 | Feed post | `reflexive-verbs-feed.mp4` | Not recorded |
+| Mon 2 Nov 2026 | 12:00 CET | 3 | Present perfect | #69 | Reel | `present-perfect-reel.mp4` | Not recorded |
+| Thu 5 Nov 2026 | 12:00 CET | 3 | Present perfect | #69 | Feed post | `present-perfect-feed.mp4` | Not recorded |
+| Mon 16 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Reel | `present-continuous-reel.mp4` | As planned |
+| Thu 19 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Feed post | `present-continuous-feed.mp4` | As planned |
+
+Present continuous went live in production on 7 Nov 2026, nine days before its
+Reel. Both Cycle 4 posts went out on their planned dates.
 
 Madrid moves from CEST to CET on Sun 25 Oct, so 12:00 Madrid is 10:00 UTC in October
 and 11:00 UTC in November.
