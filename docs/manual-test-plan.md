@@ -125,6 +125,9 @@ Known behavior: the notebook keeps the newest 500 entries by last miss. Covered 
 | 5.7 | T | Menu > On your shelf | Every activity not on the board is listed with "Not started", "In progress", "Finished" ("Done <date> · repeat from <date>") or "Repeat due". "Add to board" moves it to the board. With nothing on the shelf: "Every activity is on your board." "Edit your activities" opens the Selection screen. Behavior matches the How to use page |
 | 5.8 | T | Reload after each step above | Values persist |
 | 5.9 | T | Streak panel with one activity on the board | Reads "Goal: a round in your 1 activity"; with more, "Goal: a round in all N activities". N matches the tiles on the board |
+| 5.10 | T | Weekend rule. Needs days to pass: change the device date, or check over a real weekend. Complete Friday, skip Saturday and Sunday, open the board on Monday | The streak still shows Friday's count. Completing Monday adds one |
+| 5.11 | T | Complete Friday and Saturday, skip Sunday, complete Monday | Saturday and Monday each add one |
+| 5.12 | T | Skip a Friday, or skip Monday after a weekend, then open the board the next day | The streak shows 0. Completing that day starts it at 1 |
 
 ## 5a. Choosing activities (Board and Shelf)
 

@@ -99,6 +99,9 @@ content. Each links to the record that explains it.
     use `.primary` or `.secondary`; a screen may only size or place them. Every
     padding uses a `--space-*` token. See
     [0018](0018-one-stylesheet-per-thing-styled.md).
+23. The streak skips a Saturday or Sunday not done; a missed weekday ends it.
+    A streak rule change never recalculates the stored count. See
+    [0019](0019-missed-weekend-keeps-streak.md).
 
 ## Index
 
@@ -122,3 +125,4 @@ content. Each links to the record that explains it.
 | [0016](0016-flashcards-number-of-words.md) | Flashcards: chosen number of words sets the round and the daily goal | Accepted | 2026-12-05 |
 | [0017](0017-group-keys-not-labels.md) | Groups are stored by key, never by the text on screen | Accepted | 2026-11-24 |
 | [0018](0018-one-stylesheet-per-thing-styled.md) | One stylesheet per thing styled, spacing on a 4px scale, two button variants | Accepted | 2026-12-09 |
+| [0019](0019-missed-weekend-keeps-streak.md) | A missed weekend does not break the streak | Accepted | 2026-12-09 |
