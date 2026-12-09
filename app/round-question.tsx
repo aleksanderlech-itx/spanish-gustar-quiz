@@ -66,6 +66,8 @@ export default function RoundQuestion({
   const [typed, setTyped] = useState("");
   const [showChart, setShowChart] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const chartRef = useRef<HTMLDialogElement | null>(null);
   const total = stepKeys.length;
 
   useEffect(() => {
@@ -76,6 +78,17 @@ export default function RoundQuestion({
     if (mode === "type") window.requestAnimationFrame(() => inputRef.current?.focus());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, question]);
+
+  useEffect(() => {
+    // Once answered, the option buttons or the input are disabled and would drop focus to the page.
+    // Focus the Next button instead, so Enter advances: type, Enter, Enter.
+    if (isSubmitted) nextRef.current?.focus({ preventScroll: true });
+  }, [isSubmitted, index]);
+
+  useEffect(() => {
+    // The native modal <dialog> traps focus, closes on Escape and returns focus to the Stuck button.
+    if (showChart && !chartRef.current?.open) chartRef.current?.showModal();
+  }, [showChart]);
 
   useEffect(() => {
     // Fallback for iOS Safari, where 100dvh doesn't always react to the on-screen keyboard:
@@ -226,6 +239,9 @@ export default function RoundQuestion({
           </>
         )}
 
+        <p className="sr-only" role="status">
+          {isSubmitted ? `${isCorrect ? "Correct." : `Not quite. The answer is ${question.answer}.`}${feedback ? "" : ` ${question.explanation}`}` : ""}
+        </p>
         {isSubmitted && (
           <div className={`round-explain ${isCorrect ? "round-explain-correct" : "round-explain-wrong"}`}>
             <span className={`round-explain-label ${isCorrect ? "round-explain-label-correct" : "round-explain-label-wrong"}`}>
@@ -238,15 +254,15 @@ export default function RoundQuestion({
 
       <footer className="round-footer">
         <button type="button" className="secondary round-skip" onClick={onSkip}>Skip</button>
-        <button type="button" className="primary round-next" disabled={primaryDisabled} onClick={primaryAction}>
+        <button ref={nextRef} type="button" className="primary round-next" disabled={primaryDisabled} onClick={primaryAction}>
           {primaryLabel}
         </button>
       </footer>
 
       {showChart && (
-        <div className="round-chart-overlay" role="dialog" aria-modal="true" aria-label={chartLabel}>
-          <VerbChart quizId={quizId} infinitive={question.group} onClose={() => setShowChart(false)} />
-        </div>
+        <dialog ref={chartRef} className="round-chart-overlay" aria-label={chartLabel} onClose={() => setShowChart(false)}>
+          <VerbChart quizId={quizId} infinitive={question.group} onClose={() => chartRef.current?.close()} />
+        </dialog>
       )}
       </main>
     </>
