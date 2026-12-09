@@ -42,6 +42,7 @@ export const HELP_CONTENT: Record<HelpTopic, HelpContent> = {
       "Capital letters and punctuation are added for you: just put the words in order.",
       "Check is ready once every word is placed. Some sentences have more than one right order, and any of them counts.",
       "After checking, read the explanation and press the speaker to hear the sentence. Misses are saved to your mistake notebook.",
+      "The ‹ button, the arrow keys or a swipe show the sentences you have already answered. You can read them but not change them.",
     ],
     guideHref: "/how-to-use#sentence-builder",
     tutorial: "how-to-use",

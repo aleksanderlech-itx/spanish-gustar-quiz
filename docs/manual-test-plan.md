@@ -177,6 +177,8 @@ Sentence Builder starts on the shelf for existing users and is not part of the s
 | 5b.11 | B | Isolation: play in test mode, then open a tab without `?test=1` | Real Sentence Builder progress, notebook and streak are unchanged |
 | 5b.12 | N | Open `exports/sentence-builder.csv` in the repo | One row per sentence with every accepted order. Owner sample check before release: read about 20 rows and confirm the Spanish is natural and no other correct order is missing |
 | 5b.13 | N | Open `/notes/spanish-word-order` | The article loads, is listed on `/notes`, and links to Sentence Builder |
+| 5b.14 | T | Review (#186): build sentence 1 wrong, sentence 2 right, skip sentence 3, place one word of sentence 4, then tap ‹ | "Reviewing 3 of 5" with "Skipped", the correct sentence, the speaker and the explanation. ‹ shows sentence 2 "Correct", ‹ again sentence 1 with your words, misplaced ones marked, and the correct sentence. No pool, Undo or Reset; Backspace does nothing |
+| 5b.15 | T | Review navigation in Sentence Builder: ‹ ›, arrow keys, a swipe on a phone, then "Back to sentence 4", also in a mistakes retry | Each moves one sentence. "Back to sentence 4" returns with the placed word still there. ‹ is disabled on sentence 1 |
 
 ## 5c. Conditionals
 

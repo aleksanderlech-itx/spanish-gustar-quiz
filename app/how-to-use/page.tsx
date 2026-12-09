@@ -153,6 +153,7 @@ export default function HowToUsePage() {
             <li>Some pieces are a few words that always go together, such as se lo or por favor. Capital letters and punctuation are added for you.</li>
             <li><UiLabel>Check</UiLabel> is ready once every word is placed. The whole sentence is right or wrong; when Spanish allows more than one order, any of them counts.</li>
             <li>After checking you see your sentence above the correct one, with misplaced words marked, the explanation and a speaker to hear it. Misses go to your mistake notebook, and a round counts toward your daily goal like a quiz round.</li>
+            <li>As in a quiz round, <UiLabel>‹</UiLabel>, the arrow keys or a swipe show the sentences you have already answered, read-only. <UiLabel>Back to sentence</UiLabel> returns to the one you were building, with your words still in place.</li>
           </ul>
         </div>
       </section>
