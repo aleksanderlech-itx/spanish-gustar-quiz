@@ -22,11 +22,13 @@ export type Slide =
 
 export type Lesson = {
   id: string;
-  /** The roadmap cycle and the GitHub issue the activity ships under. */
-  cycle: number;
+  /** The roadmap cycle and the GitHub issue the activity ships under. Off-roadmap activities have no cycle. */
+  cycle?: number;
   issue: number;
   title: string;
   hook: string;
+  /** The two lines under the title on the end card. Defaults to about 150 sentences in Choose or Type mode. */
+  endCard?: [string, string];
   slides: Slide[];
 };
 
@@ -197,6 +199,117 @@ export const LESSONS: Lesson[] = [
         options: ["son", "están", "estamos"],
         answer: "están",
         why: "Ellos takes están + durmiendo.",
+      },
+    ],
+  },
+  {
+    id: "sentence-builder",
+    cycle: 5,
+    issue: 72,
+    title: "Sentence Builder",
+    hook: "Spanish word order is freer than English, but it is not free.",
+    endCard: ["About 100 sentences to build", "Free, no sign-up"],
+    slides: [
+      {
+        kind: "examples",
+        eyebrow: "Questions",
+        title: "The question word comes first",
+        lines: [
+          { es: "*¿Dónde* están los tenedores?", en: "Where are the forks?", note: "Then the verb, then the subject" },
+          { es: "*¿Cómo* estuvo tu cumpleaños?", en: "How was your birthday?", note: "The subject goes after the verb" },
+        ],
+      },
+      {
+        kind: "examples",
+        eyebrow: "Negatives",
+        title: "No sits right before the verb",
+        lines: [
+          { es: "*No* sé nada de música.", en: "I don't know anything about music.", note: "Nada follows the verb" },
+          { es: "*No* se lo digas.", en: "Don't tell him.", note: "Before any pronoun too" },
+        ],
+      },
+      {
+        kind: "examples",
+        eyebrow: "Object pronouns",
+        title: "Where the pronoun goes",
+        lines: [
+          { es: "*Te* diré el resto mañana.", en: "I'll tell you the rest tomorrow.", note: "Before a conjugated verb" },
+          { es: "No necesito decir*te* nada.", en: "I don't need to tell you anything.", note: "Or attached to an infinitive" },
+        ],
+      },
+      {
+        kind: "contrast",
+        eyebrow: "Free, but not too free",
+        title: "Both orders are right",
+        labels: ["Time first", "Time last"],
+        pairs: [
+          [{ es: "*Ayer* estuve en Boston.", en: "I was in Boston yesterday." }, { es: "Estuve en Boston *ayer*.", en: "I was in Boston yesterday." }],
+        ],
+      },
+      {
+        kind: "quiz",
+        prompt: "No ___ lo digas.",
+        en: "Don't tell him.",
+        options: ["le", "se", "me"],
+        answer: "se",
+        why: "Le turns into se before lo.",
+      },
+    ],
+  },
+  {
+    id: "conditionals",
+    issue: 180,
+    title: "Conditionals",
+    hook: "Real, imagined or too late? The tense after si tells you.",
+    slides: [
+      {
+        kind: "examples",
+        eyebrow: "Three kinds of si clause",
+        title: "Real, imagined, too late",
+        lines: [
+          { es: "Si *tengo* tiempo, *iré*.", en: "If I have time, I'll go.", note: "Real: present, then future" },
+          { es: "Si *tuviera* tiempo, *iría*.", en: "If I had time, I'd go.", note: "Imagined: imperfect subjunctive, then conditional" },
+          { es: "Si *hubiera tenido* tiempo, *habría ido*.", en: "If I had had time, I'd have gone.", note: "Too late: hubiera, then habría" },
+        ],
+      },
+      {
+        kind: "list",
+        eyebrow: "Irregular stems",
+        title: "Learn these by heart",
+        items: [
+          ["tener", "*tendría*"],
+          ["hacer", "*haría*"],
+          ["decir", "*diría*"],
+          ["poder", "*podría*"],
+          ["salir", "*saldría*"],
+          ["querer", "*querría*"],
+        ],
+      },
+      {
+        kind: "examples",
+        eyebrow: "Watch out",
+        title: "Never the conditional after si",
+        lines: [
+          { es: "Si tendría tiempo…", wrong: true, note: "Not the conditional" },
+          { es: "Si *tuviera* tiempo…", en: "If I had time…", note: "The imperfect subjunctive" },
+        ],
+      },
+      {
+        kind: "examples",
+        eyebrow: "Polite requests",
+        title: "The conditional softens it",
+        lines: [
+          { es: "*¿Podría* ayudarme?", en: "Could you help me?" },
+          { es: "Me *gustaría* un café.", en: "I'd like a coffee." },
+        ],
+      },
+      {
+        kind: "quiz",
+        prompt: "Si ___ dinero, viajaría más.",
+        en: "If I had money, I'd travel more.",
+        options: ["tendría", "tuviera", "tendré"],
+        answer: "tuviera",
+        why: "Viajaría is conditional, so si takes tuviera.",
       },
     ],
   },
