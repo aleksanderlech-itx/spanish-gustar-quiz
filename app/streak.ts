@@ -1,4 +1,5 @@
-import { isQuizReinstated, isRepeatDue, readAllCompletions, repeatDueDate } from "./quiz-completion.ts";
+import { isRepeatDue, readAllCompletions, repeatDueDate } from "./quiz-completion.ts";
+import { boardActivityIds, hasChosenBoard } from "./board-state.ts";
 import { ACTIVITY_REGISTRY, type ActivityId } from "./activity-registry.ts";
 import { markDayCelebrationPending } from "./day-celebration.ts";
 import { appStorage } from "./storage.ts";
@@ -29,12 +30,6 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 export const dayKey = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
-const previousDayKey = (date: Date) => {
-  const previous = new Date(date);
-  previous.setDate(previous.getDate() - 1);
-  return dayKey(previous);
-};
-
 const isActivityId = (value: unknown): value is ActivityId => (ACTIVITY_IDS as readonly string[]).includes(value as string);
 
 /**
@@ -59,15 +54,20 @@ const existedOn = (activity: ActivityId, day: string) => {
 
 type CompletedDays = Record<string, ActivityId[]>;
 
-const readCompletedDays = (): CompletedDays => {
+/**
+ * Locked days exactly as stored, unknown activity ids included. Activity ids are permanent
+ * (decision 0009): an id this build doesn't know (renamed, removed, or from a newer build)
+ * is kept on every write, so it is never erased from past days. Only the goal check filters.
+ */
+const readStoredCompletedDays = (): Record<string, string[]> => {
   if (typeof window === "undefined") return {};
   try {
     const raw = appStorage.getItem(COMPLETED_DAYS_KEY);
     const parsed = raw ? (JSON.parse(raw) as unknown) : {};
-    const days: CompletedDays = {};
+    const days: Record<string, string[]> = {};
     if (parsed && typeof parsed === "object") {
       for (const [day, activities] of Object.entries(parsed as Record<string, unknown>)) {
-        if (Array.isArray(activities)) days[day] = activities.filter(isActivityId);
+        if (Array.isArray(activities)) days[day] = activities.filter((id): id is string => typeof id === "string");
       }
     }
     return days;
@@ -76,8 +76,15 @@ const readCompletedDays = (): CompletedDays => {
   }
 };
 
+/** Locked days for the goal check: only activity ids this build knows. A locked day stays locked even if none are left. */
+const readCompletedDays = (): CompletedDays => {
+  const days: CompletedDays = {};
+  for (const [day, activities] of Object.entries(readStoredCompletedDays())) days[day] = activities.filter(isActivityId);
+  return days;
+};
+
 const lockCompletedDay = (day: string, required: ActivityId[]) => {
-  const days = readCompletedDays();
+  const days = readStoredCompletedDays();
   if (days[day]) return;
   days[day] = required;
   try {
@@ -87,22 +94,27 @@ const lockCompletedDay = (day: string, required: ActivityId[]) => {
   }
 };
 
-/** What the daily goal is judged against: the completion dates, the current moment, and the locked days. */
-type GoalContext = { completions: Record<string, string>; now: Date; locked: CompletedDays };
+/** What the daily goal is judged against: the completion dates, the current moment, the locked days, and the Board. */
+type GoalContext = { completions: Record<string, string>; now: Date; locked: CompletedDays; board: ActivityId[] };
+
+/**
+ * Today's Board (decision 0008). Before the first Selection it is the Activities played so far, less
+ * Finished quizzes that aren't Repeat due, so a new user's first round already counts.
+ */
+const boardFor = (now: Date, completions: Record<string, string>): ActivityId[] => {
+  const ids = boardActivityIds();
+  if (hasChosenBoard()) return ids;
+  return ids.filter((id) => !completions[id] || isRepeatDue(completions[id], now));
+};
 
 const goalContext = (now: Date, completions = readAllCompletions()): GoalContext =>
-  ({ completions, now, locked: readCompletedDays() });
+  ({ completions, now, locked: readCompletedDays(), board: boardFor(now, completions) });
 
-/** Mirrors isQuizHiddenFromBoard: a finished quiz is off the board until its repeat is due or it's shown again. */
-const isOnBoard = (activity: ActivityId, ctx: GoalContext) => {
-  if (activity === "flashcards") return true;
-  const completedAt = ctx.completions[activity];
-  return !completedAt || isRepeatDue(completedAt, ctx.now) || isQuizReinstated(activity);
-};
+const isOnBoard = (activity: ActivityId, ctx: GoalContext) => ctx.board.includes(activity);
 
 /**
  * A locked (already completed) day keeps the requirement it was completed against. Today
- * requires exactly what's on the board: the same visibility rule the board uses. Past
+ * requires exactly what's on the Board. Past
  * unlocked days fall back to the completion-date exemption, since the board's past state isn't stored.
  */
 const requiredActivitiesOn = (day: string, ctx: GoalContext): ActivityId[] => {
@@ -113,8 +125,9 @@ const requiredActivitiesOn = (day: string, ctx: GoalContext): ActivityId[] => {
   return live.filter((id) => !isExemptOn(id, day, ctx.completions));
 };
 
+/** A day with nothing required (an empty Board, briefly, after its last Activity is Finished) counts once any round was played. */
 const isDayComplete = (record: Set<ActivityId> | undefined, day: string, ctx: GoalContext) =>
-  !!ctx.locked[day] || (!!record && requiredActivitiesOn(day, ctx).every((id) => record.has(id)));
+  !!ctx.locked[day] || (!!record && record.size > 0 && requiredActivitiesOn(day, ctx).every((id) => record.has(id)));
 
 /** Locks today once it's complete, so its requirement can't grow afterwards. */
 const lockTodayIfComplete = (records: Records, ctx: GoalContext) => {
@@ -125,17 +138,18 @@ const lockTodayIfComplete = (records: Records, ctx: GoalContext) => {
   ctx.locked = { ...ctx.locked, [today]: required };
 };
 
-const readRecords = (): Records => {
+/** The ledger exactly as stored, unknown activity ids included (see readStoredCompletedDays). */
+const readStoredRecords = (): Map<string, Set<string>> => {
   if (typeof window === "undefined") return new Map();
   try {
     const raw = appStorage.getItem(STREAK_KEY);
     const parsed = raw ? (JSON.parse(raw) as unknown) : {};
-    const records: Records = new Map();
+    const records = new Map<string, Set<string>>();
     if (parsed && typeof parsed === "object") {
       for (const [day, activities] of Object.entries(parsed as Record<string, unknown>)) {
         if (!Array.isArray(activities)) continue;
-        const valid = activities.filter(isActivityId);
-        if (valid.length) records.set(day, new Set(valid));
+        const ids = activities.filter((id): id is string => typeof id === "string");
+        if (ids.length) records.set(day, new Set(ids));
       }
     }
     return records;
@@ -144,9 +158,19 @@ const readRecords = (): Records => {
   }
 };
 
-const writeRecords = (records: Records) => {
+/** The ledger for the goal check: only activity ids this build knows. */
+const readRecords = (): Records => {
+  const records: Records = new Map();
+  readStoredRecords().forEach((ids, day) => {
+    const known = [...ids].filter(isActivityId);
+    if (known.length) records.set(day, new Set(known));
+  });
+  return records;
+};
+
+const writeRecords = (records: Map<string, Set<string>>) => {
   try {
-    const obj: Record<string, ActivityId[]> = {};
+    const obj: Record<string, string[]> = {};
     records.forEach((set, day) => { obj[day] = [...set]; });
     appStorage.setItem(STREAK_KEY, JSON.stringify(obj));
   } catch {
@@ -184,16 +208,35 @@ const writeCounter = (counter: StreakCounter) => {
   }
 };
 
-/** Still running while the last completed day is today or yesterday. */
-const isAlive = (counter: StreakCounter, now: Date) =>
-  counter.lastCompletedDay === dayKey(now) || counter.lastCompletedDay === previousDayKey(now);
+/** Saturday or Sunday, in local time. Missing one never ends the streak (decision 0019). */
+const isWeekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6;
+
+/**
+ * Still running while the last completed day is today, or every day between it and today is a
+ * Saturday or Sunday (yesterday included). A missed weekday ends it; a missed weekend day doesn't.
+ */
+const isAlive = (counter: StreakCounter, now: Date) => {
+  const last = counter.lastCompletedDay;
+  if (!last) return false;
+  if (last === dayKey(now)) return true;
+  const cursor = new Date(now);
+  cursor.setDate(cursor.getDate() - 1);
+  // At most two weekend days sit between a weekday and today, so this stops within three steps.
+  while (dayKey(cursor) > last) {
+    if (!isWeekend(cursor)) return false;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return dayKey(cursor) === last;
+};
 
 /** One-time seed for devices without a v2 counter: take the streak the ledger shows. */
 const seedCounter = (records: Records, ctx: GoalContext): StreakCounter => {
   const count = streakFrom(records, ctx);
   if (!count) return { count: 0, lastCompletedDay: null };
-  const today = dayKey(ctx.now);
-  return { count, lastCompletedDay: isDayComplete(records.get(today), today, ctx) ? today : previousDayKey(ctx.now) };
+  // The most recent completed day: today, or the latest before it (skipped weekend days sit in between).
+  const cursor = new Date(ctx.now);
+  while (!isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) cursor.setDate(cursor.getDate() - 1);
+  return { count, lastCompletedDay: dayKey(cursor) };
 };
 
 const readCounter = (records: Records, ctx: GoalContext): StreakCounter => {
@@ -213,10 +256,11 @@ const readCounter = (records: Records, ctx: GoalContext): StreakCounter => {
 export const recordActivityToday = (activity: ActivityId, now = new Date()) => {
   if (typeof window === "undefined") return;
   const today = dayKey(now);
-  const ctx = goalContext(now);
   // Seed from the ledger as it stood before this round, so this round's day isn't counted twice.
-  const counter = readCounter(readRecords(), ctx);
+  const counter = readCounter(readRecords(), goalContext(now));
   mergeActivityDays([{ activity, day: today }]);
+  // Judged after the round is recorded: before the first Selection, playing an Activity puts it on the Board.
+  const ctx = goalContext(now);
   const alive = isAlive(counter, now);
   const records = readRecords();
   lockTodayIfComplete(records, ctx);
@@ -270,10 +314,10 @@ export const readFlashcardDaysReviewed = (): string[] => {
  */
 export const mergeActivityDays = (entries: Array<{ activity: ActivityId; day: string }>) => {
   if (typeof window === "undefined" || !entries.length) return;
-  const records = readRecords();
+  const records = readStoredRecords();
   let changed = false;
   for (const { activity, day } of entries) {
-    const set = records.get(day) ?? new Set<ActivityId>();
+    const set = records.get(day) ?? new Set<string>();
     if (set.has(activity)) continue;
     set.add(activity);
     records.set(day, set);
@@ -282,8 +326,9 @@ export const mergeActivityDays = (entries: Array<{ activity: ActivityId; day: st
   if (changed) writeRecords(records);
 };
 
-/** Consecutive days ending today (or yesterday, if today isn't fully done yet) where every required
- * activity was completed. Ledger-based; only used to seed the stored counter. */
+/** Completed days ending today (or yesterday, if today isn't fully done yet), counted back until a weekday
+ * that wasn't completed. A Saturday or Sunday not completed is skipped, not a break. Ledger-based; only
+ * used to seed the stored counter. */
 export const currentStreak = (records: Records, today = new Date(), completions = readAllCompletions()): number =>
   streakFrom(records, goalContext(today, completions));
 
@@ -291,11 +336,11 @@ const streakFrom = (records: Records, ctx: GoalContext): number => {
   const cursor = new Date(ctx.now);
   if (!isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) cursor.setDate(cursor.getDate() - 1);
   let streak = 0;
-  while (isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) {
-    streak += 1;
+  for (;;) {
+    if (isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) streak += 1;
+    else if (!isWeekend(cursor)) return streak;
     cursor.setDate(cursor.getDate() - 1);
   }
-  return streak;
 };
 
 export type WeekDay = { letter: string; status: "done" | "today" | "future"; doneCount: number; total: number };

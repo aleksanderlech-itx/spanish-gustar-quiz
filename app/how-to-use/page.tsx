@@ -81,7 +81,7 @@ export default function HowToUsePage() {
         <div className={styles.sectionBody}>
           <h2>What Spanish Quizzes is about</h2>
           <p>
-            Spanish Quizzes is a focused practice app for Spanish grammar and vocabulary. Pick a grammar topic from the home board, or practise common verbs with Spanish Verb Flashcards.
+            Spanish Quizzes is a focused practice app for Spanish grammar and vocabulary. Pick a grammar topic from the home board, put whole sentences in order in Sentence Builder, or practise common verbs with Spanish Verb Flashcards.
           </p>
           <p>
             The home board shows what is due, what you have studied, and your progress. Quiz rounds keep their own history, filters, and scores. Flashcards save each card&apos;s review box and next due date on this device.
@@ -124,7 +124,7 @@ export default function HowToUsePage() {
         <div className={styles.sectionBody}>
           <h2>How to use Spanish Verb Flashcards</h2>
           <p>Flashcards use the Leitner system: cards you remember return less often, while cards you miss come back quickly.</p>
-          <p>Choose <UiLabel>All</UiLabel>, <UiLabel>Easy</UiLabel>, <UiLabel>Medium</UiLabel>, or <UiLabel>Hard</UiLabel> to filter the deck. A session has up to 20 cards, with due cards shown before new ones.</p>
+          <p>Choose <UiLabel>All</UiLabel>, <UiLabel>Easy</UiLabel>, <UiLabel>Medium</UiLabel>, or <UiLabel>Hard</UiLabel> under Difficulty to filter the deck, and 5, 10, or 20 under Number of words. A session has up to that many cards (20 unless you change it), with due cards shown before new ones. Your daily flashcard goal on the board is the same number of cards.</p>
           <ol>
             <li>Read the Spanish verb and think of its English meaning.</li>
             <li>Select <UiLabel>Reveal</UiLabel>, or tap the card, to see the answer and example sentence.</li>
@@ -142,19 +142,33 @@ export default function HowToUsePage() {
         </div>
       </section>
 
-      <section className={styles.section} id="interface">
+      <section className={styles.section} id="sentence-builder">
         <p className={styles.sectionNumber}>04</p>
+        <div className={styles.sectionBody}>
+          <h2>How to use Sentence Builder</h2>
+          <p>Sentence Builder practises word order: you see an English sentence and put the Spanish words in the right order. Choose a round length and, if you like, a difficulty or a pattern such as questions, negatives or object pronouns.</p>
+          <ul>
+            <li>Tap a word to add it to the end of your sentence. Tap a word in your sentence to send it back. <UiLabel>Undo</UiLabel> removes the last word and <UiLabel>Reset</UiLabel> clears them all; on a keyboard, Backspace undoes.</li>
+            <li>Some pieces are a few words that always go together, such as se lo or por favor. Capital letters and punctuation are added for you.</li>
+            <li><UiLabel>Check</UiLabel> is ready once every word is placed. The whole sentence is right or wrong; when Spanish allows more than one order, any of them counts.</li>
+            <li>After checking you see your sentence above the correct one, with misplaced words marked, the explanation and a speaker to hear it. Misses go to your mistake notebook, and a round counts toward your daily goal like a quiz round.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.section} id="interface">
+        <p className={styles.sectionNumber}>05</p>
         <div className={styles.sectionBody}>
           <h2>What the interface elements mean</h2>
           <div className={styles.definitionGrid}>
             <div>
               <h3>Home board</h3>
               <dl>
-                <dt>Today&apos;s board</dt><dd>Your quizzes and deck, prioritised by what needs attention.</dd>
+                <dt>Today&apos;s board</dt><dd>The activities on your board, prioritised by what needs attention. Change them any time under <UiLabel>Your activities</UiLabel>.</dd>
                 <dt>due</dt><dd>Questions or cards ready to practise now.</dd>
                 <dt>done / studied</dt><dd>Material you have already practised.</dd>
                 <dt>Percentage</dt><dd>Your progress through that activity.</dd>
-                <dt>Streak and week</dt><dd>A view of recent practice consistency, not a grade. A day counts once every activity is done; do it again the next calendar day, at any time, to keep the streak.</dd>
+                <dt>Streak and week</dt><dd>A view of recent practice consistency, not a grade. A day counts once every activity on your board is done; do it again the next calendar day, at any time, to keep the streak. Saturday and Sunday are optional: a weekend day done adds to the streak, one skipped does not end it.</dd>
               </dl>
             </div>
             <div>
@@ -171,33 +185,51 @@ export default function HowToUsePage() {
           <h3>Drawer menu</h3>
           <p>The <span className={styles.menuExample} role="img" aria-label="three-line menu icon"><span className="hamburger-icon" aria-hidden="true"><span /><span /><span /></span></span> button in the top-left corner of each page opens the drawer. Screen readers announce it as “Open menu”.</p>
           <dl className={styles.drawerGuide}>
+            <dt>On your shelf</dt><dd>Activities that are not on your board and not part of your daily goal, each with <UiLabel>Add to board</UiLabel>, plus <UiLabel>Edit your activities</UiLabel>.</dd>
             <dt>Progress &amp; history</dt><dd>Rounds played, average accuracy, flashcards studied, weak areas, and recent rounds.</dd>
             <dt>Weekly recap</dt><dd>Your number of rounds and average accuracy for the current week.</dd>
             <dt>Mistake notebook</dt><dd>Rules connected to answers you have missed.</dd>
             <dt>Backup &amp; restore</dt><dd>Download your progress or import a previously saved backup.</dd>
-            <dt>Settings</dt><dd>Reset local progress or return a finished activity to the main board.</dd>
+            <dt>Settings</dt><dd>Reset local progress on this device.</dd>
             <dt>Notes</dt><dd>Short grammar articles with links to related quiz topics.</dd>
           </dl>
+          <p>At the bottom of every page, <UiLabel>Privacy</UiLabel> explains what the app stores and which outside services it uses. <UiLabel>Cookie settings</UiLabel> lets you accept or reject analytics at any time; nothing is loaded until you accept.</p>
           <p>Use the theme icon at the top-right of a page, or the theme control in the home board&apos;s desktop sidebar, to change appearance without changing your learning data.</p>
         </div>
       </section>
 
+      <section className={styles.section} id="your-board">
+        <p className={styles.sectionNumber}>06</p>
+        <div className={styles.sectionBody}>
+          <h2>Choosing your activities</h2>
+          <p>Your daily goal is a round in every activity on your board, so the board holds only what you choose. Everything else waits on your shelf, the first item in the menu.</p>
+          <ul>
+            <li>Your first board holds Gustar, Por vs Para, Preterite vs Imperfect and Saber vs Conocer, plus any activity you already practised through a link. On that first visit a short welcome message points to the rest of the activities, listed below your board under <UiLabel>On your shelf</UiLabel>.</li>
+            <li>Open the menu and select <UiLabel>On your shelf</UiLabel> to see every activity that is not on your board and <UiLabel>Add to board</UiLabel> to bring one in. To change the whole choice, select <UiLabel>Edit your activities</UiLabel> (also <UiLabel>Your activities</UiLabel> in the desktop sidebar). At least one activity stays on your board.</li>
+            <li>When you finish every sentence in a topic, it moves to your shelf and the board suggests up to three activities to add. The one you just finished can be among them. Adding a finished topic starts its sentences over; your mistakes stay.</li>
+            <li>A month after you finish a topic it is marked <UiLabel>Repeat due</UiLabel> on your shelf and suggested first. It does not come back on its own.</li>
+            <li>New activities appear once as a suggestion. Nothing is added to your board unless you choose it.</li>
+            <li>You can still open an activity on your shelf through a link. That round is practice only, and its results offer <UiLabel>Add to your board</UiLabel>.</li>
+          </ul>
+        </div>
+      </section>
+
       <section className={styles.section} id="backup">
-        <p className={styles.sectionNumber}>05</p>
+        <p className={styles.sectionNumber}>07</p>
         <div className={styles.sectionBody}>
           <h2>Backup and restore</h2>
           <p>Your learning progress is kept in browser storage on the device you are using. If you clear browser data or move to another browser or device, that local progress does not automatically follow you.</p>
           <ul>
-            <li>Select <UiLabel>Download backup</UiLabel> to save a JSON backup file containing quiz and flashcard progress and your mistake notebook.</li>
-            <li>Select <UiLabel>Import backup</UiLabel> and choose a previous backup file to restore it.</li>
+            <li>Select <UiLabel>Download backup</UiLabel> to save a JSON backup file containing quiz and flashcard progress, your streak, your mistake notebook and your quiz and flashcard settings.</li>
+            <li>Select <UiLabel>Import backup</UiLabel> and choose a previous backup file to restore it. The file is checked first and you confirm before it replaces the progress on this device. A damaged file changes nothing.</li>
             <li>Download a backup before moving devices, clearing browser data, or resetting progress.</li>
-            <li><UiLabel>Reset all progress</UiLabel> removes saved quiz and flashcard progress from the current device. Use it only when you want to start over.</li>
+            <li><UiLabel>Reset all progress</UiLabel> removes saved progress and settings from the current device. Use it only when you want to start over.</li>
           </ul>
         </div>
       </section>
 
       <section className={styles.section} id="mistakes">
-        <p className={styles.sectionNumber}>06</p>
+        <p className={styles.sectionNumber}>08</p>
         <div className={styles.sectionBody}>
           <h2>Mistake notebook</h2>
           <p>The Mistake notebook collects the grammar rules connected to incorrect quiz answers. It is designed for targeted review: instead of reading every rule again, you can see the areas that actually caused problems.</p>
@@ -207,7 +239,7 @@ export default function HowToUsePage() {
       </section>
 
       <section className={styles.section} id="tips">
-        <p className={styles.sectionNumber}>07</p>
+        <p className={styles.sectionNumber}>09</p>
         <div className={styles.sectionBody}>
           <h2>Useful practice tips</h2>
           <ul>

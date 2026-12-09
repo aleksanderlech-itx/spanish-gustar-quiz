@@ -22,6 +22,8 @@ context." It repeats the answer and never says what in the sentence decides it.
 - At most 2 sentences and 200 characters.
 - Do not open by restating the answer ("Use “X”...").
 - No em dashes or en dashes.
+- Never say that another answer would also work or is also correct. If it is,
+  the item breaks project rule 13: change the sentence, not the explanation.
 - Every item outside Por vs Para carries a `cue` field: a word or phrase copied
   from the sentence (outside the blank) that the explanation names verbatim.
   Por vs Para keeps its per-sentence explanations from #109 and is exempt from
@@ -53,7 +55,7 @@ falls back to the subtopic rule only when an item has none. Do not write a
 separate set of retry templates.
 
 To find the item again, a notebook entry must store the quiz id and the
-question id. Question ids are stable (gustar 1 to 150, ser/estar 2001 to 2150,
-preterite/imperfect 3001 to 3150, por/para 4001 to 4150, object pronouns 5001
-to 5150, saber/conocer 6001 to 6150, reflexive verbs 7001 to 7150, present perfect
-8001 to 8150).
+question id. Question ids are written in each seed row and are permanent
+(`docs/decisions/0007-question-ids-are-explicit-and-permanent.md`). Each
+quiz has its own block of ids, starting at a multiple of 1000 (gustar starts at
+1); `tests/question-id-snapshot.json` holds the exact ids.

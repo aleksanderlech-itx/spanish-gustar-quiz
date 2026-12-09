@@ -1,16 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { cookies, headers } from "next/headers";
-import "./globals.css";
-import "./issue-5-design.css";
-import "./quiz-layout-fix.css";
-import "./editorial-polish.css";
+import "./base.css";
+import "./tokens.css";
+import "./buttons.css";
+import "./board.css";
+import "./topic.css";
+import "./round.css";
+import "./results.css";
+import "./flashcards.css";
+import "./verb-chart.css";
+import "./drawer.css";
+import "./dialogs.css";
 import "./activity-chrome.css";
 import "./test-mode.css";
 import "./mistakes.css";
+import "./activity-selection.css";
+import "./consent.css";
+import "./site-footer.css";
+import "./sentence-builder.css";
+import StoredDataUpgrade from "./stored-data-upgrade";
 import QuizSelector from "./quiz-selector";
 import TestMode from "./test-mode";
 import AnalyticsScripts from "./analytics-scripts";
+import ConsentBanner from "./consent-banner";
 import { SiteFooter } from "./site-footer";
 import { SITE_CONFIG } from "./site-config";
 import { isProductionHost } from "./is-production-host";
@@ -41,9 +54,6 @@ export const metadata: Metadata = {
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
     images: ["/og-image.png"],
-  },
-  other: {
-    "codex-preview": "development",
   },
   manifest: "/site.webmanifest",
   icons: {
@@ -107,12 +117,14 @@ export default async function RootLayout({
       <body className="antialiased">
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_PRE_PAINT_SCRIPT }} />
         {isProduction && <AnalyticsScripts gaId={GA_MEASUREMENT_ID} clarityId={CLARITY_PROJECT_ID} />}
+        <StoredDataUpgrade />
         <Suspense fallback={null}>
           <TestMode />
         </Suspense>
         <QuizSelector />
         {children}
         <SiteFooter />
+        <ConsentBanner />
       </body>
     </html>
   );

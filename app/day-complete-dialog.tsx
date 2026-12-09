@@ -63,7 +63,7 @@ export default function DayCompleteDialog({ open, streak, done, total, onClose }
           <div><strong>{done}/{total}</strong><span>activities</span></div>
           <div><strong>{streak}</strong><span lang="es">{streak === 1 ? "día seguido" : "días seguidos"}</span></div>
         </div>
-        <button type="button" className="day-complete-dismiss" lang="es" onClick={close} autoFocus>¡Vamos!</button>
+        <button type="button" className="primary day-complete-dismiss" lang="es" onClick={close} autoFocus>¡Vamos!</button>
       </div>
     </dialog>
   );

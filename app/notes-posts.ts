@@ -4,6 +4,21 @@ export type NotesPost = { href: string; title: string; excerpt: string };
 
 export const NOTES_POSTS: NotesPost[] = [
   {
+    href: "/notes/conditionals-mistakes",
+    title: "Spanish conditionals: si clauses and 4 common mistakes",
+    excerpt: "Si tuviera, not si tendría. The three kinds of si clause in one table, the polite conditional, the twelve irregular stems and the slips that keep coming back.",
+  },
+  {
+    href: "/notes/spanish-word-order",
+    title: "Spanish word order: questions, negatives and pronouns",
+    excerpt: "Where no, object pronouns, question words and haber go, and where Spanish lets the order move.",
+  },
+  {
+    href: "/notes/present-continuous-mistakes",
+    title: "4 mistakes learners make with the present continuous",
+    excerpt: "Estoy leyendo, not soy leyendo. The four slips that keep showing up with estar and the gerund.",
+  },
+  {
     href: "/notes/present-perfect-mistakes",
     title: "4 mistakes learners make with the present perfect",
     excerpt: "He comido, not tengo comido. The four slips that keep showing up with haber and the past participle.",

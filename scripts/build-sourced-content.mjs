@@ -4,14 +4,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 
-import { ALL_QUESTIONS } from "../app/quiz-data.ts";
-import { SER_ESTAR_QUESTIONS } from "../app/ser-estar-data.ts";
-import { PRETERITE_IMPERFECT_QUESTIONS } from "../app/preterite-imperfect-data.ts";
-import { POR_PARA_QUESTIONS } from "../app/por-para-data.ts";
-import { OBJECT_PRONOUN_QUESTIONS } from "../app/object-pronouns-data.ts";
-import { SABER_CONOCER_QUESTIONS } from "../app/saber-conocer-data.ts";
-import { REFLEXIVE_VERB_QUESTIONS } from "../app/reflexive-verbs-data.ts";
-import { PRESENT_PERFECT_QUESTIONS } from "../app/present-perfect-data.ts";
+import { QUIZ_CONFIG, QUIZ_IDS } from "../app/quiz-config.ts";
+import { SENTENCE_BUILDER_ITEMS } from "../app/sentence-builder-data.ts";
 import { FLASHCARD_VERBS } from "../app/flashcards-data.ts";
 import { CURATED_FLASHCARD_OVERRIDES } from "./curated-flashcard-overrides.mjs";
 import { CURATED_FLAGGED_QUIZ_OVERRIDES } from "./curated-flagged-quiz-overrides.mjs";
@@ -21,6 +15,8 @@ import { CURATED_POR_PARA_PAIRS } from "./curated-por-para-all.mjs";
 import { CURATED_SABER_CONOCER_PAIRS } from "./curated-saber-conocer-all.mjs";
 import { ORIGINAL_REFLEXIVE_VERB_PAIRS } from "./original-reflexive-verbs-pairs.mjs";
 import { ORIGINAL_PRESENT_PERFECT_PAIRS } from "./original-present-perfect-pairs.mjs";
+import { ORIGINAL_PRESENT_CONTINUOUS_PAIRS } from "./original-present-continuous-pairs.mjs";
+import { ORIGINAL_CONDITIONALS_PAIRS } from "./original-conditionals-pairs.mjs";
 import { PINNED_CORPUS_PAIRS } from "./pinned-corpus-pairs.mjs";
 import { RESTORED_GUSTAR_PAIRS } from "./restored-gustar-pairs.mjs";
 import { RESTORED_SER_ESTAR_PAIRS } from "./restored-ser-estar-pairs.mjs";
@@ -65,16 +61,8 @@ const corpusRows = corpusText
     "#12291569",
   ].some((id) => row.attribution.includes(id)));
 
-const groups = [
-  ["gustar", ALL_QUESTIONS],
-  ["ser-estar", SER_ESTAR_QUESTIONS],
-  ["preterite-imperfect", PRETERITE_IMPERFECT_QUESTIONS],
-  ["por-para", POR_PARA_QUESTIONS],
-  ["object-pronouns", OBJECT_PRONOUN_QUESTIONS],
-  ["saber-conocer", SABER_CONOCER_QUESTIONS],
-  ["reflexive-verbs", REFLEXIVE_VERB_QUESTIONS],
-  ["present-perfect", PRESENT_PERFECT_QUESTIONS],
-];
+// Every registered quiz, in registry order (issue #162): a new quiz is covered with no edit here.
+const groups = QUIZ_IDS.map((id) => [id, QUIZ_CONFIG[id].questions]);
 
 const fold = (value) => value.normalize("NFC").toLocaleLowerCase("es");
 const tokens = (value) => fold(value).match(/\p{L}+/gu) ?? [];
@@ -180,6 +168,19 @@ const RESTORED_PAIRS = {
   "reflexive-verbs": ORIGINAL_REFLEXIVE_VERB_PAIRS,
   // Written for this bank from the start (#69), so every pair is original content.
   "present-perfect": ORIGINAL_PRESENT_PERFECT_PAIRS,
+  // Written for this bank from the start (#70), so every pair is original content.
+  "present-continuous": ORIGINAL_PRESENT_CONTINUOUS_PAIRS,
+  // Written for this bank from the start (off-roadmap, approved 2026-11-28), so every pair is original content.
+  conditionals: ORIGINAL_CONDITIONALS_PAIRS,
+};
+
+// Hand-curated pairs per bank. A bank without curated pairs is simply absent.
+const CURATED_PAIRS = {
+  gustar: CURATED_QUIZ_OVERRIDES.gustar,
+  "preterite-imperfect": CURATED_QUIZ_OVERRIDES.preteriteImperfect,
+  "por-para": CURATED_POR_PARA_PAIRS,
+  "object-pronouns": CURATED_OBJECT_PRONOUN_PAIRS,
+  "saber-conocer": CURATED_SABER_CONOCER_PAIRS,
 };
 
 const quizPairs = {};
@@ -188,21 +189,9 @@ for (const [group, questions] of groups) {
   for (const question of questions) {
     const override = RESTORED_PAIRS[group]?.[question.id]
       ?? CURATED_FLAGGED_QUIZ_OVERRIDES[question.id]
-      ?? (group === "gustar"
-        ? CURATED_QUIZ_OVERRIDES.gustar[question.id]
-        : group === "preterite-imperfect"
-          ? CURATED_QUIZ_OVERRIDES.preteriteImperfect[question.id]
-          : group === "por-para"
-            ? CURATED_POR_PARA_PAIRS[question.id]
-            : group === "object-pronouns"
-              ? CURATED_OBJECT_PRONOUN_PAIRS[question.id]
-              : group === "saber-conocer"
-                ? CURATED_SABER_CONOCER_PAIRS[question.id]
-                : undefined);
+      ?? CURATED_PAIRS[group]?.[question.id];
     if (RESTORED_PAIRS[group]?.[question.id] && (
-      CURATED_FLAGGED_QUIZ_OVERRIDES[question.id]
-      ?? CURATED_QUIZ_OVERRIDES[group === "gustar" ? "gustar" : group === "preterite-imperfect" ? "preteriteImperfect" : ""]?.[question.id]
-      ?? (group === "object-pronouns" ? CURATED_OBJECT_PRONOUN_PAIRS : group === "saber-conocer" ? CURATED_SABER_CONOCER_PAIRS : {})[question.id]
+      CURATED_FLAGGED_QUIZ_OVERRIDES[question.id] ?? CURATED_PAIRS[group]?.[question.id]
     )) {
       throw new Error(`${group} #${question.id} is restored but still has a superseded override; remove it`);
     }
@@ -211,7 +200,7 @@ for (const [group, questions] of groups) {
     }
     const pair = override
       ? curatedPair(override)
-      : selectCorpusPair(`${group} #${question.id}`, `quiz-${group}:${question.id}`, question.answer, question.objectPronoun, group === "object-pronouns");
+      : selectCorpusPair(`${group} #${question.id}`, `quiz-${group}:${question.id}`, question.answer, question.objectPronoun ?? question.distractors[0], group === "object-pronouns");
     if (!exactPhraseRegex(question.answer).test(pair.spanish)) {
       throw new Error(`${group} #${question.id} does not contain answer ${question.answer}`);
     }
@@ -221,6 +210,15 @@ for (const [group, questions] of groups) {
     quizPairs[question.id] = { spanish: pair.spanish, english: pair.english };
     provenance.push({ type: `quiz-${group}`, key: question.id, ...pair });
   }
+}
+
+// Sentence Builder Items keep their pair in app/sentence-builder-data.ts (decision 0013). Each must be an
+// unchanged, allowed corpus row with the same attribution; it is then listed in the manifest.
+for (const item of SENTENCE_BUILDER_ITEMS) {
+  const row = corpusRows.find((candidate) => candidate.spanish === item.spanish && candidate.english === item.english);
+  if (!row) throw new Error(`sentence-builder #${item.id} is not an allowed corpus row: ${item.spanish}`);
+  if (row.attribution !== item.attribution) throw new Error(`sentence-builder #${item.id} attribution differs from the corpus`);
+  provenance.push({ type: "sentence-builder", key: item.id, spanish: row.spanish, english: row.english, attribution: row.attribution, license: "CC BY 2.0 France", modified: false });
 }
 
 const flashcardPairs = {};
@@ -240,7 +238,7 @@ for (const card of FLASHCARD_VERBS) {
 const quizTs = `// Generated by scripts/build-sourced-content.mjs. Do not edit by hand.\n` +
 `// Source and licensing details: docs/content-sources.md and docs/content-attribution.csv.\n\n` +
 `type SourcedPair = { spanish: string; english: string };\n` +
-`type SourceableQuestion = { id: number; answer: string; before: string; after: string; explanation: string; translations: { en: string; pl: string } };\n\n` +
+`type SourceableQuestion = { id: number; answer: string; before: string; after: string; explanation: string; translation: string };\n\n` +
 `export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = ${JSON.stringify(quizPairs, null, 2)};\n\n` +
 `// An item's seed explanation describes the seed sentence, so it is kept only when\n` +
 `// that sentence is the one shown. Otherwise the item's entry in\n` +
@@ -254,7 +252,7 @@ const quizTs = `// Generated by scripts/build-sourced-content.mjs. Do not edit b
 `  // The item's own sentence: keep its blank position and explanation. Searching\n` +
 `  // for the answer would match an earlier, unrelated "La" in "¿La sopa? ... la come".\n` +
 `  if (sentenceKey(\`\${question.before} \${question.answer} \${question.after}\`) === sentenceKey(pair.spanish)) {\n` +
-`    return { ...question, before: question.before.trimEnd(), after: question.after.trimStart(), translations: { ...question.translations, en: pair.english } };\n` +
+`    return { ...question, before: question.before.trimEnd(), after: question.after.trimStart(), translation: pair.english };\n` +
 `  }\n` +
 `  const escaped = question.answer.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&");\n` +
 `  const match = new RegExp(\`(?<!\\\\p{L})\${escaped}(?!\\\\p{L})\`, "iu").exec(pair.spanish);\n` +
@@ -264,7 +262,7 @@ const quizTs = `// Generated by scripts/build-sourced-content.mjs. Do not edit b
 `    before: pair.spanish.slice(0, match.index).trimEnd(),\n` +
 `    after: pair.spanish.slice(match.index + match[0].length).trimStart(),\n` +
 `    explanation: "",\n` +
-`    translations: { ...question.translations, en: pair.english },\n` +
+`    translation: pair.english,\n` +
 `  };\n` +
 `}\n`;
 
@@ -285,4 +283,4 @@ await writeFile(resolve("app/sourced-quiz-content.ts"), quizTs);
 await writeFile(resolve("app/sourced-flashcard-content.ts"), flashcardTs);
 await writeFile(resolve("docs/content-attribution.csv"), csv);
 await writeFile(resolve("public/content-attribution.csv"), csv);
-console.log(`Wrote ${Object.keys(quizPairs).length} quiz pairs and ${Object.keys(flashcardPairs).length} flashcard pairs.`);
+console.log(`Wrote ${Object.keys(quizPairs).length} quiz pairs, ${SENTENCE_BUILDER_ITEMS.length} Sentence Builder pairs and ${Object.keys(flashcardPairs).length} flashcard pairs.`);

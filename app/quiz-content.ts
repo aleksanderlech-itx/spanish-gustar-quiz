@@ -248,4 +248,58 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       },
     ],
   },
+  "present-continuous": {
+    paragraphs: [
+      "The present continuous describes what is happening right now or around now: estoy leyendo is I am reading. Spanish builds it like English, with a form of to be and an -ing form. The verb is always estar, conjugated in the present: estoy, estás, está, estamos, estáis, están. Ser never forms the continuous.",
+      "The gerund is regular for most verbs: -ar verbs take -ando (hablar, hablando) and -er and -ir verbs take -iendo (comer, comiendo; vivir, viviendo). A few change. Many -ir verbs swap e for i or o for u (pedir, pidiendo; decir, diciendo; dormir, durmiendo), and when the stem ends in a vowel the i becomes y (leer, leyendo; oír, oyendo; construir, construyendo). Ir gives yendo.",
+      "Pronouns have two homes: before estar (lo estoy leyendo, me estoy duchando) or attached to the end of the gerund, which then needs a written accent (estoy leyéndolo, estoy duchándome). Pick one: the pronoun never sits between estar and the gerund, and it never appears twice.",
+      "English uses -ing in places where Spanish uses the infinitive: after a preposition (antes de comer), after verbs like gustar, querer or tener que, and when the activity is a noun (nadar es sano). This quiz has about 150 sentences split into regular -ando gerunds, regular -iendo gerunds, irregular gerunds, pronoun placement, and gerund or infinitive, with an explanation for every answer.",
+    ],
+    examples: sourcedExamples([9001, 9031, 9061, 9091, 9106, 9121]),
+    faq: [
+      {
+        question: "When do I use the present continuous instead of the simple present?",
+        answer: "Use it to stress that an action is in progress right now or during a temporary period: estoy leyendo, este mes estoy trabajando mucho. The simple present can also describe the moment (ahora leo), so it is never wrong in this quiz.",
+      },
+      {
+        question: "Why is it estar and not ser?",
+        answer: "The continuous is always estar plus the gerund. Soy leyendo is never correct, in any region.",
+      },
+      {
+        question: "Where do the pronouns go?",
+        answer: "Either before estar (lo estoy haciendo) or attached to the gerund with an accent (estoy haciéndolo). Both are correct. Never put it between the two words, and never use it twice.",
+      },
+      {
+        question: "Why can't I translate every -ing with a gerund?",
+        answer: "Spanish uses the infinitive as the noun form of a verb. Swimming is fun is nadar es divertido, and before eating is antes de comer. The gerund only follows estar and a few verbs like seguir.",
+      },
+    ],
+  },
+  conditionals: {
+    paragraphs: [
+      "A Spanish conditional sentence has two halves: the si clause, which sets the condition, and the result. The tense in the si clause tells the listener how likely the condition is, and the result follows from it. The one rule that never bends: after si, Spanish never uses the conditional or the future. Si tendría and si tendré are mistakes in every region.",
+      "A real condition, something that can easily happen, takes si plus the present: si tengo tiempo, iré. The result is the future, the present or an order. An imagined condition, something unlikely or contrary to fact, takes si plus the imperfect subjunctive: si tuviera tiempo, iría. The result is the conditional, built on the whole infinitive plus -ía.",
+      "A condition about the past that did not happen takes si plus hubiera and the participle: si hubiera tenido tiempo, habría ido. The result is habría plus the participle. Twelve common verbs shorten their stem in the conditional: podría, tendría, haría, diría, querría, sabría, saldría, vendría, pondría, habría, cabría, valdría.",
+      "The conditional also works without si, to make a request or a wish polite: ¿podrías ayudarme?, me gustaría un café, querría reservar una mesa. This quiz has about 150 sentences split into real conditions, the imperfect subjunctive, the regular conditional, irregular conditional stems, the past unreal and the polite conditional, with an explanation for every answer.",
+    ],
+    examples: sourcedExamples([11002, 11026, 11076, 11101, 11116, 11131]),
+    faq: [
+      {
+        question: "Can I use the conditional after si?",
+        answer: "No. After si, Spanish uses the present for a real condition, the imperfect subjunctive for an imagined one and hubiera plus the participle for the past. The conditional goes in the other half of the sentence: si tuviera dinero, viajaría.",
+      },
+      {
+        question: "How do I know if a condition is real or imagined?",
+        answer: "Ask whether it can easily happen. Si llueve mañana is a real possibility, so the present. Si yo fuera tú or si tuviera alas cannot be true, so the imperfect subjunctive. The rest of the sentence usually gives it away.",
+      },
+      {
+        question: "Which verbs are irregular in the conditional?",
+        answer: "Twelve common ones change their stem, the same stem as in the future: poder gives podría, tener tendría, hacer haría, decir diría, querer querría, saber sabría, salir saldría, venir vendría, poner pondría, haber habría, caber cabría and valer valdría. The -ía endings never change.",
+      },
+      {
+        question: "Is hubiera also correct instead of habría in the result?",
+        answer: "Yes. Si hubiera sabido, habría venido and si hubiera sabido, hubiera venido are both standard. The quiz asks for habría in the result so that the two halves stay easy to tell apart, and never marks hubiera there as wrong.",
+      },
+    ],
+  },
 };

@@ -30,6 +30,7 @@ const { recordMistakes, readNotebookEntries } = await import("../app/notebook.ts
 const { markQuizCompleted, readQuizCompletion } = await import("../app/quiz-completion.ts");
 const { readTopicSettings, writeTopicSettings } = await import("../app/topic-settings.ts");
 const { updateStoredProgress } = await import("../app/stored-progress.ts");
+const board = await import("../app/board-state.ts");
 
 const { TEST_KEY_PREFIX, TEST_MODE_FLAG_KEY } = storage;
 
@@ -40,7 +41,7 @@ const snapshot = (store, wantTest) =>
 const runSession = () => {
   updateStoredProgress("gustar-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-10-16T08:00:00.000Z", score: 4, percent: 80, questionIds: [1, 2, 3, 4, 5], answers: [], missedIds: [5], mode: "regular" }]);
   recordActivityToday("gustar", new Date("2026-10-16T08:00:00"));
-  recordMistakes("ser-estar", [{ question: { id: 2001, infinitive: "ser / estar", tense: "present" }, answer: "está" }]);
+  recordMistakes("ser-estar", [{ question: { id: 2001, group: "ser / estar", tense: "present" }, answer: "está" }]);
   markQuizCompleted("gustar", new Date("2026-10-16T08:00:00"));
   writeTopicSettings("gustar", { roundLength: 10, mode: "choose" });
 };
@@ -49,6 +50,7 @@ const REAL_SEED = {
   "gustar-quiz-progress-v1": JSON.stringify([{ date: "2026-10-01T08:00:00.000Z", score: 5, percent: 100, questionIds: [9], answers: [], missedIds: [], mode: "regular" }]),
   "spanish-quiz-notebook-v1": JSON.stringify({ Imperfect: { rule: "Imperfect", count: 2, lastMissedAt: "2026-10-02T08:00:00.000Z" } }),
   "spanish-flashcards-leitner-v2": JSON.stringify({ ser: { box: 2, attempts: 1, correct: 1, updatedAt: "2026-10-03T08:00:00.000Z", nextReviewAt: "2026-10-04T08:00:00.000Z" } }),
+  "spanish-flashcards-round-size-v1": "10",
   "spanish-quiz-theme": "dark",
 };
 
@@ -76,11 +78,95 @@ test("a present perfect test session leaves every real key unchanged and writes 
   const before = snapshot(localStorage, false);
   updateStoredProgress("present-perfect-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-11-01T08:00:00.000Z", score: 5, percent: 100, questionIds: [8066, 8111, 8131, 8036, 8001], answers: [], missedIds: [], mode: "regular" }]);
   recordActivityToday("present-perfect", new Date("2026-11-01T08:00:00"));
-  recordMistakes("present-perfect", [{ question: { id: 8111, infinitive: "haber not tener", tense: "present" }, answer: "tengo dormido" }]);
+  recordMistakes("present-perfect", [{ question: { id: 8111, group: "haber not tener", tense: "present" }, answer: "tengo dormido" }]);
   markQuizCompleted("present-perfect", new Date("2026-11-01T08:00:00"));
   writeTopicSettings("present-perfect", { roundLength: 5, mode: "choose" });
   assert.deepEqual(snapshot(localStorage, false), before);
   assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}present-perfect-quiz-progress-v1`], "the round was saved in the test namespace");
+});
+
+test("a present continuous test session leaves every real key unchanged and writes only test keys", () => {
+  const realSeed = {
+    ...REAL_SEED,
+    "present-continuous-quiz-progress-v1": JSON.stringify([{ date: "2026-11-06T08:00:00.000Z", score: 3, percent: 60, questionIds: [9001, 9002, 9003, 9004, 9005], answers: [], missedIds: [9004, 9005], mode: "regular" }]),
+  };
+  const { localStorage } = install({ search: "?test=1", local: realSeed });
+  const before = snapshot(localStorage, false);
+  updateStoredProgress("present-continuous-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-11-07T08:00:00.000Z", score: 5, percent: 100, questionIds: [9031, 9061, 9091, 9121, 9001], answers: [], missedIds: [], mode: "regular" }]);
+  recordActivityToday("present-continuous", new Date("2026-11-07T08:00:00"));
+  recordMistakes("present-continuous", [{ question: { id: 9061, group: "irregular gerund", tense: "present" }, answer: "estoy leiendo" }]);
+  markQuizCompleted("present-continuous", new Date("2026-11-07T08:00:00"));
+  writeTopicSettings("present-continuous", { roundLength: 5, mode: "choose" });
+  assert.deepEqual(snapshot(localStorage, false), before);
+  assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}present-continuous-quiz-progress-v1`], "the round was saved in the test namespace");
+});
+
+test("a conditionals test session leaves every real key unchanged and writes only test keys", () => {
+  const realSeed = {
+    ...REAL_SEED,
+    "conditionals-quiz-progress-v1": JSON.stringify([{ date: "2026-11-27T08:00:00.000Z", score: 4, percent: 80, questionIds: [11001, 11026, 11056, 11076, 11101], answers: [], missedIds: [11076], mode: "regular" }]),
+  };
+  const { localStorage } = install({ search: "?test=1", local: realSeed });
+  const before = snapshot(localStorage, false);
+  assert.equal(readTopicSettings("conditionals").mode, "choose", "test mode starts in choice mode");
+  updateStoredProgress("conditionals-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-11-28T08:00:00.000Z", score: 5, percent: 100, questionIds: [11002, 11027, 11057, 11077, 11131], answers: [], missedIds: [], mode: "regular" }]);
+  recordActivityToday("conditionals", new Date("2026-11-28T08:00:00"));
+  recordMistakes("conditionals", [{ question: { id: 11026, group: "imperfect-subjunctive" }, answer: "tendría" }]);
+  markQuizCompleted("conditionals", new Date("2026-11-28T08:00:00"));
+  writeTopicSettings("conditionals", { roundLength: 5, mode: "choose" });
+  assert.deepEqual(snapshot(localStorage, false), before);
+  assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}conditionals-quiz-progress-v1`], "the round was saved in the test namespace");
+});
+
+test("conditionals choice mode offers the answer the test hint highlights, plus one different wrong option", async () => {
+  const { QUIZ_CONFIG } = await import("../app/quiz-config.ts");
+  // Choice mode offers the answer plus the sentence's distractors (app/answer-choices.ts), and
+  // round-question.tsx highlights the option equal to question.answer only in test mode.
+  for (const question of QUIZ_CONFIG.conditionals.questions) {
+    assert.equal(question.distractors.length, 1, `#${question.id}: two options`);
+    assert.notEqual(question.distractors[0], question.answer, `#${question.id}: the highlighted answer is offered once`);
+  }
+});
+
+test("a Board test session (starter Board, Selection, Finished, Suggestion, Shelf add) leaves every real key unchanged", () => {
+  const realSeed = { ...REAL_SEED, "spanish-quiz-board-v1": JSON.stringify({ onBoard: ["gustar", "flashcards"], known: ["gustar"], suggestion: null }) };
+  const { localStorage } = install({ search: "?test=1", local: realSeed });
+  const before = snapshot(localStorage, false);
+  assert.equal(board.hasChosenBoard(), false, "a test session starts as a new user");
+  board.createStarterBoard();
+  board.chooseBoard(["ser-estar", "por-para"]);
+  markQuizCompleted("ser-estar", new Date("2026-11-07T08:00:00"));
+  board.moveFinishedToShelf("ser-estar");
+  board.answerSuggestion(board.newActivities(board.readBoardState()));
+  board.addToBoard(["ser-estar", "gustar"]);
+  board.removeFromBoard("por-para");
+  assert.deepEqual(snapshot(localStorage, false), before);
+  assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}spanish-quiz-board-v1`], "the Board was saved in the test namespace");
+});
+
+test("a Sentence Builder test session leaves every real key unchanged and writes only test keys", async () => {
+  const { recordItemMistakes } = await import("../app/notebook.ts");
+  const { writeQuizFilters } = await import("../app/quiz-filters.ts");
+  const realSeed = { ...REAL_SEED, "sentence-builder-progress-v1": JSON.stringify([{ date: "2026-11-20T08:00:00.000Z", score: 4, percent: 80, questionIds: [10001, 10002, 10003, 10004, 10005], answers: [], missedIds: [10003], mode: "regular" }]) };
+  const { localStorage } = install({ search: "?test=1", local: realSeed });
+  const before = snapshot(localStorage, false);
+  updateStoredProgress("sentence-builder-progress-v1", () => [], (current) => [...current, { date: "2026-11-23T08:00:00.000Z", score: 5, percent: 100, questionIds: [10006, 10007, 10008, 10009, 10010], answers: [], missedIds: [], mode: "regular" }]);
+  recordActivityToday("sentence-builder", new Date("2026-11-23T08:00:00"));
+  recordItemMistakes("sentence-builder", [{ id: 10006, rule: "Sentence Builder: questions", answer: "¿Qué huele bien tan?" }]);
+  markQuizCompleted("sentence-builder", new Date("2026-11-23T08:00:00"));
+  writeTopicSettings("sentence-builder", { roundLength: 10, mode: "choose" });
+  writeQuizFilters("sentence-builder-filters-v1", { level: "basic", verb: "questions" });
+  assert.deepEqual(snapshot(localStorage, false), before);
+  assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}sentence-builder-progress-v1`], "the round was saved in the test namespace");
+});
+
+test("the Sentence Builder hint is gated on test mode and coloured only", () => {
+  const round = readFileSync(new URL("../app/sentence-builder-round.tsx", import.meta.url), "utf8");
+  assert.match(round, /const hint = testMode && item && !checked \? nextHintIndex\(item, placed\) : null;/);
+  assert.match(round, /\$\{hint === tokenIndex \? " sb-token-test-hint" : ""\}/);
+  const css = readFileSync(new URL("../app/test-mode.css", import.meta.url), "utf8");
+  const rule = css.match(/\.sb-token-test-hint \{([^}]*)\}/)[1];
+  assert.doesNotMatch(rule, /content:/, "colour only, no label");
 });
 
 test("a real session leaves every test key unchanged", () => {
@@ -129,12 +215,12 @@ test("a new tab without the parameter is normal mode and reads real data; the pa
   // New tab: no parameter, empty sessionStorage.
   install({ search: "", local: withTest });
   assert.equal(storage.isTestMode(), false);
-  assert.equal(readNotebookEntries()[0].rule, "Imperfect");
+  assert.equal(readNotebookEntries()[0].rule, "imperfect");
 
   // Back with the parameter: same test session.
   install({ search: "?test=1", local: withTest });
   assert.equal(storage.isTestMode(), true);
-  assert.equal(readNotebookEntries()[0].rule, "Ser vs estar");
+  assert.equal(readNotebookEntries()[0].rule, "ser-estar");
 });
 
 test("within one tab, test mode survives navigation that drops the parameter", () => {
@@ -209,7 +295,8 @@ test("the indicator chip is a fixed overlay that cannot shift the layout", () =>
 
 test("analytics scripts are not loaded in test sessions", () => {
   const scripts = readFileSync(new URL("../app/analytics-scripts.tsx", import.meta.url), "utf8");
-  assert.match(scripts, /setEnabled\(!isTestMode\(\)\)/);
+  // Test sessions return before any consent check (decision 0012), so nothing loads either way.
+  assert.match(scripts, /if \(isTestMode\(\)\) return;/);
   assert.match(scripts, /if \(!enabled\) return null;/);
   const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
   assert.match(layout, /\{isProduction && <AnalyticsScripts /);

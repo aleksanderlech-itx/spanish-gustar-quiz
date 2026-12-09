@@ -13,11 +13,11 @@ date: 2026-09-23T08:35:32Z
 ## Screen map
 | Project screen | Repo files |
 |---|---|
-| tokens/colors.css | app/quiz-layout-fix.css, DESIGN.md |
+| tokens/colors.css | app/tokens.css, DESIGN.md |
 | tokens/typography.css, tokens/spacing.css, tokens/shape.css | docs/design.md |
 | assets/brand/*, components/shell/Logo.jsx | public/brand/*, app/logo.tsx |
-| components/shell/IconSquare.jsx | app/theme-icons.tsx, app/quiz-layout-fix.css (.mode-switch) |
-| components/shell/BoardTile.jsx | app/quiz-selector.tsx, app/quiz-layout-fix.css (.board-tile) |
+| components/shell/IconSquare.jsx | app/theme-icons.tsx, app/buttons.css (.mode-switch) |
+| components/shell/BoardTile.jsx | app/quiz-selector.tsx, app/board.css (.board-tile) |
 | components/progress/StreakStrip.jsx | app/quiz-selector.tsx (.streak-panel) |
 | components/shell/FlashCard.jsx, components/progress/LeitnerBoxes.jsx | app/flashcards.tsx |
 | components/shell/QuizHeader.jsx, components/forms/AnswerOption.jsx, components/forms/Input.jsx | app/round.tsx |

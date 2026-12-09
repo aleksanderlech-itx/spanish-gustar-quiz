@@ -13,7 +13,7 @@
   min-height: 0;
   height: 20px;
   margin: 0;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--primary);
   border-radius: calc(var(--radius) / 2);
   background: var(--primary);
@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 4px;
+  padding: var(--space-1);
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) / 2);
   background: var(--surface);
@@ -47,7 +47,7 @@
 .test-chip-menu button {
   width: 100%;
   min-height: 0;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-3);
   border: 0;
   border-radius: calc(var(--radius) / 4);
   background: transparent;
@@ -71,4 +71,11 @@
 /* Test mode: flashcards are self-graded, so the "Got it" button is the one to press. Color only. */
 .flashcard-known[data-test-hint] {
   box-shadow: inset 0 0 0 3px var(--sage);
+}
+
+/* Test mode: Sentence Builder highlights the next Token to place. Color only. */
+.sb-token-test-hint {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  box-shadow: inset 0 0 0 2px var(--sage);
 }

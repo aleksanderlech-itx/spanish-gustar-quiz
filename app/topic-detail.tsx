@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { DEFAULT_CHART_LABEL, DEFAULT_FILTER_LABEL, QUIZ_CONFIG, QUIZ_IDS, type QuizId } from "./quiz-config";
+import { DEFAULT_CHART_LABEL, DEFAULT_FILTER_LABEL, groupKeys, groupLabel, QUIZ_CONFIG, type QuizId } from "./quiz-config";
 import { emptyQuizProgress, readQuizProgress, type QuizProgress } from "./quiz-progress";
 import { DEFAULT_SETTINGS, readTopicSettings, writeTopicSettings, type AnswerMode, type RoundLength } from "./topic-settings";
 import { filterQuestions, type QuizFilters } from "./quiz-logic";
 import { DEFAULT_FILTERS, readQuizFilters, writeQuizFilters } from "./quiz-filters";
 import { quizPath } from "./quiz-config";
 import TopicExplainer from "./topic-explainer";
-import { ActivityChips, ActivityFooter, SkipLink } from "./activity-chrome";
+import { QUIZ_CONTENT } from "./quiz-content";
+import { ActivityChips, SkipLink } from "./activity-chrome";
 import SiteHeader from "./site-header";
 import HelpButton from "./help-modal";
-import { SITE_CONFIG } from "./site-config";
 
 const ROUND_LENGTHS: RoundLength[] = [5, 10, 20];
 const LEVELS: Array<QuizFilters["level"]> = ["all", "basic", "intermediate", "advanced"];
@@ -34,7 +34,7 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgress(readQuizProgress(quizId));
     setSettings(readTopicSettings(quizId));
-    setFilters(readQuizFilters(quiz.filterKey));
+    setFilters(readQuizFilters(quiz.filterKey, groupKeys(quizId)));
   }, [quizId, quiz.filterKey]);
 
   const updateSettings = (next: Partial<{ roundLength: RoundLength; mode: AnswerMode }>) => {
@@ -127,7 +127,7 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
             <span>{filterLabel.label}</span>
             <select value={filters.verb} onChange={(event) => updateFilters({ verb: event.target.value })}>
               <option value="all">{filterLabel.all}</option>
-              {Object.keys(quiz.forms).map((verb) => <option value={verb} key={verb}>{verb}</option>)}
+              {groupKeys(quizId).map((key) => <option value={key} key={key}>{groupLabel(quizId, key)}</option>)}
             </select>
           </label>
         </div>
@@ -136,7 +136,7 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
 
       </details>
 
-      {quizId === "por-para" ? (
+      {quiz.chart.link === "explainer" ? (
         <a className="topic-chart-link" href={`#${quizId}-explainer-heading`}>
           <span className="board-icon" aria-hidden="true">▦</span>
           <span className="topic-chart-link-label">Por vs para, explained</span>
@@ -158,7 +158,7 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
         )}
       </footer>
 
-      <TopicExplainer quizId={quizId} />
+      <TopicExplainer id={quizId} content={QUIZ_CONTENT[quizId]} />
 
       {standalone && (
         <>
@@ -173,30 +173,6 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
         </>
       )}
       </main>
-      {standalone && (
-        <ActivityFooter
-          columns={[
-            {
-              heading: "More quizzes",
-              links: [
-                ...QUIZ_IDS
-                  .filter((id) => id !== quizId)
-                  .map((id) => ({ label: QUIZ_CONFIG[id].eyebrow, href: quizPath(id) })),
-                { label: "Flashcards", href: "/flashcards" },
-              ],
-            },
-            {
-              heading: "About",
-              links: [
-                { label: "How the flashcard boxes work", href: "/how-to-use#flashcards" },
-                { label: "Notes on Spanish grammar", href: "/notes" },
-                { label: "Contact", href: SITE_CONFIG.kofiUrl, external: true },
-              ],
-            },
-          ]}
-          bottomNote={<><strong>{SITE_CONFIG.name}</strong>: free Spanish grammar quizzes and spaced-repetition flashcards. Nothing to install, no account needed.</>}
-        />
-      )}
     </>
   );
 }

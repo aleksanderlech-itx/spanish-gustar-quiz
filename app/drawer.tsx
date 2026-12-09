@@ -1,26 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { readStreakSummary, STREAK_STORAGE_KEYS } from "./streak";
+import { readStreakSummary } from "./streak";
 import { isTestMode } from "./storage";
-import { NOTEBOOK_KEY, readNotebookGroups, type NotebookGroup } from "./notebook";
+import { readNotebookGroups, ruleLabel, type NotebookGroup } from "./notebook";
 import { mistakesPath, mistakesTitle } from "./notebook-retry";
 import { QUIZ_CONFIG, QUIZ_IDS, type QuizId } from "./quiz-config";
 import type { QuizResult } from "./quiz-logic";
 import { computeRecentRounds, computeWeakAreas, type RecentRound, type WeakArea } from "./history";
-import { readAllCompletions, isQuizReinstated, setQuizReinstated, isRepeatDue, repeatDueDate, QUIZ_COMPLETION_STORAGE_KEYS } from "./quiz-completion";
+import { readAllCompletions, repeatDueDate } from "./quiz-completion";
+import { findActivity, type ActivityId } from "./activity-registry";
+import { addToBoard, hasChosenBoard, shelfEntries, type ShelfStatus } from "./board-state";
 import Logo from "./logo";
 import KofiButton from "./kofi-button";
 import { appStorage } from "./storage";
+import { SENTENCE_BUILDER_STORAGE_KEY, SENTENCE_BUILDER_TITLE } from "./sentence-builder-config";
+import { applyBackup, buildBackup, FLASHCARD_PROGRESS_KEY, parseBackup, resetStoredData } from "./stored-data";
 
-const FLASHCARD_KEY = "spanish-flashcards-leitner-v2";
-const ALL_PROGRESS_KEYS = [
-  ...QUIZ_IDS.map((id) => QUIZ_CONFIG[id].storageKey),
-  FLASHCARD_KEY,
-  ...STREAK_STORAGE_KEYS,
-  ...QUIZ_COMPLETION_STORAGE_KEYS,
-  NOTEBOOK_KEY,
-];
 const WEEK_MS = 7 * 86_400_000;
 
 type GlobalStats = {
@@ -48,7 +44,18 @@ const readAllQuizHistories = (): QuizHistoryEntry[] => QUIZ_IDS.map((id) => {
   }
 });
 
-const readGlobalStats = (byQuiz: QuizHistoryEntry[]): GlobalStats => {
+/** Sentence Builder's stored rounds; empty if missing or unreadable. */
+const readSentenceBuilderHistory = (): QuizResult[] => {
+  try {
+    const raw = appStorage.getItem(SENTENCE_BUILDER_STORAGE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(parsed) ? (parsed as QuizResult[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const readGlobalStats = (byQuiz: Array<{ history: QuizResult[] }>): GlobalStats => {
   const now = Date.now();
   let totalRounds = 0;
   let totalPercentSum = 0;
@@ -68,7 +75,7 @@ const readGlobalStats = (byQuiz: QuizHistoryEntry[]): GlobalStats => {
 
   let flashcardsStudied = 0;
   try {
-    const raw = appStorage.getItem(FLASHCARD_KEY);
+    const raw = appStorage.getItem(FLASHCARD_PROGRESS_KEY);
     flashcardsStudied = raw ? Object.keys(JSON.parse(raw) as Record<string, unknown>).length : 0;
   } catch {
     // Ignore; flashcardsStudied stays 0.
@@ -84,17 +91,7 @@ const readGlobalStats = (byQuiz: QuizHistoryEntry[]): GlobalStats => {
 };
 
 const exportAllProgress = () => {
-  const payload: Record<string, unknown> = { version: 1, exportedAt: new Date().toISOString() };
-  ALL_PROGRESS_KEYS.forEach((key) => {
-    const raw = appStorage.getItem(key);
-    if (raw) {
-      try {
-        payload[key] = JSON.parse(raw);
-      } catch {
-        // Skip a corrupt entry rather than fail the whole export.
-      }
-    }
-  });
+  const payload = buildBackup();
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -104,53 +101,69 @@ const exportAllProgress = () => {
   URL.revokeObjectURL(url);
 };
 
+const IMPORT_MESSAGES = {
+  confirm: "This replaces the progress on this device.",
+  confirmTest: "This replaces the test progress in this tab. Your real progress is not affected.",
+  newer: "This file is from a newer version of Spanish Quizzes. Reload the page to update, then try again.",
+  invalid: "This backup file is damaged or not a Spanish Quizzes backup. Nothing was changed.",
+};
+
+/** Checks the whole file first; storage changes only after it passes and the user confirms. */
 const importAllProgress = async (file: File) => {
+  let text: string;
   try {
-    const data = JSON.parse(await file.text()) as Record<string, unknown>;
-    let restored = 0;
-    ALL_PROGRESS_KEYS.forEach((key) => {
-      if (data[key] !== undefined) {
-        appStorage.setItem(key, JSON.stringify(data[key]));
-        restored += 1;
-      }
-    });
-    if (restored === 0) throw new Error("no recognised keys");
-    window.location.reload();
+    text = await file.text();
   } catch {
-    window.alert("This is not a valid Spanish Quizzes backup file.");
+    window.alert(IMPORT_MESSAGES.invalid);
+    return;
   }
+  const parsed = parseBackup(text);
+  if (!parsed.ok) {
+    window.alert(parsed.reason === "newer" ? IMPORT_MESSAGES.newer : IMPORT_MESSAGES.invalid);
+    return;
+  }
+  if (!window.confirm(isTestMode() ? IMPORT_MESSAGES.confirmTest : IMPORT_MESSAGES.confirm)) return;
+  try {
+    applyBackup(parsed.data);
+  } catch {
+    window.alert("Progress could not be saved on this device.");
+    return;
+  }
+  window.location.reload();
 };
 
 const resetAllProgress = () => {
   const message = isTestMode()
     ? "Delete all test progress? Your real progress is not affected. This cannot be undone."
-    : "Delete all quiz and flashcard progress on this device? This cannot be undone.";
+    : "Delete all progress and settings on this device? This cannot be undone.";
   if (!window.confirm(message)) return;
-  ALL_PROGRESS_KEYS.forEach((key) => appStorage.removeItem(key));
+  resetStoredData();
   window.location.reload();
 };
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-type DrawerRow = "history" | "recap" | "notebook" | "backup" | "settings";
+type DrawerRow = "shelf" | "history" | "recap" | "notebook" | "backup" | "settings";
 
-type FinishedActivity = { quizId: QuizId; title: string; completedAt: string; repeatDue: boolean; reinstated: boolean };
+type ShelfItem = { id: ActivityId; title: string; status: ShelfStatus; completedAt: string | null };
 
-/** Grammar quizzes the user has fully completed, whether or not they're currently
- * shown back on the main screen. Only finished topics are settings' concern:
- * an unfinished one is just on the board where it already belongs. */
-const readFinishedActivities = (): FinishedActivity[] => {
+/** Every Activity on the Shelf (decision 0008), for the drawer's Settings. Empty before the first Selection. */
+const readShelfItems = (): ShelfItem[] => {
+  if (!hasChosenBoard()) return [];
   const completions = readAllCompletions();
-  return QUIZ_IDS
-    .filter((id) => completions[id])
-    .map((id) => ({
-      quizId: id,
-      title: QUIZ_CONFIG[id].title.replace(" Quiz", ""),
-      completedAt: completions[id],
-      repeatDue: isRepeatDue(completions[id]),
-      reinstated: isQuizReinstated(id),
-    }))
-    .sort((a, b) => b.completedAt.localeCompare(a.completedAt));
+  return shelfEntries().map((entry) => ({
+    id: entry.id,
+    title: findActivity(entry.id)?.title ?? entry.id,
+    status: entry.status,
+    completedAt: completions[entry.id] ?? null,
+  }));
+};
+
+const SHELF_META: Record<ShelfStatus, string> = {
+  "repeat-due": "Repeat due",
+  "not-started": "Not started",
+  started: "In progress",
+  finished: "Finished",
 };
 
 export default function Drawer({ open, onClose, returnFocusRef }: { open: boolean; onClose: () => void; returnFocusRef: RefObject<HTMLButtonElement | null> }) {
@@ -161,28 +174,30 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
   const [streakDays, setStreakDays] = useState(0);
   const [notebookCount, setNotebookCount] = useState(0);
   const [notebookGroups, setNotebookGroups] = useState<NotebookGroup[]>([]);
-  const [finishedActivities, setFinishedActivities] = useState<FinishedActivity[]>([]);
+  const [shelfItems, setShelfItems] = useState<ShelfItem[]>([]);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const importRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
     const byQuiz = readAllQuizHistories();
+    // Stats and recent rounds count every activity with rounds; weak areas read quiz-only fields.
+    const allRounds = [...byQuiz, { title: SENTENCE_BUILDER_TITLE, history: readSentenceBuilderHistory() }];
     // Browser storage is unavailable during the server render; this only runs once the drawer opens.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setStats(readGlobalStats(byQuiz));
-    setRecentRounds(computeRecentRounds(byQuiz));
+    setStats(readGlobalStats(allRounds));
+    setRecentRounds(computeRecentRounds(allRounds));
     setWeakAreas(computeWeakAreas(byQuiz));
     setStreakDays(readStreakSummary().streak);
     const groups = readNotebookGroups();
     setNotebookCount(groups.reduce((sum, group) => sum + group.entries.length, 0));
     setNotebookGroups(groups);
-    setFinishedActivities(readFinishedActivities());
+    setShelfItems(readShelfItems());
   }, [open]);
 
-  const toggleReinstated = (quizId: QuizId, reinstated: boolean) => {
-    setQuizReinstated(quizId, reinstated);
-    setFinishedActivities(readFinishedActivities());
+  const addShelfItem = (id: ActivityId) => {
+    addToBoard([id]);
+    setShelfItems(readShelfItems());
   };
 
   useEffect(() => {
@@ -251,6 +266,36 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
         </div>
 
         <div className="drawer-row-group">
+          <button type="button" className="drawer-row" aria-expanded={expanded === "shelf"} onClick={() => toggleRow("shelf")}>
+            <span>On your shelf{shelfItems.length ? ` (${shelfItems.length})` : ""}</span>
+            <span aria-hidden="true">{expanded === "shelf" ? "︿" : "→"}</span>
+          </button>
+          {expanded === "shelf" && (
+            <div className="drawer-row-panel drawer-row-panel-actions">
+              <p>Activities not on your board. They are not part of your daily goal.</p>
+              {shelfItems.length ? (
+                <ul className="drawer-finished-list">
+                  {shelfItems.map((item) => (
+                    <li key={item.id} className="drawer-finished-item">
+                      <div className="drawer-finished-item-info">
+                        <span>{item.title}</span>
+                        <span className="drawer-finished-item-meta">
+                          {item.status === "finished" && item.completedAt
+                            ? `Done ${new Date(item.completedAt).toLocaleDateString()} · repeat from ${repeatDueDate(item.completedAt).toLocaleDateString()}`
+                            : SHELF_META[item.status]}
+                        </span>
+                      </div>
+                      <button type="button" className="drawer-finished-toggle" onClick={() => addShelfItem(item.id)}>
+                        Add to board
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p>Every activity is on your board.</p>}
+              <a className="secondary drawer-action-button" href="/activities" onClick={onClose}>Edit your activities</a>
+            </div>
+          )}
+
           <button type="button" className="drawer-row" aria-expanded={expanded === "history"} onClick={() => toggleRow("history")}>
             <span>Progress &amp; history</span>
             <span aria-hidden="true">{expanded === "history" ? "︿" : "→"}</span>
@@ -312,11 +357,11 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
                     <div className="drawer-mistake-group" key={group.quizId}>
                       <div className="drawer-mistake-group-head">
                         <span>{mistakesTitle(group.quizId)} ({group.entries.length})</span>
-                        <a className="drawer-mistake-retry" href={mistakesPath(group.quizId)} onClick={onClose}>Retry</a>
+                        <a className="secondary drawer-mistake-retry" href={mistakesPath(group.quizId)} onClick={onClose}>Retry</a>
                       </div>
                       <div className="mistakes-chip-row">
                         {group.rules.map((rule) => (
-                          <a className="mistakes-chip" key={rule} href={mistakesPath(group.quizId, rule)} onClick={onClose}>{rule}</a>
+                          <a className="mistakes-chip" key={rule} href={mistakesPath(group.quizId, rule)} onClick={onClose}>{ruleLabel(group.quizId, rule)}</a>
                         ))}
                       </div>
                     </div>
@@ -333,14 +378,20 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
           </button>
           {expanded === "backup" && (
             <div className="drawer-row-panel drawer-row-panel-actions">
-              <button type="button" className="drawer-action-button" onClick={exportAllProgress}>Download backup</button>
-              <button type="button" className="drawer-action-button" onClick={() => importRef.current?.click()}>Import backup</button>
+              <button type="button" className="secondary drawer-action-button" onClick={exportAllProgress}>Download backup</button>
+              <button type="button" className="secondary drawer-action-button" onClick={() => importRef.current?.click()}>Import backup</button>
               <input
                 ref={importRef}
                 className="sr-only"
                 type="file"
                 accept="application/json"
-                onChange={(event) => { const file = event.target.files?.[0]; if (file) void importAllProgress(file); }}
+                onChange={(event) => {
+                  const input = event.currentTarget;
+                  const file = input.files?.[0];
+                  // Cleared every time, so choosing the same file again still fires a change.
+                  input.value = "";
+                  if (file) void importAllProgress(file);
+                }}
               />
             </div>
           )}
@@ -351,34 +402,7 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
           </button>
           {expanded === "settings" && (
             <div className="drawer-row-panel drawer-row-panel-actions">
-              <button type="button" className="drawer-action-button drawer-danger" onClick={resetAllProgress}>Reset all progress</button>
-
-              <p className="drawer-subhead">Finished activities</p>
-              {finishedActivities.length ? (
-                <ul className="drawer-finished-list">
-                  {finishedActivities.map((item) => (
-                    <li key={item.quizId} className="drawer-finished-item">
-                      <div className="drawer-finished-item-info">
-                        <span>{item.title}</span>
-                        <span className="drawer-finished-item-meta">
-                          {item.repeatDue
-                            ? "Repeat due"
-                            : `Done ${new Date(item.completedAt).toLocaleDateString()} · repeat from ${repeatDueDate(item.completedAt).toLocaleDateString()}`}
-                        </span>
-                      </div>
-                      {!item.repeatDue && (
-                        <button
-                          type="button"
-                          className="drawer-finished-toggle"
-                          onClick={() => toggleReinstated(item.quizId, !item.reinstated)}
-                        >
-                          {item.reinstated ? "Remove from main screen" : "Add to main screen"}
-                        </button>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ) : <p>No finished activities yet.</p>}
+              <button type="button" className="secondary drawer-action-button drawer-danger" onClick={resetAllProgress}>Reset all progress</button>
             </div>
           )}
 

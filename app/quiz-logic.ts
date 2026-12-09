@@ -1,11 +1,12 @@
 export type QuizTense = "present" | "preterite" | "imperfect";
 export type QuizLevel = "basic" | "intermediate" | "advanced";
 
+/** What filtering and round logic read from a question: any quiz's question fits. */
 export type QuizQuestion = {
   id: number;
-  infinitive: string;
+  group: string;
   answer: string;
-  tense: QuizTense;
+  tense?: QuizTense;
   level: QuizLevel;
 };
 
@@ -30,7 +31,7 @@ export const normalizeAnswer = (value: string) => value.trim().toLocaleLowerCase
 export const filterQuestions = <T extends QuizQuestion>(questions: T[], filters: QuizFilters) =>
   questions.filter((question) =>
     (filters.level === "all" || question.level === filters.level) &&
-    (filters.verb === "all" || question.infinitive === filters.verb));
+    (filters.verb === "all" || question.group === filters.verb));
 
 export const getMissedIds = (items: QuizResult[]) => {
   const latest = new Map<number, boolean>();
@@ -44,7 +45,7 @@ export const scoreRound = <T extends QuizQuestion>(round: T[], answers: string[]
   return { missedIds, score, percent: round.length ? Math.round((score / round.length) * 100) : 0 };
 };
 
-export const availableQuestions = <T extends QuizQuestion>(questions: T[], history: QuizResult[], missedOnly: boolean) => {
+export const availableQuestions = <T extends { id: number }>(questions: T[], history: QuizResult[], missedOnly: boolean) => {
   if (missedOnly) {
     const missed = new Set(getMissedIds(history));
     return questions.filter((question) => missed.has(question.id));
@@ -59,7 +60,7 @@ export const availableQuestions = <T extends QuizQuestion>(questions: T[], histo
  * such a completion: regular rounds up to the completion date that don't cover the full set. A set
  * redone after completing has no regular rounds left from before that date, so it's left alone.
  */
-export const isCompletionUnearned = <T extends QuizQuestion>(questions: T[], history: QuizResult[], completedAt: string) => {
+export const isCompletionUnearned = <T extends { id: number }>(questions: T[], history: QuizResult[], completedAt: string) => {
   const before = history.filter((item) => item.mode !== "review" && item.date <= completedAt);
   if (!before.length) return false;
   const answered = new Set(before.flatMap((item) => item.questionIds));

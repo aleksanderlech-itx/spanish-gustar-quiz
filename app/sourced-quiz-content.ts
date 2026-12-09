@@ -2,7 +2,7 @@
 // Source and licensing details: docs/content-sources.md and docs/content-attribution.csv.
 
 type SourcedPair = { spanish: string; english: string };
-type SourceableQuestion = { id: number; answer: string; before: string; after: string; explanation: string; translations: { en: string; pl: string } };
+type SourceableQuestion = { id: number; answer: string; before: string; after: string; explanation: string; translation: string };
 
 export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
   "1": {
@@ -618,8 +618,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "We are Spanish students."
   },
   "2004": {
-    "spanish": "¿Crees que la falda de María es muy corta?",
-    "english": "Do you think María's skirt is too short?"
+    "spanish": "La mesa es de madera.",
+    "english": "The table is made of wood."
   },
   "2005": {
     "spanish": "Hoy es lunes.",
@@ -4804,6 +4804,1206 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
   "8150": {
     "spanish": "Hoy no me he sentido bien.",
     "english": "Today I haven't felt well."
+  },
+  "9001": {
+    "spanish": "Ahora mismo yo estoy preparando la cena para todos.",
+    "english": "Right now I am making dinner for everyone."
+  },
+  "9002": {
+    "spanish": "¿Con quién estás hablando tú por teléfono?",
+    "english": "Who are you talking to on the phone?"
+  },
+  "9003": {
+    "spanish": "Mi hermana está trabajando en el jardín en este momento.",
+    "english": "My sister is working in the garden at the moment."
+  },
+  "9004": {
+    "spanish": "Nosotros estamos escuchando la radio en la cocina.",
+    "english": "We are listening to the radio in the kitchen."
+  },
+  "9005": {
+    "spanish": "¿Vosotros estáis estudiando para el examen de mañana?",
+    "english": "Are you all studying for tomorrow's exam?"
+  },
+  "9006": {
+    "spanish": "Los niños están nadando en la piscina ahora.",
+    "english": "The children are swimming in the pool now."
+  },
+  "9007": {
+    "spanish": "Ustedes están caminando demasiado rápido por esta calle.",
+    "english": "You are walking too fast along this street."
+  },
+  "9008": {
+    "spanish": "Perdone, ¿usted está esperando a alguien?",
+    "english": "Excuse me, are you waiting for someone?"
+  },
+  "9009": {
+    "spanish": "Yo estoy enseñando inglés a un grupo de adultos este mes.",
+    "english": "I am teaching English to a group of adults this month."
+  },
+  "9010": {
+    "spanish": "Mira, el bebé está llorando otra vez.",
+    "english": "Look, the baby is crying again."
+  },
+  "9011": {
+    "spanish": "Tú estás cantando muy bien esta canción.",
+    "english": "You are singing this song very well."
+  },
+  "9012": {
+    "spanish": "Mis padres están pintando el salón este fin de semana.",
+    "english": "My parents are painting the living room this weekend."
+  },
+  "9013": {
+    "spanish": "Nosotras estamos planeando un viaje a Portugal.",
+    "english": "We are planning a trip to Portugal."
+  },
+  "9014": {
+    "spanish": "¿Qué estás buscando tú en el ordenador?",
+    "english": "What are you looking for on the computer?"
+  },
+  "9015": {
+    "spanish": "El camarero está limpiando la mesa de la terraza.",
+    "english": "The waiter is cleaning the table on the terrace."
+  },
+  "9016": {
+    "spanish": "Vosotras estáis jugando muy bien en este partido.",
+    "english": "You all are playing very well in this match."
+  },
+  "9017": {
+    "spanish": "Últimamente yo estoy montando mucho en bicicleta.",
+    "english": "Lately I have been riding my bike a lot."
+  },
+  "9018": {
+    "spanish": "Ahora los estudiantes están revisando sus respuestas.",
+    "english": "Now the students are checking their answers."
+  },
+  "9019": {
+    "spanish": "¿Ustedes están descansando bien en el hotel?",
+    "english": "Are you resting well at the hotel?"
+  },
+  "9020": {
+    "spanish": "Mi abuelo está regando las plantas del balcón.",
+    "english": "My grandfather is watering the plants on the balcony."
+  },
+  "9021": {
+    "spanish": "Yo estoy paseando con mis amigos por el parque.",
+    "english": "I am taking a walk with my friends in the park."
+  },
+  "9022": {
+    "spanish": "Esta semana nosotros estamos trabajando en un proyecto nuevo.",
+    "english": "This week we are working on a new project."
+  },
+  "9023": {
+    "spanish": "¡Silencio! El profesor está explicando la lección.",
+    "english": "Quiet! The teacher is explaining the lesson."
+  },
+  "9024": {
+    "spanish": "Las chicas están bailando salsa en la plaza.",
+    "english": "The girls are dancing salsa in the square."
+  },
+  "9025": {
+    "spanish": "¿Tú estás mirando la tele o puedo apagarla?",
+    "english": "Are you watching the TV or can I turn it off?"
+  },
+  "9026": {
+    "spanish": "El avión está aterrizando en este momento.",
+    "english": "The plane is landing at the moment."
+  },
+  "9027": {
+    "spanish": "Vosotros estáis organizando la mudanza muy bien.",
+    "english": "You all are organising the move very well."
+  },
+  "9028": {
+    "spanish": "La gente está esperando en la calle para ver el desfile.",
+    "english": "People are waiting in the street to see the parade."
+  },
+  "9029": {
+    "spanish": "¿Usted está pagando la cuenta con tarjeta?",
+    "english": "Are you paying the bill by card?"
+  },
+  "9030": {
+    "spanish": "Mi familia y yo estamos disfrutando mucho de estas vacaciones.",
+    "english": "My family and I are really enjoying this holiday."
+  },
+  "9031": {
+    "spanish": "Ahora mismo yo estoy escribiendo un correo a mi jefa.",
+    "english": "Right now I am writing an email to my boss."
+  },
+  "9032": {
+    "spanish": "¿Qué estás comiendo tú? Huele muy bien.",
+    "english": "What are you eating? It smells very good."
+  },
+  "9033": {
+    "spanish": "Mi hermano está viviendo en Berlín este año.",
+    "english": "My brother is living in Berlin this year."
+  },
+  "9034": {
+    "spanish": "Nosotros estamos aprendiendo mucho vocabulario nuevo.",
+    "english": "We are learning a lot of new vocabulary."
+  },
+  "9035": {
+    "spanish": "Los corredores están corriendo por el centro de la ciudad.",
+    "english": "The runners are running through the city centre."
+  },
+  "9036": {
+    "spanish": "¿Vosotros estáis haciendo los deberes ahora?",
+    "english": "Are you all doing your homework now?"
+  },
+  "9037": {
+    "spanish": "Shh, los niños están viendo una película.",
+    "english": "Shh, the children are watching a film."
+  },
+  "9038": {
+    "spanish": "Mira por la ventana: está lloviendo mucho.",
+    "english": "Look out of the window: it is raining a lot."
+  },
+  "9039": {
+    "spanish": "Usted está bebiendo demasiado café, señor.",
+    "english": "You are drinking too much coffee, sir."
+  },
+  "9040": {
+    "spanish": "Ustedes están abriendo la tienda muy temprano hoy.",
+    "english": "You are opening the shop very early today."
+  },
+  "9041": {
+    "spanish": "Yo estoy saliendo de casa ahora mismo, te llamo luego.",
+    "english": "I am leaving home right now, I'll call you later."
+  },
+  "9042": {
+    "spanish": "Mi padre está poniendo la mesa para la cena.",
+    "english": "My father is setting the table for dinner."
+  },
+  "9043": {
+    "spanish": "Tú estás subiendo fotos de todo el viaje.",
+    "english": "You are uploading photos of the whole trip."
+  },
+  "9044": {
+    "spanish": "El equipo está perdiendo el partido por dos goles.",
+    "english": "The team is losing the match by two goals."
+  },
+  "9045": {
+    "spanish": "Nosotras estamos compartiendo un piso con dos amigas.",
+    "english": "We are sharing a flat with two friends."
+  },
+  "9046": {
+    "spanish": "Vosotras estáis recibiendo muchos mensajes hoy.",
+    "english": "You all are getting a lot of messages today."
+  },
+  "9047": {
+    "spanish": "Mis tíos están vendiendo su coche viejo.",
+    "english": "My aunt and uncle are selling their old car."
+  },
+  "9048": {
+    "spanish": "Yo no estoy entendiendo nada de lo que dice.",
+    "english": "I am not understanding anything he is saying."
+  },
+  "9049": {
+    "spanish": "La abuela está encendiendo las luces del salón.",
+    "english": "Grandma is turning on the lights in the living room."
+  },
+  "9050": {
+    "spanish": "¿Ustedes están escogiendo el postre?",
+    "english": "Are you choosing dessert?"
+  },
+  "9051": {
+    "spanish": "El paciente está sufriendo mucho dolor hoy.",
+    "english": "The patient is in a lot of pain today."
+  },
+  "9052": {
+    "spanish": "Los chicos están discutiendo sobre fútbol otra vez.",
+    "english": "The boys are arguing about football again."
+  },
+  "9053": {
+    "spanish": "Yo estoy barriendo la cocina después de la cena.",
+    "english": "I am sweeping the kitchen after dinner."
+  },
+  "9054": {
+    "spanish": "Todo el mundo está viendo la final en la tele.",
+    "english": "Everyone is watching the final on TV."
+  },
+  "9055": {
+    "spanish": "Mi amiga y yo estamos escribiendo una novela juntas.",
+    "english": "My friend and I are writing a novel together."
+  },
+  "9056": {
+    "spanish": "¿Tú estás cosiendo un vestido para la boda?",
+    "english": "Are you sewing a dress for the wedding?"
+  },
+  "9057": {
+    "spanish": "El profesor está resolviendo el problema en la pizarra.",
+    "english": "The teacher is solving the problem on the board."
+  },
+  "9058": {
+    "spanish": "Vosotros estáis decidiendo adónde ir de vacaciones.",
+    "english": "You all are deciding where to go on holiday."
+  },
+  "9059": {
+    "spanish": "La testigo está describiendo al ladrón a la policía.",
+    "english": "The witness is describing the thief to the police."
+  },
+  "9060": {
+    "spanish": "Mi perro está escondiendo un hueso en el jardín.",
+    "english": "My dog is hiding a bone in the garden."
+  },
+  "9061": {
+    "spanish": "Ahora mismo yo estoy leyendo el periódico.",
+    "english": "Right now I am reading the newspaper."
+  },
+  "9062": {
+    "spanish": "¿Qué estás diciendo tú? No te oigo bien.",
+    "english": "What are you saying? I can't hear you well."
+  },
+  "9063": {
+    "spanish": "El bebé está durmiendo en su cuna.",
+    "english": "The baby is sleeping in his cot."
+  },
+  "9064": {
+    "spanish": "Nosotros estamos pidiendo una pizza por teléfono.",
+    "english": "We are ordering a pizza by phone."
+  },
+  "9065": {
+    "spanish": "Los camareros están sirviendo la comida ahora.",
+    "english": "The waiters are serving the food now."
+  },
+  "9066": {
+    "spanish": "¿Vosotros estáis oyendo ese ruido?",
+    "english": "Can you all hear that noise?"
+  },
+  "9067": {
+    "spanish": "Mi madre está friendo patatas para la tortilla.",
+    "english": "My mother is frying potatoes for the omelette."
+  },
+  "9068": {
+    "spanish": "¿De qué estás riendo tú? ¿Qué es tan gracioso?",
+    "english": "What are you laughing at? What's so funny?"
+  },
+  "9069": {
+    "spanish": "Ustedes están repitiendo las mismas preguntas una y otra vez.",
+    "english": "You are repeating the same questions over and over."
+  },
+  "9070": {
+    "spanish": "Usted está siguiendo las instrucciones muy bien.",
+    "english": "You are following the instructions very well."
+  },
+  "9071": {
+    "spanish": "Ya estoy yendo para allá, llego en diez minutos.",
+    "english": "I'm on my way there already, I'll arrive in ten minutes."
+  },
+  "9072": {
+    "spanish": "Los obreros están construyendo un puente nuevo sobre el río.",
+    "english": "The workers are building a new bridge over the river."
+  },
+  "9073": {
+    "spanish": "Mira, las hojas están cayendo de los árboles.",
+    "english": "Look, the leaves are falling from the trees."
+  },
+  "9074": {
+    "spanish": "Mi hijo está consiguiendo muy buenas notas este trimestre.",
+    "english": "My son is getting very good marks this term."
+  },
+  "9075": {
+    "spanish": "La profesora está corrigiendo los exámenes en su despacho.",
+    "english": "The teacher is marking the exams in her office."
+  },
+  "9076": {
+    "spanish": "Cuidado, el agua está hirviendo en la olla.",
+    "english": "Careful, the water is boiling in the pot."
+  },
+  "9077": {
+    "spanish": "Tú me estás mintiendo otra vez, lo sé.",
+    "english": "You are lying to me again, I know it."
+  },
+  "9078": {
+    "spanish": "Los atletas están compitiendo por la medalla de oro.",
+    "english": "The athletes are competing for the gold medal."
+  },
+  "9079": {
+    "spanish": "Vosotras estáis eligiendo el regalo para Marta.",
+    "english": "You all are choosing the present for Marta."
+  },
+  "9080": {
+    "spanish": "Mis amigos me están trayendo un recuerdo de México.",
+    "english": "My friends are bringing me a souvenir from Mexico."
+  },
+  "9081": {
+    "spanish": "Yo estoy sintiendo mucho frío en esta casa.",
+    "english": "I am feeling very cold in this house."
+  },
+  "9082": {
+    "spanish": "El ladrón está huyendo de la policía por los tejados.",
+    "english": "The thief is fleeing from the police across the rooftops."
+  },
+  "9083": {
+    "spanish": "Los gatos están durmiendo al sol.",
+    "english": "The cats are sleeping in the sun."
+  },
+  "9084": {
+    "spanish": "Las plantas están muriendo por falta de agua.",
+    "english": "The plants are dying from lack of water."
+  },
+  "9085": {
+    "spanish": "¿Usted está oyendo bien lo que digo?",
+    "english": "Can you hear what I'm saying properly?"
+  },
+  "9086": {
+    "spanish": "Nosotros estamos siguiendo el río hasta el pueblo.",
+    "english": "We are following the river to the village."
+  },
+  "9087": {
+    "spanish": "La tormenta está destruyendo muchos árboles del parque.",
+    "english": "The storm is destroying a lot of trees in the park."
+  },
+  "9088": {
+    "spanish": "La enfermera está midiendo la temperatura a los pacientes.",
+    "english": "The nurse is taking the patients' temperature."
+  },
+  "9089": {
+    "spanish": "¿Qué estáis leyendo vosotros en el club de lectura?",
+    "english": "What are you all reading in the book club?"
+  },
+  "9090": {
+    "spanish": "El jefe está despidiendo a varios empleados.",
+    "english": "The boss is firing several employees."
+  },
+  "9091": {
+    "spanish": "¿El periódico? Estoy leyéndolo en el sofá.",
+    "english": "The newspaper? I am reading it on the sofa."
+  },
+  "9092": {
+    "spanish": "¿La carta? Mi madre está escribiéndola en la cocina.",
+    "english": "The letter? My mother is writing it in the kitchen."
+  },
+  "9093": {
+    "spanish": "Ahora mismo estoy duchándome con agua fría.",
+    "english": "Right now I am having a shower with cold water."
+  },
+  "9094": {
+    "spanish": "Los niños están vistiéndose para ir al colegio.",
+    "english": "The children are getting dressed for school."
+  },
+  "9095": {
+    "spanish": "¿Las fotos? Estamos mirándolas ahora.",
+    "english": "The photos? We are looking at them now."
+  },
+  "9096": {
+    "spanish": "¿Tu coche? Mi hermano está arreglándolo en el garaje.",
+    "english": "Your car? My brother is fixing it in the garage."
+  },
+  "9097": {
+    "spanish": "Ana, ¿estás divirtiéndote en la fiesta?",
+    "english": "Ana, are you having fun at the party?"
+  },
+  "9098": {
+    "spanish": "¿El regalo? Estoy dándoselo a mi hermana ahora.",
+    "english": "The present? I am giving it to my sister now."
+  },
+  "9099": {
+    "spanish": "¿La verdad? El testigo está diciéndosela al juez.",
+    "english": "The truth? The witness is telling it to the judge."
+  },
+  "9100": {
+    "spanish": "Mis padres están relajándose en el sofá.",
+    "english": "My parents are relaxing on the sofa."
+  },
+  "9101": {
+    "spanish": "¿Los platos? Vosotros estáis lavándolos muy rápido.",
+    "english": "The dishes? You all are washing them very fast."
+  },
+  "9102": {
+    "spanish": "¿La cena? Estamos preparándola para todos.",
+    "english": "Dinner? We are making it for everyone."
+  },
+  "9103": {
+    "spanish": "¿Las instrucciones? Ustedes están leyéndolas con mucha atención.",
+    "english": "The instructions? You are reading them very carefully."
+  },
+  "9104": {
+    "spanish": "El perro está secándose al sol en la terraza.",
+    "english": "The dog is drying off in the sun on the terrace."
+  },
+  "9105": {
+    "spanish": "¿El problema? La profesora está explicándoselo a los alumnos paso a paso.",
+    "english": "The problem? The teacher is explaining it to the students step by step."
+  },
+  "9106": {
+    "spanish": "¿El libro? Yo lo estoy leyendo ahora mismo.",
+    "english": "The book? I'm reading it right now."
+  },
+  "9107": {
+    "spanish": "Mi hermana se está secando el pelo en el baño.",
+    "english": "My sister is drying her hair in the bathroom."
+  },
+  "9108": {
+    "spanish": "¿Las llaves? Nosotros las estamos buscando por toda la casa.",
+    "english": "The keys? We are looking for them all over the house."
+  },
+  "9109": {
+    "spanish": "Tranquila, yo te estoy escuchando con atención.",
+    "english": "Don't worry, I am listening to you carefully."
+  },
+  "9110": {
+    "spanish": "¿La película? Los niños la están viendo en el salón.",
+    "english": "The film? The children are watching it in the living room."
+  },
+  "9111": {
+    "spanish": "Vosotros os estáis divirtiendo muchísimo en la fiesta, ¿verdad?",
+    "english": "You all are having a great time at the party, aren't you?"
+  },
+  "9112": {
+    "spanish": "¿Usted me está oyendo bien desde ahí?",
+    "english": "Can you hear me properly from there?"
+  },
+  "9113": {
+    "spanish": "Yo me estoy preparando para la entrevista de trabajo.",
+    "english": "I am getting ready for the job interview."
+  },
+  "9114": {
+    "spanish": "¿El informe? Mi jefe me lo está pidiendo ahora mismo.",
+    "english": "The report? My boss is asking me for it right now."
+  },
+  "9115": {
+    "spanish": "Tú se lo estás contando a todo el mundo.",
+    "english": "You are telling it to everyone."
+  },
+  "9116": {
+    "spanish": "Los invitados se están despidiendo ya.",
+    "english": "The guests are saying goodbye now."
+  },
+  "9117": {
+    "spanish": "¿La casa? Mis abuelos la están vendiendo este año.",
+    "english": "The house? My grandparents are selling it this year."
+  },
+  "9118": {
+    "spanish": "Ustedes se están quejando mucho con este calor.",
+    "english": "You are complaining a lot in this heat."
+  },
+  "9119": {
+    "spanish": "Nosotras nos estamos arreglando para salir.",
+    "english": "We are getting ready to go out."
+  },
+  "9120": {
+    "spanish": "¿Los deberes? Tú los estás haciendo sin ganas.",
+    "english": "Your homework? You are doing it half-heartedly."
+  },
+  "9121": {
+    "spanish": "Me encanta nadar en el mar en verano.",
+    "english": "I love swimming in the sea in summer."
+  },
+  "9122": {
+    "spanish": "Para mí, correr es el mejor ejercicio.",
+    "english": "For me, running is the best exercise."
+  },
+  "9123": {
+    "spanish": "Antes de comer, me lavo las manos.",
+    "english": "Before eating, I wash my hands."
+  },
+  "9124": {
+    "spanish": "Estoy cansado de esperar el autobús cada mañana.",
+    "english": "I'm tired of waiting for the bus every morning."
+  },
+  "9125": {
+    "spanish": "Aquí está prohibido fumar.",
+    "english": "Smoking is not allowed here."
+  },
+  "9126": {
+    "spanish": "Después de cenar, vamos a dar un paseo.",
+    "english": "After having dinner, we are going for a walk."
+  },
+  "9127": {
+    "spanish": "Mi hermano odia levantarse temprano los domingos.",
+    "english": "My brother hates getting up early on Sundays."
+  },
+  "9128": {
+    "spanish": "Gracias por venir a la fiesta.",
+    "english": "Thank you for coming to the party."
+  },
+  "9129": {
+    "spanish": "Estamos pensando en comprar un coche nuevo.",
+    "english": "We are thinking about buying a new car."
+  },
+  "9130": {
+    "spanish": "Sin decir nada, se fue de la reunión.",
+    "english": "Without saying anything, he left the meeting."
+  },
+  "9131": {
+    "spanish": "Lo que más me gusta es viajar con mis amigos.",
+    "english": "What I like most is travelling with my friends."
+  },
+  "9132": {
+    "spanish": "Quiero aprender a tocar la guitarra este año.",
+    "english": "I want to learn to play the guitar this year."
+  },
+  "9133": {
+    "spanish": "Mis padres van a pintar la cocina este verano.",
+    "english": "My parents are going to paint the kitchen this summer."
+  },
+  "9134": {
+    "spanish": "¡Deja de hablar y escúchame!",
+    "english": "Stop talking and listen to me!"
+  },
+  "9135": {
+    "spanish": "Tengo que terminar el informe antes del viernes.",
+    "english": "I have to finish the report before Friday."
+  },
+  "9136": {
+    "spanish": "Ahora mismo yo estoy nadando en el mar.",
+    "english": "Right now I am swimming in the sea."
+  },
+  "9137": {
+    "spanish": "Mira, Pablo está corriendo por la playa.",
+    "english": "Look, Pablo is running along the beach."
+  },
+  "9138": {
+    "spanish": "Nosotros estamos comiendo ahora, ¿te llamo luego?",
+    "english": "We are eating now, shall I call you later?"
+  },
+  "9139": {
+    "spanish": "Shh, los vecinos están durmiendo la siesta.",
+    "english": "Shh, the neighbours are having a nap."
+  },
+  "9140": {
+    "spanish": "¿Vosotros estáis esperando el autobús o el tren?",
+    "english": "Are you all waiting for the bus or the train?"
+  },
+  "9141": {
+    "spanish": "Ella está aprendiendo a tocar la guitarra este año.",
+    "english": "She is learning to play the guitar this year."
+  },
+  "9142": {
+    "spanish": "¿Qué estás haciendo tú en este momento?",
+    "english": "What are you doing at the moment?"
+  },
+  "9143": {
+    "spanish": "Mis amigos están viajando por Asia este verano.",
+    "english": "My friends are travelling around Asia this summer."
+  },
+  "9144": {
+    "spanish": "Ustedes están hablando demasiado alto.",
+    "english": "You are talking too loudly."
+  },
+  "9145": {
+    "spanish": "Usted está terminando el informe ahora, ¿verdad?",
+    "english": "You are finishing the report now, aren't you?"
+  },
+  "9146": {
+    "spanish": "Ahora mi hermano está pintando la habitación.",
+    "english": "Now my brother is painting the bedroom."
+  },
+  "9147": {
+    "spanish": "Yo estoy visitando a mis abuelos esta semana.",
+    "english": "I am visiting my grandparents this week."
+  },
+  "9148": {
+    "spanish": "Nosotras estamos buscando un piso nuevo en el centro.",
+    "english": "We are looking for a new flat in the centre."
+  },
+  "9149": {
+    "spanish": "Tú estás leyendo mucho últimamente.",
+    "english": "You are reading a lot lately."
+  },
+  "9150": {
+    "spanish": "Vosotros estáis preparando la cena en la cocina.",
+    "english": "You all are making dinner in the kitchen."
+  },
+  "11001": {
+    "spanish": "Si llueve mañana, iremos al museo en vez de a la playa.",
+    "english": "If it rains tomorrow, we will go to the museum instead of the beach."
+  },
+  "11002": {
+    "spanish": "Si llueve mañana, nos quedaremos en casa.",
+    "english": "If it rains tomorrow, we will stay at home."
+  },
+  "11003": {
+    "spanish": "Si tengo tiempo esta tarde, te llamaré.",
+    "english": "If I have time this afternoon, I will call you."
+  },
+  "11004": {
+    "spanish": "Si estudias cada día, aprobarás el examen sin problemas.",
+    "english": "If you study every day, you will pass the exam without problems."
+  },
+  "11005": {
+    "spanish": "Te prestaré mi coche si lo necesitas el sábado.",
+    "english": "I will lend you my car if you need it on Saturday."
+  },
+  "11006": {
+    "spanish": "Si tienes frío, cierra la ventana.",
+    "english": "If you are cold, close the window."
+  },
+  "11007": {
+    "spanish": "Si salimos pronto, podremos tomar el primer tren.",
+    "english": "If we leave early, we will be able to catch the first train."
+  },
+  "11008": {
+    "spanish": "Si mis padres vienen este verano, se quedarán con nosotros en la casa de la playa.",
+    "english": "If my parents come this summer, they will stay with us at the beach house."
+  },
+  "11009": {
+    "spanish": "Llegaremos a tiempo si no hay tráfico.",
+    "english": "We will arrive on time if there is no traffic."
+  },
+  "11010": {
+    "spanish": "Si calientas el hielo, se derrite enseguida.",
+    "english": "If you heat ice, it melts straight away."
+  },
+  "11011": {
+    "spanish": "Si tienes hambre, hay pan en la cocina.",
+    "english": "If you are hungry, there is bread in the kitchen."
+  },
+  "11012": {
+    "spanish": "Si ves a Marta, dile que la espero en el café.",
+    "english": "If you see Marta, tell her I am waiting for her at the café."
+  },
+  "11013": {
+    "spanish": "Si vienes a la fiesta, conocerás a mis primos.",
+    "english": "If you come to the party, you will meet my cousins."
+  },
+  "11014": {
+    "spanish": "Si no te das prisa, perderás el autobús.",
+    "english": "If you don't hurry, you will miss the bus."
+  },
+  "11015": {
+    "spanish": "Mi hermana se enfadará si no la llamas por su cumpleaños.",
+    "english": "My sister will get angry if you don't call her on her birthday."
+  },
+  "11016": {
+    "spanish": "Si los niños terminan los deberes, irán al parque.",
+    "english": "If the children finish their homework, they will go to the park."
+  },
+  "11017": {
+    "spanish": "Si usted se aloja en el centro, le recomiendo este hotel.",
+    "english": "If you are staying in the centre, I recommend this hotel."
+  },
+  "11018": {
+    "spanish": "Si llegas antes que yo, reserva la mesa, por favor.",
+    "english": "If you get there before me, book the table, please."
+  },
+  "11019": {
+    "spanish": "Te mandaré un mensaje si surge algún problema.",
+    "english": "I will send you a message if any problem comes up."
+  },
+  "11020": {
+    "spanish": "Si nosotros ahorramos un poco cada mes, compraremos un coche nuevo el año que viene.",
+    "english": "If we save a little every month, we will buy a new car next year."
+  },
+  "11021": {
+    "spanish": "Si abres la ventana, entrará aire fresco.",
+    "english": "If you open the window, fresh air will come in."
+  },
+  "11022": {
+    "spanish": "Si mezclas el azul y el amarillo, sale verde.",
+    "english": "If you mix blue and yellow, you get green."
+  },
+  "11023": {
+    "spanish": "Los vecinos se quejarán si ponemos música tan alta otra vez.",
+    "english": "The neighbours will complain if we play such loud music again."
+  },
+  "11024": {
+    "spanish": "Si ustedes reservan hoy, tendrán un descuento del diez por ciento.",
+    "english": "If you book today, you will get a ten per cent discount."
+  },
+  "11025": {
+    "spanish": "Si termino el informe antes del viernes, el jefe estará contento.",
+    "english": "If I finish the report before Friday, the boss will be happy."
+  },
+  "11026": {
+    "spanish": "Si tuviera más dinero, viajaría por todo el mundo.",
+    "english": "If I had more money, I would travel all over the world."
+  },
+  "11027": {
+    "spanish": "Si yo fuera tú, hablaría con ella hoy mismo.",
+    "english": "If I were you, I would talk to her today."
+  },
+  "11028": {
+    "spanish": "Si yo pudiera volar, iría a verte cada día.",
+    "english": "If I could fly, I would go and see you every day."
+  },
+  "11029": {
+    "spanish": "Si mi hermano estudiara más, sacaría mejores notas.",
+    "english": "If my brother studied more, he would get better marks."
+  },
+  "11030": {
+    "spanish": "Compraríamos esa casa si fuera más barata.",
+    "english": "We would buy that house if it were cheaper."
+  },
+  "11031": {
+    "spanish": "Si viviéramos en la playa, nadaríamos todos los días.",
+    "english": "If we lived by the beach, we would swim every day."
+  },
+  "11032": {
+    "spanish": "Si tú supieras a cocinar, no comerías siempre pizza.",
+    "english": "If you knew how to cook, you wouldn't always eat pizza."
+  },
+  "11033": {
+    "spanish": "Mis padres estarían más tranquilos si los llamaras más a menudo.",
+    "english": "My parents would be calmer if you called them more often."
+  },
+  "11034": {
+    "spanish": "Si no tuviera que trabajar, aprendería a tocar la guitarra.",
+    "english": "If I didn't have to work, I would learn to play the guitar."
+  },
+  "11035": {
+    "spanish": "Si ellos supieran la verdad, se enfadarían.",
+    "english": "If they knew the truth, they would get angry."
+  },
+  "11036": {
+    "spanish": "Te ayudaría con la mudanza si no estuviera de viaje.",
+    "english": "I would help you with the move if I weren't away on a trip."
+  },
+  "11037": {
+    "spanish": "Si ganaras la lotería, ¿qué harías?",
+    "english": "If you won the lottery, what would you do?"
+  },
+  "11038": {
+    "spanish": "Si el restaurante estuviera más cerca, cenaríamos allí más a menudo.",
+    "english": "If the restaurant were closer, we would have dinner there more often."
+  },
+  "11039": {
+    "spanish": "Yo iría a la boda si me invitaran.",
+    "english": "I would go to the wedding if they invited me."
+  },
+  "11040": {
+    "spanish": "Si usted bebiera más agua, se sentiría mejor.",
+    "english": "If you drank more water, you would feel better."
+  },
+  "11041": {
+    "spanish": "Si nosotros tuviéramos un perro, lo sacaríamos a pasear cada mañana.",
+    "english": "If we had a dog, we would take it for a walk every morning."
+  },
+  "11042": {
+    "spanish": "Ana estaría más contenta si su jefe la valorara más.",
+    "english": "Ana would be happier if her boss valued her more."
+  },
+  "11043": {
+    "spanish": "Si yo fuera más alto, jugaría al baloncesto.",
+    "english": "If I were taller, I would play basketball."
+  },
+  "11044": {
+    "spanish": "Si los niños se acostaran antes, no estarían tan cansados por la mañana.",
+    "english": "If the children went to bed earlier, they wouldn't be so tired in the morning."
+  },
+  "11045": {
+    "spanish": "¿Qué harías tú si vivieras en otro país?",
+    "english": "What would you do if you lived in another country?"
+  },
+  "11046": {
+    "spanish": "Si pudieras hablar con un animal, ¿cuál elegirías?",
+    "english": "If you could talk to an animal, which one would you choose?"
+  },
+  "11047": {
+    "spanish": "Si mis amigos vivieran en mi ciudad, los vería todos los fines de semana.",
+    "english": "If my friends lived in my city, I would see them every weekend."
+  },
+  "11048": {
+    "spanish": "Llegaríamos antes si tomáramos el metro en vez del autobús.",
+    "english": "We would get there sooner if we took the metro instead of the bus."
+  },
+  "11049": {
+    "spanish": "Si ella tuviera más paciencia, sería una buena profesora.",
+    "english": "If she had more patience, she would be a good teacher."
+  },
+  "11050": {
+    "spanish": "Si hiciera sol, iríamos a la playa, pero está lloviendo.",
+    "english": "If it were sunny, we would go to the beach, but it is raining."
+  },
+  "11051": {
+    "spanish": "Hablaría mejor inglés si pasara un año en Londres.",
+    "english": "I would speak better English if I spent a year in London."
+  },
+  "11052": {
+    "spanish": "Si ustedes tomaran el tren de las ocho, llegarían a tiempo.",
+    "english": "If you took the eight o'clock train, you would arrive on time."
+  },
+  "11053": {
+    "spanish": "Si durmiera más horas, estaría de mejor humor.",
+    "english": "If I slept more hours, I would be in a better mood."
+  },
+  "11054": {
+    "spanish": "Mi abuela sería feliz si fuéramos a verla más a menudo.",
+    "english": "My grandmother would be happy if we went to see her more often."
+  },
+  "11055": {
+    "spanish": "Si tú me dijeras la verdad, te perdonaría.",
+    "english": "If you told me the truth, I would forgive you."
+  },
+  "11056": {
+    "spanish": "Si vivieras más cerca, te visitaría más a menudo.",
+    "english": "If you lived closer, I would visit you more often."
+  },
+  "11057": {
+    "spanish": "Si tuviera un jardín, plantaría tomates y lechugas.",
+    "english": "If I had a garden, I would grow tomatoes and lettuces."
+  },
+  "11058": {
+    "spanish": "Nosotros entrenaríamos más si el gimnasio estuviera cerca.",
+    "english": "We would train more if the gym were nearby."
+  },
+  "11059": {
+    "spanish": "Si ganara la lotería, organizaría un viaje alrededor del mundo.",
+    "english": "If I won the lottery, I would organise a trip around the world."
+  },
+  "11060": {
+    "spanish": "Si mi hermana supiera conducir, iría al trabajo en coche.",
+    "english": "If my sister knew how to drive, she would go to work by car."
+  },
+  "11061": {
+    "spanish": "Tú dormirías mejor si apagaras el móvil por la noche.",
+    "english": "You would sleep better if you switched off your phone at night."
+  },
+  "11062": {
+    "spanish": "Si hiciera buen tiempo, comeríamos en la terraza.",
+    "english": "If the weather were nice, we would eat on the terrace."
+  },
+  "11063": {
+    "spanish": "Si los hoteles fueran más baratos, más turistas visitarían la ciudad.",
+    "english": "If the hotels were cheaper, more tourists would visit the city."
+  },
+  "11064": {
+    "spanish": "Yo leería más libros si tuviera más tiempo libre.",
+    "english": "I would read more books if I had more free time."
+  },
+  "11065": {
+    "spanish": "Si usted probara este plato, le encantaría.",
+    "english": "If you tried this dish, you would love it."
+  },
+  "11066": {
+    "spanish": "Si ellos hablaran español, se entenderían mejor con sus vecinos.",
+    "english": "If they spoke Spanish, they would get on better with their neighbours."
+  },
+  "11067": {
+    "spanish": "Mi padre se jubilaría antes si no tuviera tanto trabajo.",
+    "english": "My father would retire earlier if he didn't have so much work."
+  },
+  "11068": {
+    "spanish": "Si estudiaras medicina, serías una excelente doctora.",
+    "english": "If you studied medicine, you would be an excellent doctor."
+  },
+  "11069": {
+    "spanish": "Si el museo abriera los lunes, lo veríamos hoy.",
+    "english": "If the museum opened on Mondays, we would see it today."
+  },
+  "11070": {
+    "spanish": "Ustedes ahorrarían dinero si compraran los billetes por internet.",
+    "english": "You would save money if you bought the tickets online."
+  },
+  "11071": {
+    "spanish": "Si yo fuera el alcalde, construiría más parques en la ciudad.",
+    "english": "If I were the mayor, I would build more parks in the city."
+  },
+  "11072": {
+    "spanish": "Si tuviéramos más espacio, invitaríamos a toda la familia en Navidad.",
+    "english": "If we had more space, we would invite the whole family at Christmas."
+  },
+  "11073": {
+    "spanish": "¿Me ayudarías si te lo pidiera?",
+    "english": "Would you help me if I asked you?"
+  },
+  "11074": {
+    "spanish": "Si no lloviera tanto, mi madre trabajaría más en el jardín.",
+    "english": "If it didn't rain so much, my mother would work more in the garden."
+  },
+  "11075": {
+    "spanish": "Si pudieras cambiar algo de tu vida, ¿qué cambiarías?",
+    "english": "If you could change something in your life, what would you change?"
+  },
+  "11076": {
+    "spanish": "Yo podría ir a la fiesta si tuviera tiempo.",
+    "english": "I would be able to go to the party if I had time."
+  },
+  "11077": {
+    "spanish": "Si estudiaras más, podrías aprobar todas las asignaturas.",
+    "english": "If you studied more, you could pass all your subjects."
+  },
+  "11078": {
+    "spanish": "Mis hermanos podrían venir el sábado si no trabajaran.",
+    "english": "My brothers could come on Saturday if they weren't working."
+  },
+  "11079": {
+    "spanish": "Si viviéramos en el campo, tendríamos más tiempo libre.",
+    "english": "If we lived in the countryside, we would have more free time."
+  },
+  "11080": {
+    "spanish": "Si mi padre dejara de fumar, tendría más energía.",
+    "english": "If my father stopped smoking, he would have more energy."
+  },
+  "11081": {
+    "spanish": "Tú no tendrías tantos problemas si escucharas a tus padres.",
+    "english": "You wouldn't have so many problems if you listened to your parents."
+  },
+  "11082": {
+    "spanish": "Si tuviera más tiempo, haría deporte todos los días.",
+    "english": "If I had more time, I would do sport every day."
+  },
+  "11083": {
+    "spanish": "Si hubiera nieve, haríamos un muñeco de nieve en el jardín.",
+    "english": "If there were snow, we would make a snowman in the garden."
+  },
+  "11084": {
+    "spanish": "¿Qué harían ustedes si perdieran el último tren?",
+    "english": "What would you do if you missed the last train?"
+  },
+  "11085": {
+    "spanish": "Si yo fuera tú, le diría la verdad.",
+    "english": "If I were you, I would tell him the truth."
+  },
+  "11086": {
+    "spanish": "Si alguien te ofreciera ese trabajo, ¿qué le dirías?",
+    "english": "If someone offered you that job, what would you say to them?"
+  },
+  "11087": {
+    "spanish": "Si pudiera elegir, querría vivir cerca del mar.",
+    "english": "If I could choose, I would want to live near the sea."
+  },
+  "11088": {
+    "spanish": "Mis hijos querrían un perro si tuviéramos un jardín más grande.",
+    "english": "My children would want a dog if we had a bigger garden."
+  },
+  "11089": {
+    "spanish": "Si leyeras el manual, sabrías cómo funciona la máquina.",
+    "english": "If you read the manual, you would know how the machine works."
+  },
+  "11090": {
+    "spanish": "Si los alumnos repasaran en casa, sabrían las respuestas del examen.",
+    "english": "If the students revised at home, they would know the answers in the exam."
+  },
+  "11091": {
+    "spanish": "Yo saldría más temprano si el autobús pasara antes.",
+    "english": "I would leave earlier if the bus came sooner."
+  },
+  "11092": {
+    "spanish": "Si no lloviera, saldríamos a dar un paseo.",
+    "english": "If it weren't raining, we would go out for a walk."
+  },
+  "11093": {
+    "spanish": "Si te invitara a mi casa, ¿vendrías?",
+    "english": "If I invited you to my house, would you come?"
+  },
+  "11094": {
+    "spanish": "Mis abuelos vendrían más a menudo si viviéramos más cerca.",
+    "english": "My grandparents would come more often if we lived closer."
+  },
+  "11095": {
+    "spanish": "Si tuviera un vestido rojo, me lo pondría para la boda.",
+    "english": "If I had a red dress, I would wear it to the wedding."
+  },
+  "11096": {
+    "spanish": "Si hiciera frío, los niños se pondrían el abrigo.",
+    "english": "If it were cold, the children would put their coats on."
+  },
+  "11097": {
+    "spanish": "En esta calle habría más tiendas si hubiera más turistas.",
+    "english": "There would be more shops in this street if there were more tourists."
+  },
+  "11098": {
+    "spanish": "Si el concierto fuera gratis, habría mucha más gente.",
+    "english": "If the concert were free, there would be many more people."
+  },
+  "11099": {
+    "spanish": "Si el coche fuera más grande, cabríamos todos en él.",
+    "english": "If the car were bigger, we would all fit in it."
+  },
+  "11100": {
+    "spanish": "Esta casa valdría mucho más si tuviera piscina.",
+    "english": "This house would be worth much more if it had a pool."
+  },
+  "11101": {
+    "spanish": "Si hubieras salido antes, habrías llegado a tiempo.",
+    "english": "If you had left earlier, you would have arrived on time."
+  },
+  "11102": {
+    "spanish": "Si hubiera estudiado más la semana pasada, habría aprobado el examen.",
+    "english": "If I had studied more last week, I would have passed the exam."
+  },
+  "11103": {
+    "spanish": "Te habríamos llamado si hubiéramos tenido tu número.",
+    "english": "We would have called you if we had had your number."
+  },
+  "11104": {
+    "spanish": "Si mis padres hubieran llegado a tiempo, habrían visto el principio de la película.",
+    "english": "If my parents had arrived on time, they would have seen the beginning of the film."
+  },
+  "11105": {
+    "spanish": "Si tú me hubieras dicho la verdad aquel día, no me habría enfadado.",
+    "english": "If you had told me the truth that day, I wouldn't have got angry."
+  },
+  "11106": {
+    "spanish": "Ella habría ganado la carrera si no se hubiera caído en la última curva.",
+    "english": "She would have won the race if she hadn't fallen on the last bend."
+  },
+  "11107": {
+    "spanish": "Si el año pasado hubiéramos comprado aquel piso, habríamos ahorrado mucho dinero.",
+    "english": "If we had bought that flat last year, we would have saved a lot of money."
+  },
+  "11108": {
+    "spanish": "Si usted hubiera rellenado el formulario, le habrían devuelto el dinero.",
+    "english": "If you had filled in the form, they would have given you your money back."
+  },
+  "11109": {
+    "spanish": "No habrías perdido las llaves si las hubieras dejado en su sitio.",
+    "english": "You wouldn't have lost the keys if you had left them in their place."
+  },
+  "11110": {
+    "spanish": "Si ayer hubiera sonado el despertador, no habría llegado tarde.",
+    "english": "If the alarm clock had gone off yesterday, I wouldn't have been late."
+  },
+  "11111": {
+    "spanish": "Si los bomberos no hubieran actuado tan rápido, el fuego habría destruido el edificio.",
+    "english": "If the firefighters hadn't acted so quickly, the fire would have destroyed the building."
+  },
+  "11112": {
+    "spanish": "Habríamos visto el eclipse si no hubiera estado nublado.",
+    "english": "We would have seen the eclipse if it hadn't been cloudy."
+  },
+  "11113": {
+    "spanish": "Si hubiéramos llevado el mapa, no nos habríamos perdido en la montaña.",
+    "english": "If we had taken the map, we wouldn't have got lost in the mountains."
+  },
+  "11114": {
+    "spanish": "Si ellas hubieran ido a la reunión, habrían conocido al nuevo director.",
+    "english": "If they had gone to the meeting, they would have met the new director."
+  },
+  "11115": {
+    "spanish": "Yo te habría ayudado si me lo hubieras pedido antes.",
+    "english": "I would have helped you if you had asked me earlier."
+  },
+  "11116": {
+    "spanish": "Si hubieras salido antes, no habrías perdido el tren.",
+    "english": "If you had left earlier, you wouldn't have missed the train."
+  },
+  "11117": {
+    "spanish": "Si hubiera sabido que estabas enfermo, habría ido a verte.",
+    "english": "If I had known you were ill, I would have gone to see you."
+  },
+  "11118": {
+    "spanish": "Nosotros habríamos llegado antes si no hubiera habido tanto tráfico.",
+    "english": "We would have arrived earlier if there hadn't been so much traffic."
+  },
+  "11119": {
+    "spanish": "Si el equipo hubiera jugado mejor el domingo, habría ganado el partido.",
+    "english": "If the team had played better on Sunday, it would have won the match."
+  },
+  "11120": {
+    "spanish": "Si me hubieras avisado, habría preparado la cena para ti también.",
+    "english": "If you had told me, I would have made dinner for you too."
+  },
+  "11121": {
+    "spanish": "Ustedes habrían aprovechado la oferta si hubieran leído el correo.",
+    "english": "You would have taken advantage of the offer if you had read the email."
+  },
+  "11122": {
+    "spanish": "Si hubiéramos reservado mesa, habríamos cenado en ese restaurante tan famoso.",
+    "english": "If we had booked a table, we would have had dinner at that famous restaurant."
+  },
+  "11123": {
+    "spanish": "Si mi abuela hubiera vivido más años, habría conocido a sus bisnietos.",
+    "english": "If my grandmother had lived longer, she would have met her great-grandchildren."
+  },
+  "11124": {
+    "spanish": "Tú habrías aprobado el examen si hubieras estudiado un poco más.",
+    "english": "You would have passed the exam if you had studied a bit more."
+  },
+  "11125": {
+    "spanish": "Si los niños se hubieran acostado antes, habrían dormido mejor anoche.",
+    "english": "If the children had gone to bed earlier, they would have slept better last night."
+  },
+  "11126": {
+    "spanish": "Si hubieras visto la película, te habría gustado mucho.",
+    "english": "If you had seen the film, you would have liked it a lot."
+  },
+  "11127": {
+    "spanish": "Yo habría comprado otro coche si hubiera tenido más dinero.",
+    "english": "I would have bought another car if I had had more money."
+  },
+  "11128": {
+    "spanish": "Si ella hubiera aceptado aquel trabajo, se habría mudado a Madrid.",
+    "english": "If she had accepted that job, she would have moved to Madrid."
+  },
+  "11129": {
+    "spanish": "Si hubiéramos salido de casa a las ocho, habríamos tomado el primer tren.",
+    "english": "If we had left home at eight, we would have caught the first train."
+  },
+  "11130": {
+    "spanish": "Ellos habrían hecho más fotos si no se les hubiera roto la cámara.",
+    "english": "They would have taken more photos if their camera hadn't broken."
+  },
+  "11131": {
+    "spanish": "Perdone, ¿podría decirme dónde está la estación?",
+    "english": "Excuse me, could you tell me where the station is?"
+  },
+  "11132": {
+    "spanish": "Oye, ¿podrías cerrar la ventana, por favor?",
+    "english": "Hey, could you close the window, please?"
+  },
+  "11133": {
+    "spanish": "Disculpen, ¿podrían hablar un poco más despacio?",
+    "english": "Excuse me, could you speak a little more slowly?"
+  },
+  "11134": {
+    "spanish": "Mamá, ¿me podrías ayudar con los deberes?",
+    "english": "Mum, could you help me with my homework?"
+  },
+  "11135": {
+    "spanish": "Buenos días, querría reservar una mesa para cuatro personas.",
+    "english": "Good morning, I would like to book a table for four."
+  },
+  "11136": {
+    "spanish": "Perdone, querríamos hablar con el director, por favor.",
+    "english": "Excuse me, we would like to speak to the director, please."
+  },
+  "11137": {
+    "spanish": "Perdona, ¿tendrías un bolígrafo?",
+    "english": "Sorry, would you have a pen?"
+  },
+  "11138": {
+    "spanish": "Disculpe, ¿tendría un momento para responder unas preguntas?",
+    "english": "Excuse me, would you have a moment to answer a few questions?"
+  },
+  "11139": {
+    "spanish": "Perdone, ¿sabría decirme a qué hora sale el próximo tren?",
+    "english": "Excuse me, would you know what time the next train leaves?"
+  },
+  "11140": {
+    "spanish": "Oye, ¿sabrías explicarme este ejercicio?",
+    "english": "Hey, would you know how to explain this exercise to me?"
+  },
+  "11141": {
+    "spanish": "Cariño, ¿me harías un favor?",
+    "english": "Darling, would you do me a favour?"
+  },
+  "11142": {
+    "spanish": "Perdona, ¿me dirías tu número de teléfono?",
+    "english": "Sorry, would you tell me your phone number?"
+  },
+  "11143": {
+    "spanish": "Te propongo cenar juntos. ¿Te vendría bien el jueves?",
+    "english": "I suggest we have dinner together. Would Thursday suit you?"
+  },
+  "11144": {
+    "spanish": "Camarero, me gustaría un café con leche, por favor.",
+    "english": "Waiter, I would like a white coffee, please."
+  },
+  "11145": {
+    "spanish": "Buenas tardes, nos gustaría ver la carta de vinos.",
+    "english": "Good afternoon, we would like to see the wine list."
+  },
+  "11146": {
+    "spanish": "Señora, ¿le importaría esperar un momento en la sala?",
+    "english": "Madam, would you mind waiting a moment in the waiting room?"
+  },
+  "11147": {
+    "spanish": "Me encantaría ir contigo al concierto, pero tengo que trabajar.",
+    "english": "I would love to go to the concert with you, but I have to work."
+  },
+  "11148": {
+    "spanish": "Señor Martínez, ¿podría usted firmar aquí, por favor?",
+    "english": "Mr Martínez, could you sign here, please?"
+  },
+  "11149": {
+    "spanish": "Perdonen, ¿tendrían ustedes un minuto para hacer una encuesta?",
+    "english": "Excuse me, would you have a minute to do a survey?"
+  },
+  "11150": {
+    "spanish": "Disculpe, ¿querría usted dejar un mensaje?",
+    "english": "Excuse me, would you like to leave a message?"
   }
 };
 
@@ -4820,7 +6020,7 @@ export function applySourcedQuestionPair<T extends SourceableQuestion>(question:
   // The item's own sentence: keep its blank position and explanation. Searching
   // for the answer would match an earlier, unrelated "La" in "¿La sopa? ... la come".
   if (sentenceKey(`${question.before} ${question.answer} ${question.after}`) === sentenceKey(pair.spanish)) {
-    return { ...question, before: question.before.trimEnd(), after: question.after.trimStart(), translations: { ...question.translations, en: pair.english } };
+    return { ...question, before: question.before.trimEnd(), after: question.after.trimStart(), translation: pair.english };
   }
   const escaped = question.answer.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const match = new RegExp(`(?<!\\p{L})${escaped}(?!\\p{L})`, "iu").exec(pair.spanish);
@@ -4830,6 +6030,6 @@ export function applySourcedQuestionPair<T extends SourceableQuestion>(question:
     before: pair.spanish.slice(0, match.index).trimEnd(),
     after: pair.spanish.slice(match.index + match[0].length).trimStart(),
     explanation: "",
-    translations: { ...question.translations, en: pair.english },
+    translation: pair.english,
   };
 }

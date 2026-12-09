@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "./site-config.ts";
+import { SENTENCE_BUILDER_DESCRIPTION, SENTENCE_BUILDER_PATH, SENTENCE_BUILDER_TITLE } from "./sentence-builder-config.ts";
 import { QUIZ_CONFIG, QUIZ_IDS, quizPath } from "./quiz-config.ts";
 import { ACTIVITY_REGISTRY } from "./activity-registry.ts";
 import { FLASHCARD_VERBS } from "./flashcards-data.ts";
@@ -24,6 +25,7 @@ const PAGES = [
   { path: "/", title: "Home", description: "Board of every activity with the learner's progress on each." },
   { path: "/how-to-use", title: "How to use", description: "How rounds, flashcards, progress, backups and the mistake notebook work." },
   { path: "/about", title: "About", description: "What the app is, who it is for, and how progress is stored." },
+  { path: "/privacy", title: "Privacy", description: "What is stored in the browser, which outside services are involved, and analytics only with consent." },
 ];
 
 const quizLine = (id: (typeof QUIZ_IDS)[number]): string => {
@@ -42,6 +44,10 @@ export function buildLlmsTxt(): string {
     "## Quizzes",
     "",
     ...QUIZ_IDS.map(quizLine),
+    "",
+    "## Sentence Builder",
+    "",
+    `- [${SENTENCE_BUILDER_TITLE}](${absolute(SENTENCE_BUILDER_PATH)}): ${SENTENCE_BUILDER_DESCRIPTION} About 100 sentences on questions, negatives, prepositions, object pronouns, ser and estar, tenses and connectors.`,
     "",
     "## Flashcards",
     "",
@@ -69,7 +75,7 @@ const sampleQuestions = (questions: Question[]): Question[] =>
 const sampleLine = (question: Question): string => {
   const { before, after } = sentenceParts(question);
   const prompt = `${before}___${after}`;
-  const translation = question.translations.en ? ` (${question.translations.en})` : "";
+  const translation = question.translation ? ` (${question.translation})` : "";
   return `- ${prompt} → **${question.answer}**${translation} ${question.explanation}`;
 };
 
