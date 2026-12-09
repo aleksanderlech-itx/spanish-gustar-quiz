@@ -22,6 +22,6 @@ test("help modal is a native modal dialog whose guide link opens in a new tab an
 });
 
 test("help modal's entrance animation is dropped under prefers-reduced-motion", async () => {
-  const css = await read("app/quiz-layout-fix.css");
+  const css = await read("app/dialogs.css");
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.help-dialog \{\s*animation: none;/);
 });

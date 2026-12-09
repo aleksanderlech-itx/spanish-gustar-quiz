@@ -56,7 +56,7 @@ export default function ActivitySelection({ onDone }: Props) {
         The rest wait on your shelf, and you can change this any time.
       </p>
       <div className="activity-selection-tools">
-        <button type="button" className="activity-selection-all" onClick={() => setChecked(new Set(ACTIVITY_REGISTRY.map((entry) => entry.id)))}>
+        <button type="button" className="secondary activity-selection-all" onClick={() => setChecked(new Set(ACTIVITY_REGISTRY.map((entry) => entry.id)))}>
           Use all
         </button>
         <span aria-live="polite">{checked.size} selected</span>
@@ -76,7 +76,7 @@ export default function ActivitySelection({ onDone }: Props) {
         ))}
       </ul>
       <div className="activity-selection-actions">
-        <button type="button" className="activity-selection-save" onClick={save} disabled={!checked.size}>
+        <button type="button" className="primary activity-selection-save" onClick={save} disabled={!checked.size}>
           Save
         </button>
         {!checked.size && <span className="activity-selection-hint">Pick at least one activity.</span>}

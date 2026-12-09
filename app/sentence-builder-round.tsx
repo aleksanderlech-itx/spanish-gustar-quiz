@@ -389,11 +389,11 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
         </section>
 
         <footer className="round-footer">
-          {!checked && <button type="button" className="round-skip" onClick={goNext}>Skip</button>}
+          {!checked && <button type="button" className="secondary round-skip" onClick={goNext}>Skip</button>}
           {checked ? (
-            <button type="button" className="round-next" onClick={goNext} autoFocus>{index + 1 >= total ? "See results" : "Next sentence"}</button>
+            <button type="button" className="primary round-next" onClick={goNext} autoFocus>{index + 1 >= total ? "See results" : "Next sentence"}</button>
           ) : (
-            <button type="button" ref={checkRef} className="round-next" disabled={!complete} onClick={check}>
+            <button type="button" ref={checkRef} className="primary round-next" disabled={!complete} onClick={check}>
               {complete ? "Check" : `Place all ${item.tokens.length} words`}
             </button>
           )}

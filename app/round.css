@@ -1,0 +1,390 @@
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.completion-card {
+  margin-top: 18px;
+  margin-bottom: 12px;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: 18px 26px 14px 26px;
+  background: var(--paper-white);
+  box-shadow: none;
+  text-align: center;
+}
+
+.completion-card h2 {
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.completion-card p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.completion-card div {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+@media (max-width: 767px) {
+  .completion-card div {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+/* Round screen, Choose mode: see design handoff README "Round: Choose mode". */
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.round-shell {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  width: min(100% - 32px, 640px);
+  max-width: 640px;
+  margin: 0 auto;
+  overflow: visible;
+  background: var(--paper);
+  /* Same top gap as .app-shell's base padding (34px 0 42px above), so the round
+     screen's header doesn't sit flush against the top of a desktop viewport while
+     every .app-shell page has room above it. Overridden to 22px on mobile below. */
+  padding-top: var(--space-8);
+  min-height: 100dvh;
+  padding-bottom: var(--space-6);
+}
+
+@media (max-width: 767px) {
+/* Matches .app-shell's/.quiz-library's mobile gutter and top padding (see the
+   (max-width: 767px) block above), so the round screen doesn't run edge to edge or
+   sit flush against the top of the viewport at a different breakpoint than every
+   other page. Declared after the base .round-shell rule so it wins the cascade at
+   this viewport regardless of source order inside a @media block. */
+  .round-shell {
+    width: min(100% - 32px, 640px);
+    padding-top: var(--space-6);
+  }
+}
+
+.round-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-3) 0 0;
+  flex-wrap: wrap;
+}
+
+.round-back {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--border-ink);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  place-items: center;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.round-steps {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.round-step {
+  flex: 1;
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.round-step-past {
+  background: var(--primary);
+}
+
+.round-step-current {
+  background: var(--line);
+}
+
+.round-counter {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.round-question-card {
+  flex: none;
+  margin: 24px 0 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border-ink);
+  border-radius: 18px 26px 14px 26px;
+  background: var(--surface);
+  box-shadow: var(--hard-shadow);
+  border-color: var(--line);
+}
+
+.round-question-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.round-level-badge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 8px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.round-sentence {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: var(--font-display-weight);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.round-blank {
+  display: inline-block;
+  min-width: 86px;
+  border-bottom: 3px solid var(--sun);
+  color: var(--muted);
+  text-align: center;
+}
+
+.round-blank-filled {
+  color: var(--ink);
+}
+
+.round-answer-area {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: var(--space-6) 0;
+  overflow-y: visible;
+}
+
+.round-option {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-ink);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.round-option-correct {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  box-shadow: none;
+}
+
+.round-option-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: none;
+}
+
+.round-option-other {
+  border-color: var(--line);
+  background: var(--panel-soft);
+  box-shadow: none;
+}
+
+.round-explain {
+  padding: var(--space-4);
+  border: 1px solid var(--border-ink);
+  border-radius: 12px;
+  animation: fadein .18s ease-out;
+}
+
+.round-explain-correct {
+  background: var(--sage-soft);
+  border-color: var(--success);
+}
+
+.round-explain-wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.round-explain-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.round-explain-label-correct {
+  color: var(--sage);
+}
+
+.round-explain-label-wrong {
+  color: var(--danger);
+}
+
+.round-explain-body {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.round-skip {
+  flex: none;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  font-size: 16px;
+}
+
+.round-next {
+  flex: 1;
+  min-height: 48px;
+  font-size: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round-explain {
+    animation: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .round-sentence {
+    font-size: 28px;
+  }
+  .round-question-card {
+    padding: var(--space-4);
+  }
+}
+
+/* Round screen, Type mode: see design handoff README "Round: Type mode". */
+
+.round-stuck {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-1);
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  text-decoration: none;
+}
+
+.round-type-input {
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.round-type-input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.round-type-input-correct {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.round-type-input-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.round-accent-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: var(--space-2) var(--space-1);
+  border-top: 2px solid var(--line);
+  background: var(--panel);
+  flex-wrap: wrap;
+}
+
+.round-accent-key {
+  min-width: 44px;
+  min-height: 44px;
+  flex: none;
+  border: 1px solid var(--border-ink);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.round-footer {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  padding: var(--space-4) var(--space-5);
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px));
+  flex-wrap: wrap;
+  padding-left: 0;
+  padding-right: 0;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  margin-top: auto;
+}
+
+/* Keep the English prompt comfortably readable without competing with Spanish. */
+
+.round-translation {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-family: var(--font-gloss);
+  font-size: 16px;
+  font-style: italic;
+}

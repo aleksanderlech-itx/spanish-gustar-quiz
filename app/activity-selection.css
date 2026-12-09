@@ -2,7 +2,7 @@
 .activity-selection {
   width: min(720px, 100%);
   margin: 0 auto;
-  padding: 24px 16px 48px;
+  padding: var(--space-6) var(--space-4) var(--space-12);
 }
 
 .activity-selection h1 {
@@ -30,22 +30,8 @@
 .activity-selection-all,
 .activity-selection-save {
   min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 10px;
-  font-family: var(--font-body);
+  padding: var(--space-3) var(--space-4);
   font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.activity-selection-all {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-}
-
-.activity-selection-all:hover {
-  background: var(--primary-soft);
 }
 
 .activity-selection-list {
@@ -60,7 +46,7 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 16px;
+  padding: var(--space-4);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
@@ -106,17 +92,6 @@
   margin-top: 20px;
 }
 
-.activity-selection-save {
-  border: 1px solid var(--primary);
-  background: var(--primary);
-  color: var(--primary-ink);
-}
-
-.activity-selection-save:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .activity-selection-hint {
   color: var(--muted);
   font-size: 14px;
@@ -135,7 +110,7 @@
   gap: 10px;
   justify-items: start;
   margin: 16px 0;
-  padding: 16px;
+  padding: var(--space-4);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
@@ -155,7 +130,7 @@
   overflow-y: auto;
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
-  padding: 24px;
+  padding: var(--space-6);
   border: 1px solid var(--border-ink);
   border-radius: 14px;
   background: var(--paper);
@@ -184,15 +159,6 @@
 .suggestion-all-link {
   color: var(--ink);
   font-size: 14px;
-}
-
-/* Collapsed Shelf section on the Board. */
-.board-shelf {
-  margin-top: 20px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
 }
 
 .board-shelf summary {
@@ -232,7 +198,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 0;
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--line);
 }
 
@@ -273,7 +239,14 @@
   initial-value: 0deg;
 }
 
+/* Collapsed Shelf section on the Board. */
+
 .board-shelf {
+  margin-top: 20px;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
   position: relative;
   scroll-margin-top: 16px;
 }
@@ -286,7 +259,7 @@
   content: "";
   position: absolute;
   inset: -4px;
-  padding: 4px;
+  padding: var(--space-1);
   border-radius: 18px;
   background: conic-gradient(
     from var(--shelf-angle),

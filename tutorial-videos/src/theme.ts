@@ -1,6 +1,6 @@
 import { continueRender, delayRender, staticFile } from "remotion";
 
-/** Light-theme tokens from app/quiz-layout-fix.css; the clips always use light. */
+/** Light-theme tokens from app/tokens.css; the clips always use light. */
 export const T = {
   paper: "#F8EDE1",
   surface: "#FFFAF3",

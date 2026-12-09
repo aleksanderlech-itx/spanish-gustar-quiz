@@ -44,8 +44,8 @@ test("flashcard interface reveals answers before recording Leitner progress", as
   assert.match(source, /REVIEW_INTERVAL_DAYS.*1: 0.*2: 1.*3: 3.*4: 7/s);
   assert.match(source, /Math\.min\(MAX_BOX, \(previous\?\.box \?\? 1\) \+ 1\)/);
   // Recall names stay visible and controls stay disabled until meaning is revealed.
-  assert.match(source, /className="flashcard-again" disabled=\{!revealed\}.*<span aria-hidden="true">✖<\/span><span className="recall-label">Again<\/span>/);
-  assert.match(source, /className="flashcard-known" disabled=\{!revealed\}.*<span aria-hidden="true">✔<\/span><span className="recall-label">Got it<\/span>/);
+  assert.match(source, /className="secondary flashcard-again" disabled=\{!revealed\}.*<span aria-hidden="true">✖<\/span><span className="recall-label">Again<\/span>/);
+  assert.match(source, /className="primary flashcard-known" disabled=\{!revealed\}.*<span aria-hidden="true">✔<\/span><span className="recall-label">Got it<\/span>/);
 });
 
 test("flashcard reveal button and box dots stay accurate before assessment", async () => {

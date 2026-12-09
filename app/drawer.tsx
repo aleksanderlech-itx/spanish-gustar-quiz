@@ -292,7 +292,7 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
                   ))}
                 </ul>
               ) : <p>Every activity is on your board.</p>}
-              <a className="drawer-action-button" href="/activities" onClick={onClose}>Edit your activities</a>
+              <a className="secondary drawer-action-button" href="/activities" onClick={onClose}>Edit your activities</a>
             </div>
           )}
 
@@ -357,7 +357,7 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
                     <div className="drawer-mistake-group" key={group.quizId}>
                       <div className="drawer-mistake-group-head">
                         <span>{mistakesTitle(group.quizId)} ({group.entries.length})</span>
-                        <a className="drawer-mistake-retry" href={mistakesPath(group.quizId)} onClick={onClose}>Retry</a>
+                        <a className="secondary drawer-mistake-retry" href={mistakesPath(group.quizId)} onClick={onClose}>Retry</a>
                       </div>
                       <div className="mistakes-chip-row">
                         {group.rules.map((rule) => (
@@ -378,8 +378,8 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
           </button>
           {expanded === "backup" && (
             <div className="drawer-row-panel drawer-row-panel-actions">
-              <button type="button" className="drawer-action-button" onClick={exportAllProgress}>Download backup</button>
-              <button type="button" className="drawer-action-button" onClick={() => importRef.current?.click()}>Import backup</button>
+              <button type="button" className="secondary drawer-action-button" onClick={exportAllProgress}>Download backup</button>
+              <button type="button" className="secondary drawer-action-button" onClick={() => importRef.current?.click()}>Import backup</button>
               <input
                 ref={importRef}
                 className="sr-only"
@@ -402,7 +402,7 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
           </button>
           {expanded === "settings" && (
             <div className="drawer-row-panel drawer-row-panel-actions">
-              <button type="button" className="drawer-action-button drawer-danger" onClick={resetAllProgress}>Reset all progress</button>
+              <button type="button" className="secondary drawer-action-button drawer-danger" onClick={resetAllProgress}>Reset all progress</button>
             </div>
           )}
 

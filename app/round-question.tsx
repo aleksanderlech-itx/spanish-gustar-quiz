@@ -237,8 +237,8 @@ export default function RoundQuestion({
       </section>
 
       <footer className="round-footer">
-        <button type="button" className="round-skip" onClick={onSkip}>Skip</button>
-        <button type="button" className="round-next" disabled={primaryDisabled} onClick={primaryAction}>
+        <button type="button" className="secondary round-skip" onClick={onSkip}>Skip</button>
+        <button type="button" className="primary round-next" disabled={primaryDisabled} onClick={primaryAction}>
           {primaryLabel}
         </button>
       </footer>

@@ -95,6 +95,10 @@ content. Each links to the record that explains it.
 21. Store a group, or any value a learner's browser keeps, by a fixed key,
     never by the text shown; the label lives in config. See
     [0017](0017-group-keys-not-labels.md).
+22. Style each component once, in the stylesheet named for its area. Buttons
+    use `.primary` or `.secondary`; a screen may only size or place them. Every
+    padding uses a `--space-*` token. See
+    [0018](0018-one-stylesheet-per-thing-styled.md).
 
 ## Index
 
@@ -117,3 +121,4 @@ content. Each links to the record that explains it.
 | [0015](0015-conditionals-own-si-clauses.md) | Conditionals: one activity owns every si clause | Accepted | 2026-11-28 |
 | [0016](0016-flashcards-number-of-words.md) | Flashcards: chosen number of words sets the round and the daily goal | Accepted | 2026-12-05 |
 | [0017](0017-group-keys-not-labels.md) | Groups are stored by key, never by the text on screen | Accepted | 2026-11-24 |
+| [0018](0018-one-stylesheet-per-thing-styled.md) | One stylesheet per thing styled, spacing on a 4px scale, two button variants | Accepted | 2026-12-09 |
