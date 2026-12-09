@@ -49,6 +49,8 @@ test("the page never scrolls sideways on mobile", async () => {
   assert.doesNotMatch(css, /@media \(max-width:\s*760px\)/);
   assert.match(css, /html\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /body\s*\{[^}]*overflow-x:\s*hidden/s);
+  // clip after hidden: the body must not become a scroll container, or the round footer can't stick.
+  assert.match(css, /body\s*\{[^}]*overflow-x:\s*hidden;\s*overflow-x:\s*clip;/s);
   assert.doesNotMatch(css, /\.listen-icon/);
   assert.doesNotMatch(css, /clip-path:\s*polygon/);
 });

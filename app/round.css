@@ -376,6 +376,14 @@
   border-top: 1px solid var(--line);
   background: var(--paper);
   margin-top: auto;
+  /* Pinned to the bottom of the screen (#96), so Skip and Next are always in reach. It is the last
+     item on the page, so everything above it scrolls clear of it. The shadow, clipped to the sides,
+     extends the paper to the screen edges so content doesn't show in the gutters behind it. */
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax -100vmax);
 }
 
 /* Keep the English prompt comfortably readable without competing with Spanish. */

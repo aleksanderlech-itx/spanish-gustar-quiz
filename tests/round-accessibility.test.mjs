@@ -28,3 +28,10 @@ test("the chart overlay is a native modal dialog with no second <main>", async (
   assert.match(chart, /const Root = onClose \? "div" : "main";/);
   assert.doesNotMatch(chart, /<main /);
 });
+
+test("the round footer is pinned to the bottom of the screen in every round (#96)", async () => {
+  const css = await read("app/round.css");
+  assert.match(css, /\.round-footer \{[^}]*position: sticky;[^}]*bottom: 0;/s);
+  // Sentence Builder and mistake retries use the same footer class.
+  assert.match(await read("app/sentence-builder-round.tsx"), /<footer className="round-footer">/);
+});
