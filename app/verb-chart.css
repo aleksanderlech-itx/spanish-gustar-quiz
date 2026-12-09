@@ -123,10 +123,18 @@
   opacity: .25;
 }
 
+/* A native modal <dialog> filling the screen: reset the browser's centred-box defaults. */
 .round-chart-overlay {
   position: fixed;
   inset: 0;
-  z-index: 45;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
   overflow-y: auto;
   background: var(--paper);
+  color: var(--ink);
 }

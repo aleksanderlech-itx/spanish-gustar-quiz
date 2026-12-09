@@ -127,6 +127,11 @@
   background: var(--line);
 }
 
+/* The answered question under review, in ink so it reads as "you are here". */
+.round-step-reviewing {
+  background: var(--ink);
+}
+
 .round-counter {
   flex: none;
   color: var(--muted);
@@ -283,6 +288,16 @@
   font-size: 17px;
 }
 
+/* Previous and next for reviewing answered questions (#104): square, like the header icons. */
+.round-review-arrow {
+  flex: none;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .round-explain {
     animation: none;
@@ -376,6 +391,14 @@
   border-top: 1px solid var(--line);
   background: var(--paper);
   margin-top: auto;
+  /* Pinned to the bottom of the screen (#96), so Skip and Next are always in reach. It is the last
+     item on the page, so everything above it scrolls clear of it. The shadow, clipped to the sides,
+     extends the paper to the screen edges so content doesn't show in the gutters behind it. */
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax -100vmax);
 }
 
 /* Keep the English prompt comfortably readable without competing with Spanish. */
