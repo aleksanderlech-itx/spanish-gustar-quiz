@@ -203,6 +203,7 @@ Conditionals starts on the shelf for existing users and is not part of the start
 | 6.3 | T | Reload | Progress and box counts persist |
 | 6.4 | T | Finish today's flashcard round | Flashcards count toward the daily goal and streak like any other activity |
 | 6.4a | T | Choose 5 under Number of words, review 5 cards, open the board. Then choose 10 | With 5 the flashcards daily gauge reads 5 of 5 and is done. With 10 it reads 5 of 10 and is not done |
+| 6.4b | T | Pinned buttons: on a phone (360px), reveal a card, then scroll down to the box stats and the page description | Reveal, then Again and Got it, stay at the bottom of the screen while the card is on screen, with nothing showing behind them at the edges. Scrolling past the card lets them scroll away with it, so the box stats and description are not covered. No sideways scrolling |
 | 6.5 | T | Read 10 example sentences | Short, neutral standard Spanish. No regional forms unless it is the point |
 
 ## 7. Backup, restore, reset
