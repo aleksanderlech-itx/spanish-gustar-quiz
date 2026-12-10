@@ -341,6 +341,19 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 16px;
+  padding: var(--space-4) 0;
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  /* Pinned to the bottom of the screen while the card is on screen, like the round footer (#96).
+     It is the last item of .flashcard-stage, so it sticks only within the stage: scrolling down to
+     the box stats lets it scroll away with the card. The shadow, clipped to the sides, extends the
+     paper to the screen edges so content doesn't show in the gutters behind it. */
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax -100vmax);
 }
 
 .flashcard-reveal {

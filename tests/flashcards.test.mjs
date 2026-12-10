@@ -57,3 +57,12 @@ test("flashcard reveal button and box dots stay accurate before assessment", asy
   assert.match(source, /const boxState = \(box: LeitnerBox, currentBox: LeitnerBox\)/);
   assert.match(source, /if \(box === currentBox\) return "current";/);
 });
+
+test("flashcard buttons are pinned to the bottom of the screen while the card is on screen", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../app/flashcards.css", import.meta.url), "utf8");
+  assert.match(css, /\.flashcard-footer \{[^}]*position: sticky;[^}]*bottom: 0;/s);
+  // The footer is the last item of the stage, so it sticks only while the card is on screen.
+  const source = await readFile(new URL("../app/flashcards.tsx", import.meta.url), "utf8");
+  assert.match(source, /<\/footer>\s*<\/section>/);
+});
