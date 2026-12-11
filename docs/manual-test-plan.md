@@ -92,6 +92,7 @@ Project rules and decisions: `docs/decisions/README.md` in the repo. This plan c
 | 3.23 | T | Keyboard only (#143): a round in Type mode | Type, Enter, Enter goes to the next question each time. Focus is on the Next button after Check. In Choose mode, Tab to an option, Enter, then Enter advances |
 | 3.24 | T | Screen reader (#143): VoiceOver or NVDA, answer right, wrong and skip-then-review | "Correct." or "Not quite. The answer is …" is announced with the explanation |
 | 3.25 | T | Chart dialog (#143): open Stuck?, Tab through it, press Escape; open it again and use its back arrow | Focus stays inside the chart. Escape and the back arrow close it, and focus returns to Stuck?. The round is unchanged |
+| 3.26 | T | Skip link: open a quiz question, a quiz setup page and a flashcard deck on a phone (360px), then on a desktop press Tab once | Nothing shows above the header on the phone. Tab brings "Skip to the …" into view at the top left; Enter moves focus to the question, setup or deck |
 
 ## 4. Mistake notebook and retry mode
 
