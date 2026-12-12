@@ -470,6 +470,9 @@ release table so the roadmap separates merged from live.
 
 Resolved: issue #65 is updated. The release is confirmed, the launch posts
 keep their dates, and the visualisation link is removed with PR #118 closed.
+#136 was deployed to production on 7 Nov at 12:44 UTC, so `introducedOn`
+is correct; issue #65 records the date. Every Cycle 2 to 4 Reel and post went
+out on its planned date (#184).
 
 ### R2. The daily goal grows with every release (Medium)
 
