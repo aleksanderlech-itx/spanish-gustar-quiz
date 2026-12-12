@@ -18,7 +18,9 @@ export type Slide =
   /** Pairs of sentences side by side: the same verb with two meanings or uses. */
   | { kind: "contrast"; eyebrow: string; title: string; labels: [string, string]; pairs: [Line, Line][] }
   /** A fill-in-the-blank question; the right option lights up after a beat. */
-  | { kind: "quiz"; prompt: string; en: string; options: string[]; answer: string; why: string };
+  | { kind: "quiz"; prompt: string; en: string; options: string[]; answer: string; why: string }
+  /** A word-order question like Sentence Builder: shuffled words are tapped into place, in `words` order. */
+  | { kind: "order"; en: string; words: string[]; pool: string[]; why: string };
 
 export type Lesson = {
   id: string;
@@ -247,11 +249,10 @@ export const LESSONS: Lesson[] = [
         ],
       },
       {
-        kind: "quiz",
-        prompt: "No ___ lo digas.",
+        kind: "order",
         en: "Don't tell him.",
-        options: ["le", "se", "me"],
-        answer: "se",
+        words: ["No", "se", "lo", "digas."],
+        pool: ["lo", "No", "digas.", "se"],
         why: "Le turns into se before lo.",
       },
     ],
