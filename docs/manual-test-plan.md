@@ -85,6 +85,14 @@ Project rules and decisions: `docs/decisions/README.md` in the repo. This plan c
 | 3.16 | T | Present continuous: open the continuous chart from the topic and during a question | One shared chart: estar in six persons, regular gerunds, irregular gerunds, pronouns. Title reads Present Continuous |
 | 3.17 | T | Present continuous with `?test=1`: finish a round using only the hints, then open the topic in a new tab without the parameter | The correct option is highlighted (Choose) or prefilled (Type). Real progress for the topic is unchanged |
 | 3.18 | T | Every quiz: open the second filter (Verb, Usage...) and a round in Choose (#152, #158) | Filter options read as before ("past meaning", "haber not tener", "ser / estar"), never with hyphens. Gustar offers three options, the others two, as before. The blank shows the same hint as before (e.g. "ser / estar"); chart titles and headings show the group names with spaces |
+| 3.19 | T | Pinned buttons (#96): a round in Choose and in Type, a mistakes retry and a Sentence Builder round on a phone (360px) | Skip and Next stay at the bottom of the screen while the page scrolls. The last content (explanation, accent keys, Undo and Reset) can be scrolled clear of them. In Type mode the buttons sit above the on-screen keyboard. No sideways scrolling on any page |
+| 3.20 | T | Review (#104): answer question 1 wrong and question 2 right, skip question 3, then tap ‹ | "Reviewing 3 of 5", "Skipped" with the answer and explanation. ‹ shows question 2 as "Correct", ‹ again question 1 with your pick crossed out and the right answer marked. Options, input and accent keys can't be used. Stuck? is hidden. The step bar marks the reviewed question in dark ink |
+| 3.21 | T | Review navigation: ‹ and ›, the left and right arrow keys, and a swipe right and left on a phone. Then "Back to question N" | Each moves one question. › and a left swipe on the question you're on do nothing. "Back to question N" returns to it; text typed there before reviewing is still in the input. ‹ is disabled on question 1 |
+| 3.22 | T | Review in a mistakes retry | Same as 3.20 and 3.21. A skipped retry shows the sentence's own explanation |
+| 3.23 | T | Keyboard only (#143): a round in Type mode | Type, Enter, Enter goes to the next question each time. Focus is on the Next button after Check. In Choose mode, Tab to an option, Enter, then Enter advances |
+| 3.24 | T | Screen reader (#143): VoiceOver or NVDA, answer right, wrong and skip-then-review | "Correct." or "Not quite. The answer is …" is announced with the explanation |
+| 3.25 | T | Chart dialog (#143): open Stuck?, Tab through it, press Escape; open it again and use its back arrow | Focus stays inside the chart. Escape and the back arrow close it, and focus returns to Stuck?. The round is unchanged |
+| 3.26 | T | Skip link: open a quiz question, a quiz setup page and a flashcard deck on a phone (360px), then on a desktop press Tab once | Nothing shows above the header on the phone. Tab brings "Skip to the …" into view at the top left; Enter moves focus to the question, setup or deck |
 
 ## 4. Mistake notebook and retry mode
 
@@ -196,6 +204,7 @@ Conditionals starts on the shelf for existing users and is not part of the start
 | 6.3 | T | Reload | Progress and box counts persist |
 | 6.4 | T | Finish today's flashcard round | Flashcards count toward the daily goal and streak like any other activity |
 | 6.4a | T | Choose 5 under Number of words, review 5 cards, open the board. Then choose 10 | With 5 the flashcards daily gauge reads 5 of 5 and is done. With 10 it reads 5 of 10 and is not done |
+| 6.4b | T | Pinned buttons: on a phone (360px), reveal a card, then scroll down to the box stats and the page description | Reveal, then Again and Got it, stay at the bottom of the screen while the card is on screen, with nothing showing behind them at the edges. Scrolling past the card lets them scroll away with it, so the box stats and description are not covered. No sideways scrolling |
 | 6.5 | T | Read 10 example sentences | Short, neutral standard Spanish. No regional forms unless it is the point |
 
 ## 7. Backup, restore, reset

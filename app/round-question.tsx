@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import Link from "next/link";
 import { type Question } from "./quiz-data";
 import { normalizeAnswer, sentenceParts } from "./quiz-logic";
@@ -24,12 +24,16 @@ const LEVEL_BADGE: Record<Question["level"], string> = {
  * One question of a round on screen: the sentence, the answer controls, the feedback once answered and the
  * footer. It holds no progress of its own. The parent owns the answers and decides what an answer, a skip or
  * the end of the round writes, so regular rounds and mistake retries share this view but not their storage.
+ *
+ * Review (#104): `index` is the question shown and `currentIndex` the one being answered. While `index` is
+ * lower, the shown question is a past one, read-only, and the footer moves between past questions.
  */
 export default function RoundQuestion({
   quizId,
   standalone,
   question,
   index,
+  currentIndex,
   stepKeys,
   mode,
   choices,
@@ -41,12 +45,16 @@ export default function RoundQuestion({
   onCommit,
   onNext,
   onSkip,
+  onReview,
   feedback,
 }: {
   quizId: QuizId;
   standalone: boolean;
   question: Question;
+  /** The question shown: `currentIndex`, or an earlier one under review. */
   index: number;
+  /** The question being answered. */
+  currentIndex: number;
   /** One stable key per question in the round, for the step indicator. */
   stepKeys: Array<string | number>;
   mode: AnswerMode;
@@ -59,6 +67,8 @@ export default function RoundQuestion({
   onCommit: (answer: string) => void;
   onNext: () => void;
   onSkip: () => void;
+  /** Shows question `i`: an earlier one to review, or `currentIndex` to go back to answering. */
+  onReview: (i: number) => void;
   /** The feedback body once answered; defaults to the sentence's own explanation. */
   feedback?: (isCorrect: boolean) => ReactNode;
 }) {
@@ -66,16 +76,67 @@ export default function RoundQuestion({
   const [typed, setTyped] = useState("");
   const [showChart, setShowChart] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
+  const chartRef = useRef<HTMLDialogElement | null>(null);
   const total = stepKeys.length;
 
+  const reviewing = index < currentIndex;
+
   useEffect(() => {
-    // A fresh question starts with a focused input: empty, or in test mode prefilled with the correct answer
-    // so a tester who does not read Spanish only has to submit.
+    // A fresh question starts empty, or in test mode prefilled with the correct answer so a tester who does
+    // not read Spanish only has to submit. Keyed on the question being answered, so a review trip keeps
+    // what was typed.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTyped(isTestMode() ? question.answer : "");
-    if (mode === "type") window.requestAnimationFrame(() => inputRef.current?.focus());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, question]);
+  }, [currentIndex]);
+
+  useEffect(() => {
+    // The question being answered has a focused input in Type mode, also on the way back from a review.
+    if (mode === "type" && !reviewing && !isSubmitted) window.requestAnimationFrame(() => inputRef.current?.focus());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, currentIndex]);
+
+  /** Once answered, the options or the input are disabled and would drop focus to the page: focus Next, so Enter advances. */
+  const focusNext = () => window.requestAnimationFrame(() => nextRef.current?.focus({ preventScroll: true }));
+
+  const showEarlier = () => { if (index > 0) onReview(index - 1); };
+  const showLater = () => { if (reviewing) onReview(index + 1); };
+
+  useEffect(() => {
+    // Arrow keys move between answered questions, except while typing in the input or inside a dialog.
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, dialog") || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft") showEarlier();
+      else if (event.key === "ArrowRight") showLater();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (event: TouchEvent) => {
+    const touch = event.touches[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+  const onTouchEnd = (event: TouchEvent) => {
+    const start = touchStart.current;
+    const touch = event.changedTouches[0];
+    touchStart.current = null;
+    if (!start || !touch || showChart) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    // A clear horizontal swipe: right shows the earlier question, left the later one.
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx > 0) showEarlier();
+    else showLater();
+  };
+
+  useEffect(() => {
+    // The native modal <dialog> traps focus, closes on Escape and returns focus to the Stuck button.
+    if (showChart && !chartRef.current?.open) chartRef.current?.showModal();
+  }, [showChart]);
 
   useEffect(() => {
     // Fallback for iOS Safari, where 100dvh doesn't always react to the on-screen keyboard:
@@ -101,17 +162,20 @@ export default function RoundQuestion({
   const chartLabel = quiz.chartLabel ?? DEFAULT_CHART_LABEL;
   const isLast = index === total - 1;
   const isCorrect = picked !== null && normalizeAnswer(picked) === normalizeAnswer(question.answer);
+  const wasSkipped = isSubmitted && picked === null;
   // Test mode only (readable after hydration, since this view renders once the client has mounted).
   const testMode = isTestMode();
 
   const commit = (choice: string) => {
     if (isSubmitted) return;
     onCommit(choice);
+    focusNext();
   };
 
   const commitTyped = () => {
     if (isSubmitted || !typed.trim()) return;
     onCommit(typed);
+    focusNext();
   };
 
   const insertAccent = (char: string) => {
@@ -134,27 +198,32 @@ export default function RoundQuestion({
     return "other";
   };
 
-  const primaryAction = mode === "type" && !isSubmitted ? commitTyped : onNext;
-  const primaryDisabled = mode === "type" ? (!isSubmitted && !typed.trim()) : !isSubmitted;
-  const primaryLabel = mode === "type" && !isSubmitted
-    ? "Check"
-    : !isSubmitted
-      ? "Pick an answer"
-      : isLast ? "See results" : "Next question";
+  const primaryAction = reviewing ? () => onReview(currentIndex) : mode === "type" && !isSubmitted ? commitTyped : onNext;
+  const primaryDisabled = reviewing ? false : mode === "type" ? (!isSubmitted && !typed.trim()) : !isSubmitted;
+  const primaryLabel = reviewing
+    ? `Back to question ${currentIndex + 1}`
+    : mode === "type" && !isSubmitted
+      ? "Check"
+      : !isSubmitted
+        ? "Pick an answer"
+        : isLast ? "See results" : "Next question";
+  const resultLabel = isCorrect ? "Correct" : wasSkipped ? `Skipped: ${question.answer}` : `Not quite: ${question.answer}`;
+  // A skipped question has no answer to explain against, so it gets the sentence's own explanation.
+  const customFeedback = feedback && !wasSkipped ? feedback : undefined;
 
   return (
     <>
       {standalone && <SkipLink targetId="round-question" label="Skip to the question" />}
-      <main id={standalone ? "round-question" : undefined} className="round-shell">
+      <main id={standalone ? "round-question" : undefined} className={`round-shell${reviewing ? " round-shell-reviewing" : ""}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       {standalone && <SiteHeader />}
       <header className="round-header">
         <Link className="round-back" href={backHref} aria-label={backLabel}><span aria-hidden="true">←</span></Link>
-        <div className="round-steps" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label="Completed questions">
+        <div className="round-steps" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={currentIndex} aria-label="Completed questions">
           {stepKeys.map((key, i) => (
-            <span key={key} className={`round-step ${i < index ? "round-step-past" : ""} ${i === index ? "round-step-current" : ""}`} />
+            <span key={key} className={`round-step ${i < currentIndex ? "round-step-past" : ""} ${i === currentIndex ? "round-step-current" : ""} ${reviewing && i === index ? "round-step-reviewing" : ""}`} />
           ))}
         </div>
-        <span className="round-counter">Question {index + 1} of {total}</span>
+        <span className="round-counter">{reviewing ? "Reviewing" : "Question"} {index + 1} of {total}</span>
         <HelpButton topic="round" />
       </header>
 
@@ -204,7 +273,7 @@ export default function RoundQuestion({
               autoCorrect="off"
               spellCheck={false}
               className={`round-type-input ${isSubmitted ? (isCorrect ? "round-type-input-correct" : "round-type-input-wrong") : ""}`}
-              value={typed}
+              value={isSubmitted ? (picked ?? "") : typed}
               disabled={isSubmitted}
               placeholder="Type the missing form"
               aria-label={`Type your answer for question ${index + 1}`}
@@ -226,27 +295,39 @@ export default function RoundQuestion({
           </>
         )}
 
+        <p className="sr-only" role="status">
+          {isSubmitted ? `${isCorrect ? "Correct." : `${wasSkipped ? "Skipped" : "Not quite"}. The answer is ${question.answer}.`}${customFeedback ? "" : ` ${question.explanation}`}` : ""}
+        </p>
         {isSubmitted && (
           <div className={`round-explain ${isCorrect ? "round-explain-correct" : "round-explain-wrong"}`}>
             <span className={`round-explain-label ${isCorrect ? "round-explain-label-correct" : "round-explain-label-wrong"}`}>
-              {isCorrect ? "Correct" : `Not quite: ${question.answer}`}
+              {resultLabel}
             </span>
-            {feedback ? feedback(isCorrect) : <p className="round-explain-body">{question.explanation}</p>}
+            {customFeedback ? customFeedback(isCorrect) : <p className="round-explain-body">{question.explanation}</p>}
           </div>
         )}
       </section>
 
       <footer className="round-footer">
-        <button type="button" className="secondary round-skip" onClick={onSkip}>Skip</button>
-        <button type="button" className="primary round-next" disabled={primaryDisabled} onClick={primaryAction}>
+        <button type="button" className="secondary round-review-arrow" aria-label="Previous question" disabled={index === 0} onClick={showEarlier}>
+          <span aria-hidden="true">‹</span>
+        </button>
+        {reviewing ? (
+          <button type="button" className="secondary round-review-arrow" aria-label="Next question" onClick={showLater}>
+            <span aria-hidden="true">›</span>
+          </button>
+        ) : (
+          <button type="button" className="secondary round-skip" onClick={onSkip}>Skip</button>
+        )}
+        <button ref={nextRef} type="button" className="primary round-next" disabled={primaryDisabled} onClick={primaryAction}>
           {primaryLabel}
         </button>
       </footer>
 
       {showChart && (
-        <div className="round-chart-overlay" role="dialog" aria-modal="true" aria-label={chartLabel}>
-          <VerbChart quizId={quizId} infinitive={question.group} onClose={() => setShowChart(false)} />
-        </div>
+        <dialog ref={chartRef} className="round-chart-overlay" aria-label={chartLabel} onClose={() => setShowChart(false)}>
+          <VerbChart quizId={quizId} infinitive={question.group} onClose={() => chartRef.current?.close()} />
+        </dialog>
       )}
       </main>
     </>

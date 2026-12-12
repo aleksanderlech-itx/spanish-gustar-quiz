@@ -14,7 +14,9 @@ const sectionsFor = (quizId: QuizId, group?: string): string[] => {
   return chart.sections === "group-or-shared" ? [""] : Object.keys(forms);
 };
 
+/** With `onClose` the chart is shown inside the round's dialog, so it renders a <div>: a page has one <main>. */
 export default function VerbChart({ quizId, infinitive, onClose }: { quizId: QuizId; infinitive?: string; onClose?: () => void }) {
+  const Root = onClose ? "div" : "main";
   const quiz = QUIZ_CONFIG[quizId];
   const infinitives = sectionsFor(quizId, infinitive);
   const regularityFor = (group: string) => quiz.chart.regularity?.[group];
@@ -37,7 +39,7 @@ export default function VerbChart({ quizId, infinitive, onClose }: { quizId: Qui
   };
 
   return (
-    <main className="app-shell verb-chart">
+    <Root className="app-shell verb-chart">
       <header className="verb-chart-header">
         {onClose ? (
           <button type="button" className="round-back" aria-label={`Close ${(quiz.chartLabel ?? "conjugation chart").toLocaleLowerCase("en")}`} onClick={onClose}><span aria-hidden="true">←</span></button>
@@ -86,6 +88,6 @@ export default function VerbChart({ quizId, infinitive, onClose }: { quizId: Qui
           })}
         </div>
       ))}
-    </main>
+    </Root>
   );
 }

@@ -49,6 +49,8 @@ test("the page never scrolls sideways on mobile", async () => {
   assert.doesNotMatch(css, /@media \(max-width:\s*760px\)/);
   assert.match(css, /html\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /body\s*\{[^}]*overflow-x:\s*hidden/s);
+  // clip after hidden: the body must not become a scroll container, or the round footer can't stick.
+  assert.match(css, /body\s*\{[^}]*overflow-x:\s*hidden;\s*overflow-x:\s*clip;/s);
   assert.doesNotMatch(css, /\.listen-icon/);
   assert.doesNotMatch(css, /clip-path:\s*polygon/);
 });
@@ -138,7 +140,8 @@ test("round screen commits one answer at a time, recolors options, and gates Nex
   assert.match(round, /const skip = \(\) => \{/);
   assert.match(round, /entry\.a !== null/);
   // Footer Next/Check is disabled until the current question is answered (Choose) or typed (Type).
-  assert.match(round, /const primaryDisabled = mode === "type" \? \(!isSubmitted && !typed\.trim\(\)\) : !isSubmitted;/);
+  // While reviewing an earlier question (#104) the button leads back and is always enabled.
+  assert.match(round, /const primaryDisabled = reviewing \? false : mode === "type" \? \(!isSubmitted && !typed\.trim\(\)\) : !isSubmitted;/);
   assert.match(round, /"Pick an answer"\s*: isLast \? "See results" : "Next question";/);
   // Score increments once per question, at commit time: not on render.
   assert.match(round, /recordActivityToday\(quizId\);/);

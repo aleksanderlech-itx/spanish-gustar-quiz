@@ -3,9 +3,12 @@
    "Activity page identity elements". Suppressed once a round takes over the screen. */
 
 .activity-skip-link {
+  /* Hidden by its own full height (plus margin for the focus ring), not a
+     fixed offset: a fixed -48px left its bottom border showing on phones. */
   position: absolute;
-  top: -48px;
+  top: 0;
   left: 12px;
+  transform: translateY(calc(-100% - 8px));
   z-index: 20;
   padding: var(--space-3) var(--space-4);
   border: 2px solid var(--border-ink);
@@ -15,11 +18,11 @@
   font-family: var(--font-body);
   font-weight: 700;
   text-decoration: none;
-  transition: top .15s ease;
+  transition: transform .15s ease;
 }
 
 .activity-skip-link:focus {
-  top: 12px;
+  transform: translateY(12px);
 }
 
 /* The shared board-style header (SiteHeader) is styled by .board-header /

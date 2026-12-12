@@ -41,6 +41,8 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
   const [choiceSets, setChoiceSets] = useState<Record<number, string[]>>({});
   const [mode, setMode] = useState<AnswerMode>("type");
   const [index, setIndex] = useState(0);
+  /** An earlier question shown for review (#104), or null while the current one is shown. */
+  const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Array<string | null>>([]);
   const [submitted, setSubmitted] = useState<boolean[]>([]);
   const [practiceMissed, setPracticeMissed] = useState(false);
@@ -75,6 +77,7 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
     setAnswers(Array(selected.length).fill(null));
     setSubmitted(Array(selected.length).fill(false));
     setIndex(0);
+    setReviewIndex(null);
   };
 
   const readStoredHistory = () => {
@@ -161,10 +164,12 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
     );
   }
 
+  const shown = reviewIndex ?? index;
   const question = round[index];
-  if (!question) return <main className="loading">Preparing your quiz…</main>;
+  const shownQuestion = round[shown];
+  if (!question || !shownQuestion) return <main className="loading">Preparing your quiz…</main>;
 
-  const choices = choiceSets[question.id] ?? answerChoicesFor(question);
+  const choices = choiceSets[shownQuestion.id] ?? answerChoicesFor(shownQuestion);
   const isSubmitted = submitted[index];
   const isLast = index === round.length - 1;
 
@@ -236,19 +241,21 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
     <RoundQuestion
       quizId={quizId}
       standalone={standalone}
-      question={question}
-      index={index}
+      question={shownQuestion}
+      index={shown}
+      currentIndex={index}
       stepKeys={round.map((q) => q.id)}
       mode={mode}
       choices={choices}
-      picked={answers[index]}
-      isSubmitted={isSubmitted}
+      picked={answers[shown]}
+      isSubmitted={submitted[shown]}
       backHref={quizPath(quizId)}
       backLabel="Back to topic"
       eyebrow={quiz.eyebrow}
       onCommit={commit}
       onNext={goNext}
       onSkip={skip}
+      onReview={(i) => setReviewIndex(i < index ? i : null)}
     />
   );
 }

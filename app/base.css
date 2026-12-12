@@ -41,7 +41,10 @@ body {
   /* English glosses under Spanish text: Literata italic, like a dictionary entry. */
   --font-gloss: "Literata", Georgia, serif;
   margin: 0;
+  /* clip, not hidden: hidden makes the body a scroll container, which stops the round
+     footer from sticking to the bottom of the screen. hidden stays as the fallback. */
   overflow-x: hidden;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);

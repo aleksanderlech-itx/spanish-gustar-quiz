@@ -34,6 +34,8 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
   const [choiceSets, setChoiceSets] = useState<Record<number, string[]>>({});
   const [mode, setMode] = useState<AnswerMode>("type");
   const [index, setIndex] = useState(0);
+  /** An earlier question shown for review (#104), or null while the current one is shown. */
+  const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Array<string | null>>([]);
   const [submitted, setSubmitted] = useState<boolean[]>([]);
 
@@ -65,6 +67,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
     setAnswers(Array(session.length).fill(null));
     setSubmitted(Array(session.length).fill(false));
     setIndex(0);
+    setReviewIndex(null);
     setPhase("round");
   };
 
@@ -77,6 +80,8 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
     const { question, entryId } = items[index];
     const isSubmitted = submitted[index];
     const isLast = index === items.length - 1;
+    const shown = reviewIndex ?? index;
+    const shownQuestion = items[shown].question;
 
     const commit = (answer: string) => {
       if (isSubmitted) return;
@@ -103,24 +108,26 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
       <RoundQuestion
         quizId={quizId}
         standalone
-        question={question}
-        index={index}
+        question={shownQuestion}
+        index={shown}
+        currentIndex={index}
         stepKeys={items.map((item) => item.question.id)}
         mode={mode}
-        choices={choiceSets[question.id] ?? answerChoicesFor(question)}
-        picked={answers[index]}
-        isSubmitted={isSubmitted}
+        choices={choiceSets[shownQuestion.id] ?? answerChoicesFor(shownQuestion)}
+        picked={answers[shown]}
+        isSubmitted={submitted[shown]}
         backHref={quizPath(quizId)}
         backLabel="Back to topic"
         eyebrow={title}
         onCommit={commit}
         onNext={goNext}
         onSkip={skip}
+        onReview={(i) => setReviewIndex(i < index ? i : null)}
         feedback={(isCorrect) => {
           if (isCorrect) {
             return <p className="round-explain-body">Counted on this mistake. It stays in your notebook until you dismiss it.</p>;
           }
-          const explanation = retryExplanation(quizId, question, answers[index] ?? "");
+          const explanation = retryExplanation(quizId, shownQuestion, answers[shown] ?? "");
           return (
             <>
               {explanation.given && <p className="round-explain-body">{explanation.given}</p>}

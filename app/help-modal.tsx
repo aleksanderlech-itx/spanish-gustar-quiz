@@ -27,6 +27,7 @@ export const HELP_CONTENT: Record<HelpTopic, HelpContent> = {
       "In Choose mode, tap an answer. In Type mode, enter the missing form and press Check: use the accent keys for á é í ó ú ñ.",
       "Stuck? Open the conjugation chart; your round stays exactly where it was.",
       "Skip moves on without recording an answer, so the question comes back in a later round.",
+      "The ‹ button, the arrow keys or a swipe show the questions you have already answered. You can read them but not change them.",
       "After each answer, read the explanation. Misses are saved to your mistake notebook.",
       "Your score is saved when you finish the last question.",
     ],
