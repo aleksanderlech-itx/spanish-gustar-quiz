@@ -60,3 +60,19 @@ test("a reviewed question is read-only and the footer leads back to the current 
   // Arrow keys never fire while typing in the input or inside a dialog.
   assert.match(source, /closest\("input, textarea, dialog"\)/);
 });
+
+// Issue #186: the same review in Sentence Builder, which has its own view.
+
+test("Sentence Builder reviews earlier sentences read-only and keeps the one being built", async () => {
+  const source = await read("app/sentence-builder-round.tsx");
+  assert.match(source, /const reviewing = reviewIndex !== null && reviewIndex < index;/);
+  // The pool, Undo, Reset and Backspace are off while reviewing; the line shows the stored answer as plain text.
+  assert.match(source, /\{!reviewing && !checked && \(\s*<div className="sb-pool"/);
+  assert.match(source, /\{!reviewing && !checked && \(\s*<div className="sb-tools">/);
+  assert.match(source, /event\.key === "Backspace" && !checked && !reviewing/);
+  assert.match(source, /<span key=\{position\} className=\{`sb-token sb-token-placed sb-token-review/);
+  assert.match(source, /: "Skipped"\}/);
+  // Back leads to the sentence being built; its placed words are separate state, so they survive.
+  assert.match(source, />Back to sentence \{index \+ 1\}</);
+  assert.match(source, /aria-label="Previous sentence" disabled=\{shownIndex === 0\}/);
+});
