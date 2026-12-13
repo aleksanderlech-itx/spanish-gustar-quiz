@@ -210,7 +210,7 @@ pixabay.com/music/salsa-old-school-salsa-03-499570/
 **Content:**
 
 ```
-Where does no go? Where does the pronoun go? Spanish word order in 35 seconds. Can you fill the gap before the answer appears?
+Where does no go? Where does the pronoun go? Spanish word order in 35 seconds. Can you put the words in order before the answer appears?
 
 New activity: Sentence Builder, about 100 real sentences to put in order, free at spanish-quizz.es
 
@@ -256,7 +256,7 @@ pixabay.com/music/salsa-old-school-salsa-03-499570/
 
 ### Reel, Mon 4 Jan, 12:00, `conditionals-reel.mp4`
 
-**Title:** Real, imagined or too late? Si clauses in 35 seconds
+**Title:** Real, imagined or too late? Si clauses in 38 seconds
 
 **Content:**
 

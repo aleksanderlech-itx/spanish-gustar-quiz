@@ -29,6 +29,7 @@ const slideFrames = (slide: Slide) => {
     case "examples": return (2.2 + slide.lines.length * 1.6) * FPS;
     case "contrast": return (2.4 + slide.pairs.length * 1.8) * FPS;
     case "quiz": return 7 * FPS;
+    case "order": return 7 * FPS;
   }
 };
 
@@ -215,6 +216,66 @@ const QuizSlide = ({ slide, s }: { slide: Extract<Slide, { kind: "quiz" }>; s: n
   );
 };
 
+/** The first word is tapped 2.5s in, then one every 0.7s, the way a learner builds the sentence. */
+const TAP_START = 2.5 * FPS;
+const TAP_EVERY = 0.7 * FPS;
+
+const OrderSlide = ({ slide, s }: { slide: Extract<Slide, { kind: "order" }>; s: number }) => {
+  const frame = useCurrentFrame();
+  const tapAt = (word: string) => TAP_START + slide.words.indexOf(word) * TAP_EVERY;
+  const placed = slide.words.filter((w) => frame >= tapAt(w)).length;
+  const done = placed === slide.words.length;
+  const checkAt = TAP_START + slide.words.length * TAP_EVERY + 0.5 * FPS;
+  const checked = frame >= checkAt;
+  const pop = useSpring(checkAt, 14);
+  const chip = (word: string, filled: boolean, pulse = 0): CSSProperties => ({
+    display: "inline-block",
+    padding: `${14 * s}px ${30 * s}px`,
+    border: `3px solid ${filled ? (checked ? T.success : T.primary) : T.control}`,
+    borderRadius: 20,
+    background: filled ? (checked ? T.successSoft : T.primarySoft) : T.surface,
+    fontFamily: T.display,
+    fontSize: 54 * s,
+    fontWeight: 600,
+    color: filled ? (checked ? T.success : T.ink) : T.ink,
+    transform: `scale(${1 + 0.05 * Math.sin(Math.min(1, pulse) * Math.PI)})`,
+  });
+  return (
+    <>
+      <Enter><Eyebrow s={s}>Your turn</Eyebrow><Title s={s}>Put the words in order</Title></Enter>
+      <Enter delay={6} style={{ marginTop: 40 * s }}>
+        <Card s={s}>
+          <div style={{ fontFamily: T.body, fontSize: 40 * s, color: T.muted }}>{slide.en}</div>
+          <div style={{ marginTop: 26 * s, minHeight: 100 * s, display: "flex", flexWrap: "wrap", gap: 16 * s, paddingBottom: 18 * s, borderBottom: `${4 * s}px solid ${checked ? T.success : LINE_SOFT}` }}>
+            {slide.words.map((word, i) => {
+              const at = TAP_START + i * TAP_EVERY;
+              return frame >= at ? <span key={word} style={chip(word, true, (frame - at) / 12)}>{word}</span> : null;
+            })}
+          </div>
+        </Card>
+      </Enter>
+      <div style={{ marginTop: 34 * s, display: "flex", flexWrap: "wrap", gap: 18 * s }}>
+        {slide.pool.map((word, i) => {
+          const used = frame >= tapAt(word);
+          return (
+            <Enter key={word} delay={16 + i * 6} distance={16}>
+              <span style={{ ...chip(word, false), opacity: used ? 0.25 : 1 }}>{word}</span>
+            </Enter>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 34 * s, minHeight: 100 * s, fontFamily: T.body, fontSize: 38 * s, fontWeight: 600, color: checked ? T.ink : T.muted }}>
+        {checked ? (
+          <Enter>
+            <span style={{ display: "inline-block", marginBottom: 10 * s, fontSize: 32 * s, fontWeight: 800, letterSpacing: "0.12em", color: T.success, transform: `scale(${1 + 0.05 * Math.sin(Math.min(1, pop) * Math.PI)})` }}>✓ CORRECT</span>
+            <div>{slide.why}</div>
+          </Enter>
+        ) : done ? <span>Check…</span> : <span>Tap the words in order…</span>}
+      </div>
+    </>
+  );
+};
+
 const SlideView = ({ slide, s }: { slide: Slide; s: number }) => {
   switch (slide.kind) {
     case "table": return <TableSlide slide={slide} s={s} />;
@@ -222,6 +283,7 @@ const SlideView = ({ slide, s }: { slide: Slide; s: number }) => {
     case "examples": return <ExamplesSlide slide={slide} s={s} />;
     case "contrast": return <ContrastSlide slide={slide} s={s} />;
     case "quiz": return <QuizSlide slide={slide} s={s} />;
+    case "order": return <OrderSlide slide={slide} s={s} />;
   }
 };
 
