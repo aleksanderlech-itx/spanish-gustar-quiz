@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
 import Link from "next/link";
 import { SENTENCE_BUILDER_GROUPS, SENTENCE_BUILDER_ITEMS, type SentenceBuilderItem } from "./sentence-builder-data";
 import {
@@ -62,6 +62,8 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
   const [mode, setMode] = useState<Mode>(retry ? "retry" : "regular");
   const [round, setRound] = useState<RoundItem[]>([]);
   const [index, setIndex] = useState(0);
+  /** An earlier sentence shown for review (#186), read-only, or null while the current one is shown. */
+  const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const [placed, setPlaced] = useState<Placement>([]);
   const [answers, setAnswers] = useState<Array<Answer | null>>([]);
   const [checked, setChecked] = useState<Answer | null>(null);
@@ -95,6 +97,7 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
     setMode(nextMode);
     setRound(items);
     setIndex(0);
+    setReviewIndex(null);
     setPlaced([]);
     setAnswers(items.map(() => null));
     setChecked(null);
@@ -197,7 +200,58 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
     setAnnouncement("");
   };
 
-  const misplaced = useMemo(() => (item && checked && !checked.correct ? new Set(misplacedPositions(item, checked.order)) : new Set<number>()), [item, checked]);
+  // Review (#186): an earlier sentence, as answered, or skipped. The current sentence keeps its own state meanwhile.
+  const reviewing = reviewIndex !== null && reviewIndex < index;
+  const shownIndex = reviewing ? reviewIndex : index;
+  const shownItem = round[shownIndex]?.item;
+  const shownResult: Answer | null = reviewing ? answers[shownIndex] ?? null : checked;
+  const shownSkipped = reviewing && !shownResult;
+
+  const misplaced = useMemo(
+    () => (shownItem && shownResult && !shownResult.correct ? new Set(misplacedPositions(shownItem, shownResult.order)) : new Set<number>()),
+    [shownItem, shownResult],
+  );
+
+  const showSentence = (i: number) => {
+    if (i < 0 || i > index) return;
+    setReviewIndex(i < index ? i : null);
+    const target = round[i]?.item;
+    const result = i < index ? answers[i] : null;
+    if (i < index && target) setAnnouncement(`Reviewing sentence ${i + 1}. ${result ? (result.correct ? "Correct." : `Not quite. The sentence is: ${target.spanish}`) : `Skipped. The sentence is: ${target.spanish}`}`);
+    else setAnnouncement("");
+  };
+  const showEarlier = () => showSentence(shownIndex - 1);
+  const showLater = () => { if (reviewing) showSentence(shownIndex + 1); };
+
+  useEffect(() => {
+    // Arrow keys move between sentences already answered, except inside a dialog or a text field.
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (finished || target?.closest("input, textarea, dialog") || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft") showEarlier();
+      else if (event.key === "ArrowRight") showLater();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (event: TouchEvent) => {
+    const touch = event.touches[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+  const onTouchEnd = (event: TouchEvent) => {
+    const start = touchStart.current;
+    const touch = event.changedTouches[0];
+    touchStart.current = null;
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    // A clear horizontal swipe: right shows the earlier sentence, left the later one.
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx > 0) showEarlier();
+    else showLater();
+  };
 
   if (!hydrated) return <main className="loading">Preparing your round…</main>;
 
@@ -289,20 +343,23 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
     );
   }
 
-  if (!item) return null;
+  if (!item || !shownItem) return null;
 
   const total = round.length;
   const complete = isComplete(item, placed);
   const builtSentence = sentenceFor(item, order);
+  const shownSentence = reviewing ? sentenceFor(shownItem, shownResult?.order ?? []) : builtSentence;
 
   return (
     <>
       <SkipLink targetId="sentence-builder-round" label="Skip to the sentence" />
       <main
         id="sentence-builder-round"
-        className="round-shell sb-round"
+        className={`round-shell sb-round${reviewing ? " round-shell-reviewing" : ""}`}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
         onKeyDown={(event) => {
-          if (event.key === "Backspace" && !checked && !(event.target instanceof HTMLInputElement)) {
+          if (event.key === "Backspace" && !checked && !reviewing && !(event.target instanceof HTMLInputElement)) {
             event.preventDefault();
             undoLast();
           }
@@ -313,19 +370,27 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
           <Link className="round-back" href={backHref} aria-label="Back to Sentence Builder"><span aria-hidden="true">←</span></Link>
           <div className="round-steps" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index} aria-label="Completed sentences">
             {round.map((entry, i) => (
-              <span key={entry.item.id} className={`round-step ${i < index ? "round-step-past" : ""} ${i === index ? "round-step-current" : ""}`} />
+              <span key={entry.item.id} className={`round-step ${i < index ? "round-step-past" : ""} ${i === index ? "round-step-current" : ""} ${reviewing && i === shownIndex ? "round-step-reviewing" : ""}`} />
             ))}
           </div>
-          <span className="round-counter">Sentence {index + 1} of {total}</span>
+          <span className="round-counter">{reviewing ? "Reviewing" : "Sentence"} {shownIndex + 1} of {total}</span>
           <HelpButton topic="sentence-builder" />
         </header>
 
         <section className="round-question-card">
           <div className="round-question-top">
-            <p className="eyebrow-clay">{mode === "retry" ? "Mistakes retry" : mode === "review" ? "Practising misses" : `Sentence Builder · ${sentenceBuilderGroupLabel(item.group)}`}</p>
-            <span className="round-level-badge">{LEVEL_BADGE[item.level]}</span>
+            <p className="eyebrow-clay">{mode === "retry" ? "Mistakes retry" : mode === "review" ? "Practising misses" : `Sentence Builder · ${sentenceBuilderGroupLabel(shownItem.group)}`}</p>
+            <span className="round-level-badge">{LEVEL_BADGE[shownItem.level]}</span>
           </div>
-          <p className="sb-prompt" lang="en">{item.english}</p>
+          <p className="sb-prompt" lang="en">{shownItem.english}</p>
+          {reviewing ? (
+            <div className={`sb-line${shownResult ? (shownResult.correct ? " sb-line-correct" : " sb-line-wrong") : ""}`} aria-label="Your sentence" lang="es">
+              {shownSkipped && <span className="sb-line-placeholder">Skipped</span>}
+              {shownResult?.order.map((token, position) => (
+                <span key={position} className={`sb-token sb-token-placed sb-token-review${misplaced.has(position) ? " sb-token-misplaced" : ""}`}>{token}</span>
+              ))}
+            </div>
+          ) : (
           <div className={`sb-line${checked ? (checked.correct ? " sb-line-correct" : " sb-line-wrong") : ""}`} aria-label="Your sentence" lang="es">
             {placed.length === 0 && <span className="sb-line-placeholder">Tap the words below in order</span>}
             {placed.map((tokenIndex, position) => (
@@ -341,11 +406,12 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
               </button>
             ))}
           </div>
-          {!checked && complete && <p className="sb-preview" lang="es">{builtSentence}</p>}
+          )}
+          {!reviewing && !checked && complete && <p className="sb-preview" lang="es">{builtSentence}</p>}
         </section>
 
         <section className="round-answer-area">
-          {!checked && (
+          {!reviewing && !checked && (
             <div className="sb-pool" role="group" aria-label="Words to place" lang="es">
               {current.pool.map((tokenIndex) => {
                 const used = placed.includes(tokenIndex);
@@ -365,32 +431,42 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
               })}
             </div>
           )}
-          {!checked && (
+          {!reviewing && !checked && (
             <div className="sb-tools">
               <button type="button" className="secondary" onClick={undoLast} disabled={!placed.length}>Undo</button>
               <button type="button" className="secondary" onClick={resetLine} disabled={!placed.length}>Reset</button>
             </div>
           )}
 
-          {checked && (
-            <div className={`round-explain ${checked.correct ? "round-explain-correct" : "round-explain-wrong"}`}>
-              <span className={`round-explain-label ${checked.correct ? "round-explain-label-correct" : "round-explain-label-wrong"}`}>
-                {checked.correct ? "Correct" : "Not quite"}
+          {(shownResult || shownSkipped) && (
+            <div className={`round-explain ${shownResult?.correct ? "round-explain-correct" : "round-explain-wrong"}`}>
+              <span className={`round-explain-label ${shownResult?.correct ? "round-explain-label-correct" : "round-explain-label-wrong"}`}>
+                {shownResult ? (shownResult.correct ? "Correct" : "Not quite") : "Skipped"}
               </span>
-              {!checked.correct && <p className="sb-yours" lang="es"><span>Yours:</span> {builtSentence}</p>}
+              {shownResult && !shownResult.correct && <p className="sb-yours" lang="es"><span>Yours:</span> {shownSentence}</p>}
               <p className="sb-correct" lang="es">
-                <span>{checked.correct ? "Sentence:" : "Correct:"}</span> {checked.correct ? builtSentence : item.spanish}
-                <button type="button" className="sb-speak" aria-label={`Listen to ${item.spanish}`} onClick={() => speak(item.spanish)}>🔊</button>
+                <span>{shownResult?.correct ? "Sentence:" : "Correct:"}</span> {shownResult?.correct ? shownSentence : shownItem.spanish}
+                <button type="button" className="sb-speak" aria-label={`Listen to ${shownItem.spanish}`} onClick={() => speak(shownItem.spanish)}>🔊</button>
               </p>
-              <p className="round-explain-body">{item.explanation}</p>
+              <p className="round-explain-body">{shownItem.explanation}</p>
             </div>
           )}
           <p className="sr-only" aria-live="polite">{announcement}</p>
         </section>
 
         <footer className="round-footer">
-          {!checked && <button type="button" className="secondary round-skip" onClick={goNext}>Skip</button>}
-          {checked ? (
+          <button type="button" className="secondary round-review-arrow" aria-label="Previous sentence" disabled={shownIndex === 0} onClick={showEarlier}>
+            <span aria-hidden="true">‹</span>
+          </button>
+          {reviewing && (
+            <button type="button" className="secondary round-review-arrow" aria-label="Next sentence" onClick={showLater}>
+              <span aria-hidden="true">›</span>
+            </button>
+          )}
+          {!reviewing && !checked && <button type="button" className="secondary round-skip" onClick={goNext}>Skip</button>}
+          {reviewing ? (
+            <button type="button" className="primary round-next" onClick={() => showSentence(index)}>Back to sentence {index + 1}</button>
+          ) : checked ? (
             <button type="button" className="primary round-next" onClick={goNext} autoFocus>{index + 1 >= total ? "See results" : "Next sentence"}</button>
           ) : (
             <button type="button" ref={checkRef} className="primary round-next" disabled={!complete} onClick={check}>
