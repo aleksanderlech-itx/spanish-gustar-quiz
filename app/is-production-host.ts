@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "./site-config";
+import { SITE_CONFIG } from "./site-config.ts";
 
 /** Staging (staging.spanish-quizz.es) and any other non-canonical host (Workers.dev
  * preview URLs, etc.) must never be indexed. Checked by exact hostname rather than

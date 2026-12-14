@@ -33,7 +33,7 @@ test("robots.txt disallows everything on any non-production host", async () => {
 test("robots.txt allows crawling on the production host", async () => {
   const worker = await loadWorker();
   const response = await worker.fetch(
-    new Request("http://spanish-quizz.es/robots.txt", { headers: { host: "spanish-quizz.es" } }),
+    new Request("https://spanish-quizz.es/robots.txt", { headers: { host: "spanish-quizz.es" } }),
     noAssets,
     noopCtx,
   );
@@ -70,7 +70,7 @@ test("staging responses carry a noindex X-Robots-Tag header", async () => {
 test("production responses carry no X-Robots-Tag header", async () => {
   const worker = await loadWorker();
   const response = await worker.fetch(
-    new Request("http://spanish-quizz.es/", {
+    new Request("https://spanish-quizz.es/", {
       headers: { accept: "text/html", host: "spanish-quizz.es" },
     }),
     noAssets,
