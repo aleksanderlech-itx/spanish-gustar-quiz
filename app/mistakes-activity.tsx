@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
-import { normalizeAnswer, sentenceParts } from "./quiz-logic";
+import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
 import { readTopicSettings, type AnswerMode } from "./topic-settings";
 import { answerChoicesFor } from "./answer-choices";
 import { dismissEntry, readNotebookEntries, recordRetry, ruleLabel, type NotebookEntry } from "./notebook";
@@ -87,7 +87,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
       if (isSubmitted) return;
       setAnswers((current) => current.map((value, i) => (i === index ? answer : value)));
       setSubmitted((current) => current.map((value, i) => (i === index ? true : value)));
-      recordRetry(entryId, normalizeAnswer(answer) === normalizeAnswer(question.answer));
+      recordRetry(entryId, isAnswerCorrect(answer, question));
     };
 
     const goNext = () => {
@@ -142,7 +142,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
 
   if (phase === "done") {
     const answered = items.filter((_, i) => answers[i] !== null).length;
-    const correct = items.filter((item, i) => answers[i] !== null && normalizeAnswer(answers[i] as string) === normalizeAnswer(item.question.answer)).length;
+    const correct = items.filter((item, i) => answers[i] !== null && isAnswerCorrect(answers[i] as string, item.question)).length;
     return (
       <main className="app-shell mistakes-shell">
         <SiteHeader />
