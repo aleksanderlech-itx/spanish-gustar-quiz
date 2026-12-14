@@ -28,6 +28,20 @@ export type QuizFilters = {
 
 export const normalizeAnswer = (value: string) => value.trim().toLocaleLowerCase("es");
 
+const isNumberArray = (value: unknown): value is number[] => Array.isArray(value) && value.every((item) => typeof item === "number");
+
+/** The stored rounds that are well formed. Anything else in a stored history (bad entries, a non-array) is dropped. */
+export const validHistory = (value: unknown): QuizResult[] => {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is QuizResult => Boolean(item) && typeof item === "object"
+    && typeof (item as QuizResult).date === "string"
+    && isNumberArray((item as QuizResult).questionIds)
+    && isNumberArray((item as QuizResult).missedIds)
+    && Array.isArray((item as QuizResult).answers)
+    && typeof (item as QuizResult).score === "number"
+    && typeof (item as QuizResult).percent === "number");
+};
+
 export const filterQuestions = <T extends QuizQuestion>(questions: T[], filters: QuizFilters) =>
   questions.filter((question) =>
     (filters.level === "all" || question.level === filters.level) &&
