@@ -69,7 +69,7 @@ Project rules and decisions: `docs/decisions/README.md` in the repo. This plan c
 |---|------|------|----------|
 | 3.1 | T | Rounds of 5, 10, 20 | Correct question count |
 | 3.2 | T | Basic, Intermediate, Advanced | Difficulty applies |
-| 3.3 | T | Choice and typed answers | Both accept. Accents handled |
+| 3.3 | T | Choice and typed answers. In Type mode also try an extra space between words, a full stop after the answer, and a wrong accent (esta for está) | Both modes accept. Extra spaces and edge punctuation are accepted. A wrong accent is marked wrong |
 | 3.4 | T | Finish a round with correct answers | Daily goal, streak and accuracy update |
 | 3.5 | T | Reload page | Values persist |
 | 3.6 | N | Due queue. Record the count before and after a normal round | Behavior is consistent between rounds. The count is a baseline, not a fixed target |

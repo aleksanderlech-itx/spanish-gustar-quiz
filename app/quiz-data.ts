@@ -12,6 +12,8 @@ export type Question = {
   before: string;
   after: string;
   answer: string;
+  /** Other forms that also count as correct when typed. */
+  acceptedAnswers?: string[];
   /** The wrong options offered next to the answer in choice mode. */
   distractors: string[];
   /** The quiz's group (a verb, a usage, a pattern): filters, the notebook and the chart key on it. */

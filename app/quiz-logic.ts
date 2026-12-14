@@ -6,6 +6,8 @@ export type QuizQuestion = {
   id: number;
   group: string;
   answer: string;
+  /** Other forms that are also correct, for a sentence with more than one right answer. */
+  acceptedAnswers?: string[];
   tense?: QuizTense;
   level: QuizLevel;
 };
@@ -26,7 +28,21 @@ export type QuizFilters = {
   verb: "all" | string;
 };
 
-export const normalizeAnswer = (value: string) => value.trim().toLocaleLowerCase("es");
+const EDGE_PUNCTUATION = /^[.,;:!?¡¿\s]+|[.,;:!?¡¿\s]+$/g;
+
+/**
+ * The form two answers are compared in: Unicode NFC (so a letter plus a combining accent equals
+ * the single accented letter), lower case, inner whitespace collapsed to one space, and leading
+ * and trailing punctuation removed. Accents themselves are kept: "esta" is not "está".
+ */
+export const normalizeAnswer = (value: string) =>
+  value.normalize("NFC").replace(EDGE_PUNCTUATION, "").replace(/\s+/g, " ").toLocaleLowerCase("es");
+
+/** True when the typed or picked text matches the answer or any accepted answer of the question. */
+export const isAnswerCorrect = (given: string, question: { answer: string; acceptedAnswers?: string[] }) => {
+  const normalized = normalizeAnswer(given);
+  return [question.answer, ...(question.acceptedAnswers ?? [])].some((accepted) => normalizeAnswer(accepted) === normalized);
+};
 
 export const filterQuestions = <T extends QuizQuestion>(questions: T[], filters: QuizFilters) =>
   questions.filter((question) =>
@@ -40,7 +56,7 @@ export const getMissedIds = (items: QuizResult[]) => {
 };
 
 export const scoreRound = <T extends QuizQuestion>(round: T[], answers: string[]) => {
-  const missedIds = round.filter((question, index) => normalizeAnswer(answers[index] ?? "") !== normalizeAnswer(question.answer)).map((question) => question.id);
+  const missedIds = round.filter((question, index) => !isAnswerCorrect(answers[index] ?? "", question)).map((question) => question.id);
   const score = round.length - missedIds.length;
   return { missedIds, score, percent: round.length ? Math.round((score / round.length) * 100) : 0 };
 };

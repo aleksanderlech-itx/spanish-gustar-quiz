@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { availableQuestions, filterQuestions, isCompletionUnearned, getMissedIds, restartSelectedHistory, ruleForTense, scoreRound } from "../app/quiz-logic.ts";
+import { availableQuestions, filterQuestions, isAnswerCorrect, isCompletionUnearned, getMissedIds, restartSelectedHistory, ruleForTense, scoreRound } from "../app/quiz-logic.ts";
 
 const questions = [
   { id: 1, group: "gustar", answer: "gusta", tense: "present", level: "basic" },
@@ -68,4 +68,24 @@ test("sentenceParts joins the blank without stray spaces and capitalizes an open
   assert.deepEqual(sentenceParts({ before: "Mientras nosotros", answer: "hablábamos", after: ", él se calló." }), { before: "Mientras nosotros ", answer: "hablábamos", after: ", él se calló." });
   assert.deepEqual(sentenceParts({ before: "¿El café? Yo", answer: "lo", after: "tomo sin azúcar." }), { before: "¿El café? Yo ", answer: "lo", after: " tomo sin azúcar." });
   assert.deepEqual(sentenceParts({ before: "Hoy hace frío.", answer: "me duele", after: "la cabeza." }), { before: "Hoy hace frío. ", answer: "Me duele", after: " la cabeza." });
+});
+
+test("typed answers ignore a combining accent, extra spaces and edge punctuation", () => {
+  const está = { answer: "está" };
+  assert.equal(isAnswerCorrect("está", está), true);
+  assert.equal(isAnswerCorrect("nos  encanta", { answer: "nos encanta" }), true);
+  assert.equal(isAnswerCorrect("es.", { answer: "es" }), true);
+  assert.equal(isAnswerCorrect("¡Es!", { answer: "es" }), true);
+});
+
+test("a wrong accent is still wrong", () => {
+  assert.equal(isAnswerCorrect("esta", { answer: "está" }), false);
+  assert.equal(isAnswerCorrect("", { answer: "es" }), false);
+});
+
+test("acceptedAnswers adds more correct forms, and scoreRound uses them", () => {
+  const question = { id: 1, group: "g", level: "basic", answer: "vosotros habéis", acceptedAnswers: ["habéis"] };
+  assert.equal(isAnswerCorrect("Habéis", question), true);
+  assert.deepEqual(scoreRound([question], ["habéis"]).missedIds, []);
+  assert.deepEqual(scoreRound([question], ["has"]).missedIds, [1]);
 });

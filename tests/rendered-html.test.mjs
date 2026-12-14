@@ -149,7 +149,7 @@ test("round screen commits one answer at a time, recolors options, and gates Nex
   assert.match(data, /answer: `\$\{objectPronoun\} \$\{verbAnswer\}`/);
 });
 
-test("round screen, Type mode: real input, caret-aware accents, Check is a no-op on whitespace, comparison via normalizeAnswer", async () => {
+test("round screen, Type mode: real input, caret-aware accents, Check is a no-op on whitespace, comparison via isAnswerCorrect", async () => {
   // The round view is split: round.tsx owns the round, round-question.tsx renders one question.
   const round = (await readFile(new URL("../app/round.tsx", import.meta.url), "utf8")) + (await readFile(new URL("../app/round-question.tsx", import.meta.url), "utf8"));
 
@@ -164,8 +164,8 @@ test("round screen, Type mode: real input, caret-aware accents, Check is a no-op
   assert.match(round, /const start = el\?\.selectionStart \?\? typed\.length;/);
   assert.match(round, /const end = el\?\.selectionEnd \?\? typed\.length;/);
   assert.match(round, /el\?\.setSelectionRange\(caret, caret\);/);
-  // Answer comparison goes through normalizeAnswer, not raw string equality.
-  assert.match(round, /const isCorrect = picked !== null && normalizeAnswer\(picked\) === normalizeAnswer\(question\.answer\);/);
+  // Answer comparison goes through isAnswerCorrect, not raw string equality.
+  assert.match(round, /const isCorrect = picked !== null && isAnswerCorrect\(picked, question\);/);
 });
 
 test("topic detail persists round length and answer mode per topic", async () => {
