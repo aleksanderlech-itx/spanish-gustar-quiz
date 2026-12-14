@@ -22,7 +22,7 @@ async function loadWorker() {
 
 async function fetchText(path, host = "spanish-quizz.es") {
   const worker = await loadWorker();
-  const response = await worker.fetch(new Request(`http://${host}${path}`, { headers: { host } }), noAssets, noopCtx);
+  const response = await worker.fetch(new Request(`https://${host}${path}`, { headers: { host } }), noAssets, noopCtx);
   return { response, body: await response.text() };
 }
 

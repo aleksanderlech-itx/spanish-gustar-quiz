@@ -16,7 +16,7 @@ const PAGES = ["/", "/gustar", "/flashcards", "/sentence-builder", "/notes", "/n
 test("every page has the one shared footer, listing every activity (decision 0014)", async () => {
   const { ACTIVITY_REGISTRY } = await import("../app/activity-registry.ts");
   for (const path of PAGES) {
-    const html = await (await get(`http://spanish-quizz.es${path}`)).text();
+    const html = await (await get(`https://spanish-quizz.es${path}`)).text();
     assert.equal((html.match(/<footer class="site-footer"/g) ?? []).length, 1, `${path}: one site footer`);
     const footer = html.slice(html.indexOf('<footer class="site-footer"'));
     for (const activity of ACTIVITY_REGISTRY) assert.match(footer, new RegExp(`href="${activity.path}"`), `${path}: ${activity.id}`);
