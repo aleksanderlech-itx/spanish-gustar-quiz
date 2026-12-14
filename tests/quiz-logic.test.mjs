@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { availableQuestions, filterQuestions, isCompletionUnearned, getMissedIds, restartSelectedHistory, ruleForTense, scoreRound } from "../app/quiz-logic.ts";
+import { availableQuestions, filterQuestions, isAnswerCorrect, isCompletionUnearned, getMissedIds, restartSelectedHistory, ruleForTense, scoreRound } from "../app/quiz-logic.ts";
 
 const questions = [
   { id: 1, group: "gustar", answer: "gusta", tense: "present", level: "basic" },
@@ -83,4 +83,24 @@ test("a sentence added after a completion does not make it unearned (decision 00
   assert.equal(isCompletionUnearned([{ id: 1 }, { id: 3 }], history, completedAt, [1, 2, 3]), false);
   // A recorded sentence that was never answered still makes it unearned.
   assert.equal(isCompletionUnearned(grown, [round("2026-10-01T09:00:00.000Z", [1, 2])], completedAt, [1, 2, 3]), true);
+});
+
+test("typed answers ignore a combining accent, extra spaces and edge punctuation", () => {
+  const está = { answer: "está" };
+  assert.equal(isAnswerCorrect("está", está), true);
+  assert.equal(isAnswerCorrect("nos  encanta", { answer: "nos encanta" }), true);
+  assert.equal(isAnswerCorrect("es.", { answer: "es" }), true);
+  assert.equal(isAnswerCorrect("¡Es!", { answer: "es" }), true);
+});
+
+test("a wrong accent is still wrong", () => {
+  assert.equal(isAnswerCorrect("esta", { answer: "está" }), false);
+  assert.equal(isAnswerCorrect("", { answer: "es" }), false);
+});
+
+test("acceptedAnswers adds more correct forms, and scoreRound uses them", () => {
+  const question = { id: 1, group: "g", level: "basic", answer: "vosotros habéis", acceptedAnswers: ["habéis"] };
+  assert.equal(isAnswerCorrect("Habéis", question), true);
+  assert.deepEqual(scoreRound([question], ["habéis"]).missedIds, []);
+  assert.deepEqual(scoreRound([question], ["has"]).missedIds, [1]);
 });

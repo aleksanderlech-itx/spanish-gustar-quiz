@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { type Question } from "./quiz-data";
-import { availableQuestions, clearRegularHistory, filterQuestions, getMissedIds, scoreRound, type QuizResult } from "./quiz-logic";
+import { availableQuestions, clearRegularHistory, filterQuestions, getMissedIds, scoreRound, validHistory, type QuizResult } from "./quiz-logic";
 import { groupKeys, QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
 import { recordActivityToday } from "./streak";
 import { markQuizCompleted, readQuizCompletion, repeatDueDate } from "./quiz-completion";
@@ -15,7 +15,7 @@ import Results from "./results";
 import RoundQuestion from "./round-question";
 import SiteHeader from "./site-header";
 import { updateStoredProgress } from "./stored-progress";
-import { appStorage } from "./storage";
+import { readJson } from "./storage";
 import { answerChoicesFor, shuffle } from "./answer-choices";
 
 type Result = QuizResult;
@@ -51,6 +51,7 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
   const [finished, setFinished] = useState(false);
   const [lastResult, setLastResult] = useState<Result | null>(null);
   const [missedRules, setMissedRules] = useState<string[]>([]);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const missedIds = useMemo(() => getMissedIds(history), [history]);
 
@@ -81,8 +82,7 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
   };
 
   const readStoredHistory = () => {
-    const saved = appStorage.getItem(storageKey);
-    return presentOnlyHistory(saved ? (JSON.parse(saved) as Result[]) : [], questions);
+    return presentOnlyHistory(validHistory(readJson(storageKey, Array.isArray as (value: unknown) => value is unknown[], [])), questions);
   };
 
   useEffect(() => {
@@ -96,7 +96,7 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
   }, [quizId, questions, storageKey]);
 
   const updateHistory = (update: (stored: Result[]) => Result[]) => {
-    const next = updateStoredProgress(storageKey, readStoredHistory, update);
+    const next = updateStoredProgress(storageKey, readStoredHistory, update, () => setSaveFailed(true));
     setHistory(next);
     return next;
   };
@@ -160,6 +160,7 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
         hasMissedOverall={missedIds.length > 0}
         onPractiseMisses={() => startRound(true, history)}
         standalone={standalone}
+        saveFailed={saveFailed}
       />
     );
   }

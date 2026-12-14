@@ -107,7 +107,7 @@ export default function HowToUsePage() {
             <li>The topic reference link opens a conjugation chart where available. Por vs Para opens an explanation of the two words instead.</li>
           </ul>
           <h3>During the round</h3>
-          <p>Read the English meaning, then complete the Spanish sentence. In Type mode, use the accented-letter keys when you need á, é, í, ó, ú, or ñ.</p>
+          <p>Read the English meaning, then complete the Spanish sentence. In Type mode, use the accented-letter keys when you need á, é, í, ó, ú, or ñ. Extra spaces and a full stop at the end are ignored, but a missing accent counts as wrong.</p>
           <ul>
             <li><UiLabel>Check</UiLabel> checks a typed answer.</li>
             <li><UiLabel>Skip</UiLabel> moves on without scoring the current question. It can return in a later round.</li>

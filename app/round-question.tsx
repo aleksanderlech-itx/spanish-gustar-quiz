@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import Link from "next/link";
 import { type Question } from "./quiz-data";
-import { normalizeAnswer, sentenceParts } from "./quiz-logic";
+import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
 import { DEFAULT_CHART_LABEL, groupLabel, QUIZ_CONFIG, type QuizId } from "./quiz-config";
 import type { AnswerMode } from "./topic-settings";
 import VerbChart from "./verb-chart";
@@ -161,7 +161,7 @@ export default function RoundQuestion({
   const sentence = sentenceParts(question);
   const chartLabel = quiz.chartLabel ?? DEFAULT_CHART_LABEL;
   const isLast = index === total - 1;
-  const isCorrect = picked !== null && normalizeAnswer(picked) === normalizeAnswer(question.answer);
+  const isCorrect = picked !== null && isAnswerCorrect(picked, question);
   const wasSkipped = isSubmitted && picked === null;
   // Test mode only (readable after hydration, since this view renders once the client has mounted).
   const testMode = isTestMode();

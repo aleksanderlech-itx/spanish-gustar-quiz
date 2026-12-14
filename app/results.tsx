@@ -17,6 +17,7 @@ export default function Results({
   hasMissedOverall,
   onPractiseMisses,
   standalone = false,
+  saveFailed = false,
 }: {
   quizId: ProgressActivityId;
   result: QuizResult;
@@ -24,6 +25,8 @@ export default function Results({
   hasMissedOverall: boolean;
   onPractiseMisses: () => void;
   standalone?: boolean;
+  /** True when saving this round to the device failed, so the learner is told. */
+  saveFailed?: boolean;
 }) {
   const total = result.questionIds.length;
   const [streakDays, setStreakDays] = useState(0);
@@ -59,6 +62,8 @@ export default function Results({
         <div className="results-score-bar" aria-hidden="true"><span style={{ width: `${result.percent}%` }} /></div>
         {streakDays > 0 && <p className="results-streak-note">Streak extended to {streakDays} day{streakDays === 1 ? "" : "s"}.</p>}
       </section>
+
+      {saveFailed && <p className="results-streak-note" role="status">Progress could not be saved on this device.</p>}
 
       <AddToBoardOffer activityId={quizId} />
 

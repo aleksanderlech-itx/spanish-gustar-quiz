@@ -119,6 +119,7 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 - `npm run build`: build and validate the deployable Sites artifact
 - `npm run start`: start the built Vinext application
 - `npm test`: build, validate, and verify the rendered development-preview metadata
+- `npm run typecheck`: TypeScript check with no output files. CI runs it before the tests.
 - `npm run validate:artifact`: recheck an existing artifact's manifest and ESM `default.fetch` export
 
 Use build and validation commands for targeted diagnosis after a remote failure, not as part of the normal checkpoint path.

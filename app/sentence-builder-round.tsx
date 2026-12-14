@@ -10,7 +10,7 @@ import {
   isAccepted, isComplete, misplacedPositions, nextHintIndex, place, reset, sentenceFor, shuffledPool, tokensOf, undo, unplace,
   type Placement,
 } from "./sentence-builder-logic";
-import { availableQuestions, clearRegularHistory, getMissedIds, type QuizResult } from "./quiz-logic";
+import { availableQuestions, clearRegularHistory, getMissedIds, validHistory, type QuizResult } from "./quiz-logic";
 import { readQuizFilters } from "./quiz-filters";
 import { readTopicSettings } from "./topic-settings";
 import { updateStoredProgress } from "./stored-progress";
@@ -19,7 +19,7 @@ import { markQuizCompleted, readQuizCompletion, repeatDueDate } from "./quiz-com
 import { moveFinishedToShelf } from "./board-state";
 import { readNotebookEntries, recordItemMistakes, recordRetry } from "./notebook";
 import { mistakesPath, ruleKeyFromParam } from "./notebook-retry";
-import { appStorage, isTestMode } from "./storage";
+import { isTestMode, readJson } from "./storage";
 import { speak } from "./speak";
 import Results from "./results";
 import SiteHeader from "./site-header";
@@ -34,13 +34,7 @@ type RoundItem = { item: SentenceBuilderItem; pool: number[]; entryId?: string }
 type Answer = { order: string[]; correct: boolean };
 
 const readHistory = (): QuizResult[] => {
-  try {
-    const raw = appStorage.getItem(SENTENCE_BUILDER_STORAGE_KEY);
-    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(parsed) ? (parsed as QuizResult[]) : [];
-  } catch {
-    return [];
-  }
+  return validHistory(readJson(SENTENCE_BUILDER_STORAGE_KEY, Array.isArray as (value: unknown) => value is unknown[], []));
 };
 
 const shuffle = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5);
@@ -59,6 +53,7 @@ const filteredItems = () => {
  */
 export default function SentenceBuilderRound({ retry = false, retryRule = null }: { retry?: boolean; retryRule?: string | null }) {
   const [hydrated, setHydrated] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [mode, setMode] = useState<Mode>(retry ? "retry" : "regular");
   const [round, setRound] = useState<RoundItem[]>([]);
   const [index, setIndex] = useState(0);
@@ -170,7 +165,7 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
       mode: mode === "review" ? "review" : "regular",
     };
     if (committed.length) {
-      const next = updateStoredProgress(SENTENCE_BUILDER_STORAGE_KEY, readHistory, (stored) => [...stored, result]);
+      const next = updateStoredProgress(SENTENCE_BUILDER_STORAGE_KEY, readHistory, (stored) => [...stored, result], () => setSaveFailed(true));
       setHistory(next);
       if (mode === "regular") {
         recordItemMistakes(SENTENCE_BUILDER_ID, misses.map(({ item: missed, answer }) => ({
@@ -281,6 +276,7 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
         hasMissedOverall={getMissedIds(history).length > 0}
         onPractiseMisses={() => startRound("review", history)}
         standalone
+        saveFailed={saveFailed}
       />
     );
   }

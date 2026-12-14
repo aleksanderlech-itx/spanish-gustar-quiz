@@ -11,7 +11,7 @@ import HelpButton from "./help-modal";
 import SupportPrompt from "./support-prompt";
 import AddToBoardOffer from "./add-to-board-offer";
 import { updateStoredProgress } from "./stored-progress";
-import { appStorage, isTestMode } from "./storage";
+import { appStorage, isTestMode, writeJson } from "./storage";
 
 type LeitnerBox = 1 | 2 | 3 | 4;
 type CardRecord = { box: LeitnerBox; attempts: number; correct: number; updatedAt: string; nextReviewAt: string };
@@ -30,7 +30,12 @@ const ROUND_SIZE_OPTIONS = [5, 10, 20];
 
 export const readStoredRoundSize = (): number => {
   if (typeof window === "undefined") return ROUND_SIZE;
-  const saved = Number(appStorage.getItem(ROUND_SIZE_STORAGE_KEY));
+  let saved = 0;
+  try {
+    saved = Number(appStorage.getItem(ROUND_SIZE_STORAGE_KEY));
+  } catch {
+    // Storage blocked: use the default size.
+  }
   return ROUND_SIZE_OPTIONS.includes(saved) ? saved : ROUND_SIZE;
 };
 
@@ -44,7 +49,12 @@ const DIFFICULTY_OPTIONS: { value: DifficultyFilter; label: string }[] = [
 
 const readStoredDifficulty = (): DifficultyFilter => {
   if (typeof window === "undefined") return "all";
-  const saved = appStorage.getItem(DIFFICULTY_STORAGE_KEY);
+  let saved: string | null = null;
+  try {
+    saved = appStorage.getItem(DIFFICULTY_STORAGE_KEY);
+  } catch {
+    // Storage blocked: show every card.
+  }
   return saved === "easy" || saved === "medium" || saved === "hard" ? saved : "all";
 };
 
@@ -79,15 +89,19 @@ const readStoredProgress = (): LeitnerProgress => {
   try {
     const saved = appStorage.getItem(STORAGE_KEY);
     if (saved) {
-      const parsed = JSON.parse(saved) as LeitnerProgress;
+      const parsed = JSON.parse(saved) as unknown;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
       // Earlier versions used 5 Leitner boxes; clamp any box 5 records still in
       // storage down into the new 4-box range instead of losing that progress.
-      return Object.fromEntries(Object.entries(parsed).map(([spanish, record]) => [spanish, { ...record, box: clampBox(record.box) }]));
+      // A record that is not an object with a numeric box is dropped.
+      return Object.fromEntries(Object.entries(parsed as Record<string, LeitnerProgress[string]>)
+        .filter(([, record]) => record && typeof record === "object" && typeof record.box === "number" && typeof record.nextReviewAt === "string")
+        .map(([spanish, record]) => [spanish, { ...record, box: clampBox(record.box) }]));
     }
     const legacy = appStorage.getItem(LEGACY_STORAGE_KEY);
     if (!legacy) return {};
     const migrated = migrateLegacyProgress(JSON.parse(legacy) as LegacyProgress);
-    appStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    writeJson(STORAGE_KEY, migrated);
     return migrated;
   } catch {
     return {};
@@ -110,6 +124,7 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
 
   const [roundSize, setRoundSize] = useState(ROUND_SIZE);
@@ -151,7 +166,11 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
   const changeDifficulty = (next: DifficultyFilter) => {
     if (next === difficulty) return;
     setDifficulty(next);
-    appStorage.setItem(DIFFICULTY_STORAGE_KEY, next);
+    try {
+      appStorage.setItem(DIFFICULTY_STORAGE_KEY, next);
+    } catch {
+      // Storage blocked: the choice lasts until the page closes.
+    }
     const nextPool = next === "all" ? FLASHCARD_VERBS : FLASHCARD_VERBS.filter((card) => card.difficulty === next);
     startRound(progress, nextPool, roundSize, Date.now());
   };
@@ -159,7 +178,11 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
   const changeRoundSize = (next: number) => {
     if (next === roundSize) return;
     setRoundSize(next);
-    appStorage.setItem(ROUND_SIZE_STORAGE_KEY, String(next));
+    try {
+      appStorage.setItem(ROUND_SIZE_STORAGE_KEY, String(next));
+    } catch {
+      // Storage blocked: the choice lasts until the page closes.
+    }
     startRound(progress, pool, next, Date.now());
   };
 
@@ -180,7 +203,7 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
       const box = (remembered ? Math.min(MAX_BOX, (previous?.box ?? 1) + 1) : 1) as LeitnerBox;
       const updatedAt = new Date().toISOString();
       return { ...stored, [card.spanish]: { box, attempts: (previous?.attempts ?? 0) + 1, correct: (previous?.correct ?? 0) + (remembered ? 1 : 0), updatedAt, nextReviewAt: nextReviewDate(box) } };
-    });
+    }, () => setSaveFailed(true));
     setProgress(next);
     setCurrentTime(Date.now());
     recordActivityToday("flashcards");
@@ -233,6 +256,8 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
           </select>
         </label>
       </div>
+
+      {saveFailed && <p className="flashcard-save-note" role="status">Progress could not be saved on this device.</p>}
 
       {finished ? (
         <>
