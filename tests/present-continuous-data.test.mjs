@@ -4,6 +4,9 @@ import { ESTAR_PRESENT, PRESENT_CONTINUOUS_CHART, PRESENT_CONTINUOUS_FORMS, PRES
 import { PRESENT_CONTINUOUS_EXPLANATIONS } from "../app/explanations-present-continuous.ts";
 import { SOURCED_QUIZ_PAIRS } from "../app/sourced-quiz-content.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 const fold = (value) => value.normalize("NFC").toLocaleLowerCase("es");
 const letters = (value) => fold(value).replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
 const sentence = (question) => `${question.before} ${question.answer} ${question.after}`;
@@ -53,9 +56,9 @@ const SUBJECT_ESTAR = [
 const estarIn = (value) => words(value).find((word) => ESTAR_PRESENT.includes(word));
 const byGroup = (group) => PRESENT_CONTINUOUS_QUESTIONS.filter((question) => question.group === group);
 
-test("present continuous bank has 150 questions with stable ids 9001 to 9150", () => {
-  assert.equal(PRESENT_CONTINUOUS_QUESTIONS.length, 150);
-  assert.deepEqual(PRESENT_CONTINUOUS_QUESTIONS.map((question) => question.id), Array.from({ length: 150 }, (_, index) => 9001 + index));
+test("present continuous bank has about 150 questions with stable, contiguous ids", () => {
+  assert.ok(PRESENT_CONTINUOUS_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${PRESENT_CONTINUOUS_QUESTIONS.length} questions`);
+  assert.deepEqual(PRESENT_CONTINUOUS_QUESTIONS.map((question) => question.id), Array.from({ length: PRESENT_CONTINUOUS_QUESTIONS.length }, (_, index) => 9001 + index));
   assert.deepEqual(Object.keys(PRESENT_CONTINUOUS_EXPLANATIONS).map(Number), PRESENT_CONTINUOUS_QUESTIONS.map((question) => question.id));
 });
 

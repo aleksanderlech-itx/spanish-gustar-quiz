@@ -181,7 +181,7 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
       // Finished once every Item has been attempted, and, after practising misses, none is left missed.
       const setExhausted = availableQuestions(SENTENCE_BUILDER_ITEMS, next, false).length === 0;
       if (setExhausted && (mode !== "review" || getMissedIds(next).length === 0)) {
-        markQuizCompleted(SENTENCE_BUILDER_ID);
+        markQuizCompleted(SENTENCE_BUILDER_ID, new Date(), SENTENCE_BUILDER_ITEMS.map((item) => item.id));
         moveFinishedToShelf(SENTENCE_BUILDER_ID);
       }
     }

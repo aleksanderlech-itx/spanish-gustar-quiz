@@ -4,6 +4,9 @@ import { REFLEXIVE_CHART, REFLEXIVE_FORMS, REFLEXIVE_USAGES, REFLEXIVE_VERB_QUES
 import { REFLEXIVE_VERB_EXPLANATIONS } from "../app/explanations-reflexive-verbs.ts";
 import { SOURCED_QUIZ_PAIRS } from "../app/sourced-quiz-content.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 const PRONOUNS = ["me", "te", "se", "nos", "os"];
 const fold = (value) => value.normalize("NFC").toLocaleLowerCase("es");
 const letters = (value) => fold(value).replace(/[^\p{L} ]/gu, "").replace(/\s+/g, " ").trim();
@@ -12,9 +15,9 @@ const sentence = (question) => `${question.before} ${question.answer} ${question
 const hasReflexivePronoun = (answer) =>
   PRONOUNS.some((pronoun) => fold(answer).split(" ").includes(pronoun)) || /(?:r|ndo)(?:me|te|se|nos|os)$/u.test(fold(answer).normalize("NFD").replace(/\p{M}/gu, ""));
 
-test("reflexive verbs bank has 150 questions with stable ids 7001 to 7150", () => {
-  assert.equal(REFLEXIVE_VERB_QUESTIONS.length, 150);
-  assert.deepEqual(REFLEXIVE_VERB_QUESTIONS.map((question) => question.id), Array.from({ length: 150 }, (_, index) => 7001 + index));
+test("reflexive verbs bank has about 150 questions with stable, contiguous ids", () => {
+  assert.ok(REFLEXIVE_VERB_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${REFLEXIVE_VERB_QUESTIONS.length} questions`);
+  assert.deepEqual(REFLEXIVE_VERB_QUESTIONS.map((question) => question.id), Array.from({ length: REFLEXIVE_VERB_QUESTIONS.length }, (_, index) => 7001 + index));
   assert.deepEqual(Object.keys(REFLEXIVE_VERB_EXPLANATIONS).map(Number), REFLEXIVE_VERB_QUESTIONS.map((question) => question.id));
 });
 

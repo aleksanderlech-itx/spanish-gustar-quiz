@@ -27,7 +27,7 @@ export const FLASHCARD_DIFFICULTY_KEY = "spanish-flashcards-difficulty-v1";
 export const FLASHCARD_ROUND_SIZE_KEY = "spanish-flashcards-round-size-v1";
 
 const [STREAK_KEY, FLASHCARD_DAYS_KEY, COMPLETED_DAYS_KEY, STREAK_COUNTER_KEY] = STREAK_STORAGE_KEYS;
-const [COMPLETION_KEY, REINSTATED_KEY] = QUIZ_COMPLETION_STORAGE_KEYS;
+const [COMPLETION_KEY, REINSTATED_KEY, COMPLETION_BANKS_KEY] = QUIZ_COMPLETION_STORAGE_KEYS;
 
 /** Stored data as plain values: parsed JSON for JSON keys, the raw string for text keys. */
 export type StoreSnapshot = Record<string, unknown>;
@@ -95,6 +95,7 @@ const GUARDS = {
     && optional(value.lastCompletedDay, (v) => v === null || typeof v === "string"),
   completions: objectOf((v) => typeof v === "string"),
   reinstated: objectOf((v) => typeof v === "boolean"),
+  completionBanks: objectOf((v) => Array.isArray(v) && v.every((item) => typeof item === "number")),
   // v2 `{ version, entries }` or a v1 map of rule entries; `parseNotebook` reads both.
   notebook: (value: unknown) => isObject(value) && (isObject(value.entries) || Object.values(value).every(isObject)),
   settings: isObject,
@@ -119,6 +120,7 @@ export const BACKUP_KEYS: readonly KeySpec[] = [
   { key: COMPLETED_DAYS_KEY, format: "json", guard: GUARDS.dayLists },
   { key: STREAK_COUNTER_KEY, format: "json", guard: GUARDS.counter },
   { key: COMPLETION_KEY, format: "json", guard: GUARDS.completions },
+  { key: COMPLETION_BANKS_KEY, format: "json", guard: GUARDS.completionBanks },
   // Schema 1 only: read from old backups so step 1 can fold it into the Board, never written again.
   { key: REINSTATED_KEY, format: "json", guard: GUARDS.reinstated },
   { key: BOARD_KEY, format: "json", guard: isBoardStateShape },

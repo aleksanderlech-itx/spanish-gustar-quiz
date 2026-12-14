@@ -4,6 +4,9 @@ import { CONDITIONALS_CHART, CONDITIONALS_FORMS, CONDITIONALS_GROUPS, CONDITIONA
 import { CONDITIONALS_EXPLANATIONS } from "../app/explanations-conditionals.ts";
 import { SOURCED_QUIZ_PAIRS } from "../app/sourced-quiz-content.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 const fold = (value) => value.normalize("NFC").toLocaleLowerCase("es");
 const letters = (value) => fold(value).replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
 const words = (value) => fold(value).split(/[^\p{L}]+/u).filter(Boolean);
@@ -34,9 +37,9 @@ const blankInSiClause = (question) => {
 const hasSi = (question) => words(sentence(question)).includes("si");
 const siClauseSecond = (question) => hasSi(question) && !fold(question.before).startsWith("si ") && fold(question.before) !== "si";
 
-test("conditionals bank has 150 questions with stable ids 11001 to 11150 and one explanation each", () => {
-  assert.equal(CONDITIONALS_QUESTIONS.length, 150);
-  assert.deepEqual(CONDITIONALS_QUESTIONS.map((question) => question.id), Array.from({ length: 150 }, (_, index) => 11001 + index));
+test("conditionals bank has about 150 questions with stable, contiguous ids and one explanation each", () => {
+  assert.ok(CONDITIONALS_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${CONDITIONALS_QUESTIONS.length} questions`);
+  assert.deepEqual(CONDITIONALS_QUESTIONS.map((question) => question.id), Array.from({ length: CONDITIONALS_QUESTIONS.length }, (_, index) => 11001 + index));
   assert.deepEqual(Object.keys(CONDITIONALS_EXPLANATIONS).map(Number), CONDITIONALS_QUESTIONS.map((question) => question.id));
 });
 

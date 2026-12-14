@@ -4,6 +4,9 @@ import { HABER_PRESENT, PRESENT_PERFECT_CHART, PRESENT_PERFECT_FORMS, PRESENT_PE
 import { PRESENT_PERFECT_EXPLANATIONS } from "../app/explanations-present-perfect.ts";
 import { SOURCED_QUIZ_PAIRS } from "../app/sourced-quiz-content.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 const fold = (value) => value.normalize("NFC").toLocaleLowerCase("es");
 const letters = (value) => fold(value).replace(/[^\p{L}\p{N} ]/gu, "").replace(/\s+/g, " ").trim();
 const sentence = (question) => `${question.before} ${question.answer} ${question.after}`;
@@ -40,9 +43,9 @@ const SUBJECT_HABER = [
 
 const haberIn = (answer) => fold(answer).split(" ").find((word) => HABER_PRESENT.includes(word));
 
-test("present perfect bank has 150 questions with stable ids 8001 to 8150", () => {
-  assert.equal(PRESENT_PERFECT_QUESTIONS.length, 150);
-  assert.deepEqual(PRESENT_PERFECT_QUESTIONS.map((question) => question.id), Array.from({ length: 150 }, (_, index) => 8001 + index));
+test("present perfect bank has about 150 questions with stable, contiguous ids", () => {
+  assert.ok(PRESENT_PERFECT_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${PRESENT_PERFECT_QUESTIONS.length} questions`);
+  assert.deepEqual(PRESENT_PERFECT_QUESTIONS.map((question) => question.id), Array.from({ length: PRESENT_PERFECT_QUESTIONS.length }, (_, index) => 8001 + index));
   assert.deepEqual(Object.keys(PRESENT_PERFECT_EXPLANATIONS).map(Number), PRESENT_PERFECT_QUESTIONS.map((question) => question.id));
 });
 

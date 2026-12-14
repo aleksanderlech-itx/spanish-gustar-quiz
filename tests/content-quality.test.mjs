@@ -12,6 +12,9 @@ import { PRESENT_CONTINUOUS_QUESTIONS } from "../app/present-continuous-data.ts"
 import { CONDITIONALS_QUESTIONS } from "../app/conditionals-data.ts";
 import { FLASHCARD_VERBS } from "../app/flashcards-data.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 // Stage 6 of docs/issue-24-implementation-plan.md: a single, cross-cutting
 // content-quality suite that checks every dataset against the same bar,
 // rather than relying only on each dataset's own test file. The individual
@@ -34,9 +37,9 @@ const QUIZZES = [
   { name: "Conditionals", questions: CONDITIONALS_QUESTIONS },
 ];
 
-test("each quiz dataset contains exactly 150 questions", () => {
+test("each quiz dataset has about 150 questions", () => {
   for (const { name, questions } of QUIZZES) {
-    assert.equal(questions.length, 150, `${name} should have exactly 150 questions, has ${questions.length}`);
+    assert.ok(questions.length >= MIN_BANK_SIZE, `${name} should have about 150 questions, has ${questions.length}`);
   }
 });
 

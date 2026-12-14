@@ -69,3 +69,18 @@ test("sentenceParts joins the blank without stray spaces and capitalizes an open
   assert.deepEqual(sentenceParts({ before: "¿El café? Yo", answer: "lo", after: "tomo sin azúcar." }), { before: "¿El café? Yo ", answer: "lo", after: " tomo sin azúcar." });
   assert.deepEqual(sentenceParts({ before: "Hoy hace frío.", answer: "me duele", after: "la cabeza." }), { before: "Hoy hace frío. ", answer: "Me duele", after: " la cabeza." });
 });
+
+test("a sentence added after a completion does not make it unearned (decision 0020)", () => {
+  const round = (date, questionIds, mode = "regular") => ({ date, questionIds, missedIds: [], mode });
+  const completedAt = "2026-10-01T10:00:00.000Z";
+  const history = [round("2026-10-01T09:00:00.000Z", [1, 2, 3])];
+  const grown = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }];
+  // Sentence 4 was added later. With the ids recorded at completion, the completion stands.
+  assert.equal(isCompletionUnearned(grown, history, completedAt, [1, 2, 3]), false);
+  // A completion saved before ids were recorded still counts every current sentence.
+  assert.equal(isCompletionUnearned(grown, history, completedAt), true);
+  // A sentence removed later does not matter either.
+  assert.equal(isCompletionUnearned([{ id: 1 }, { id: 3 }], history, completedAt, [1, 2, 3]), false);
+  // A recorded sentence that was never answered still makes it unearned.
+  assert.equal(isCompletionUnearned(grown, [round("2026-10-01T09:00:00.000Z", [1, 2])], completedAt, [1, 2, 3]), true);
+});

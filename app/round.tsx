@@ -213,7 +213,7 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
     // (practising misses) only reaches that milestone once it clears the last outstanding miss,
     // since the regular pool was already exhausted before the review round started.
     if (regularPoolExhausted && (!practiceMissed || getMissedIds(next).length === 0)) {
-      markQuizCompleted(quizId);
+      markQuizCompleted(quizId, new Date(), questions.map((q) => q.id));
       // Finished: it moves to the Shelf and the Board offers a Suggestion (decision 0008).
       moveFinishedToShelf(quizId);
     }

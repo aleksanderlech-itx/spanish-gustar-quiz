@@ -2,8 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { PRETERITE_IMPERFECT_CONJUGATIONS, PRETERITE_IMPERFECT_FORMS, PRETERITE_IMPERFECT_QUESTIONS } from "../app/preterite-imperfect-data.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 test("Preterite vs Imperfect quiz is generated from complete templates", () => {
-  assert.equal(PRETERITE_IMPERFECT_QUESTIONS.length, 150);
+  assert.ok(PRETERITE_IMPERFECT_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${PRETERITE_IMPERFECT_QUESTIONS.length} questions`);
   for (const forms of Object.values(PRETERITE_IMPERFECT_FORMS)) assert.deepEqual(forms, ["preterite", "imperfect"]);
   assert.equal(new Set(PRETERITE_IMPERFECT_QUESTIONS.map((question) => question.id)).size, PRETERITE_IMPERFECT_QUESTIONS.length);
   assert.ok(PRETERITE_IMPERFECT_QUESTIONS.some((question) => question.tense === "preterite"));

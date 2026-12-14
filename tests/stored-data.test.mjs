@@ -64,6 +64,7 @@ test("the fixture covers every key a backup carries that today's app writes", ()
     if (key === BOARD_KEY) continue; // schema 2: not in a schema 1 device
     if (key.startsWith("sentence-builder-")) continue; // Sentence Builder came after schema 1 (decision 0013)
     if (key === "spanish-flashcards-round-size-v1") continue; // round size came after schema 1
+    if (key === "spanish-quiz-completion-banks-v1") continue; // completion ids came after schema 1 (decision 0020)
     if (/-quiz-progress-v1$|-quiz-filters-v1$|-topic-settings-v1$/.test(key)) continue;
     assert.ok(stored.has(key), `fixture is missing ${key}`);
   }
