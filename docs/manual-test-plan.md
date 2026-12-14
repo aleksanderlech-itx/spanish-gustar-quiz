@@ -93,6 +93,7 @@ Project rules and decisions: `docs/decisions/README.md` in the repo. This plan c
 | 3.24 | T | Screen reader (#143): VoiceOver or NVDA, answer right, wrong and skip-then-review | "Correct." or "Not quite. The answer is …" is announced with the explanation |
 | 3.25 | T | Chart dialog (#143): open Stuck?, Tab through it, press Escape; open it again and use its back arrow | Focus stays inside the chart. Escape and the back arrow close it, and focus returns to Stuck?. The round is unchanged |
 | 3.26 | T | Skip link: open a quiz question, a quiz setup page and a flashcard deck on a phone (360px), then on a desktop press Tab once | Nothing shows above the header on the phone. Tab brings "Skip to the …" into view at the top left; Enter moves focus to the question, setup or deck |
+| 3.27 | T | Blocked storage (#139): in a browser with site data blocked (or a private window that blocks storage), play a quiz round and a flashcard session to the end. Then open an address that does not exist, such as /nope | Both finish. The result screen shows "Progress could not be saved on this device". The unknown address shows "That page does not exist." with a Back to board link |
 
 ## 4. Mistake notebook and retry mode
 

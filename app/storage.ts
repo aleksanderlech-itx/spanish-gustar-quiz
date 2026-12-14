@@ -10,7 +10,7 @@
  * read on the server), which is a display preference shared by every session on the device.
  *
  * The wrappers pass storage errors through unchanged, so callers keep their own try/catch
- * handling exactly as before. `window` is read lazily on each call so tests can stub it.
+ * handling, or use `readJson` and `writeJson`, which never throw. `window` is read lazily on each call so tests can stub it.
  */
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -98,3 +98,28 @@ const wrap = (pick: () => Storage): Store => ({
 
 export const appStorage: Store = wrap(() => window.localStorage);
 export const appSessionStorage: Store = wrap(() => window.sessionStorage);
+
+/**
+ * Reads and parses a stored JSON value without ever throwing. Blocked storage, a missing key, invalid
+ * JSON and a value the guard rejects all give `fallback`, so a bad stored value never blanks a page.
+ */
+export const readJson = <T,>(key: string, guard: (value: unknown) => value is T, fallback: T): T => {
+  try {
+    const raw = appStorage.getItem(key);
+    if (raw === null) return fallback;
+    const parsed: unknown = JSON.parse(raw);
+    return guard(parsed) ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+/** Stores a JSON value. Returns false, and does not throw, when the write fails (blocked storage, quota). */
+export const writeJson = (key: string, value: unknown): boolean => {
+  try {
+    appStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+};
