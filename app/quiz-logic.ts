@@ -89,12 +89,17 @@ export const availableQuestions = <T extends { id: number }>(questions: T[], his
  * filters. Older versions marked it finished when just the filtered sentences ran out; this spots
  * such a completion: regular rounds up to the completion date that don't cover the full set. A set
  * redone after completing has no regular rounds left from before that date, so it's left alone.
+ *
+ * `bankIds` is the set of sentence ids the quiz had when it was finished (decision 0020). Only those
+ * sentences count, so a sentence added to the quiz later never undoes a completion. Without it (a
+ * completion saved before the ids were recorded) every current sentence counts.
  */
-export const isCompletionUnearned = <T extends { id: number }>(questions: T[], history: QuizResult[], completedAt: string) => {
+export const isCompletionUnearned = <T extends { id: number }>(questions: T[], history: QuizResult[], completedAt: string, bankIds?: number[]) => {
   const before = history.filter((item) => item.mode !== "review" && item.date <= completedAt);
   if (!before.length) return false;
   const answered = new Set(before.flatMap((item) => item.questionIds));
-  return questions.some((question) => !answered.has(question.id));
+  const counted = bankIds ? new Set(bankIds) : null;
+  return questions.some((question) => (!counted || counted.has(question.id)) && !answered.has(question.id));
 };
 
 /** Drops the finished regular-mode rounds so every sentence becomes available again, for an early voluntary redo. Review-mode (missed-practice) history is kept. */

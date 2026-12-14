@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { OBJECT_PRONOUN_FORMS, OBJECT_PRONOUN_QUESTIONS, OBJECT_PRONOUN_TYPES } from "../app/object-pronouns-data.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 const stripAccents = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "");
 const byType = (type) => OBJECT_PRONOUN_QUESTIONS.filter((question) => question.group === type);
 
@@ -12,9 +15,9 @@ const PATTERNS = {
   "double-pronouns": { standalone: /^(me|te|se|nos) (lo|la|los|las)$/, attached: /(me|te|se|nos)(lo|la|los|las)$/ },
 };
 
-test("Object pronouns quiz has 150 questions with stable, unique IDs", () => {
-  assert.equal(OBJECT_PRONOUN_QUESTIONS.length, 150);
-  assert.equal(new Set(OBJECT_PRONOUN_QUESTIONS.map((question) => question.id)).size, 150);
+test("Object pronouns quiz has about 150 questions with stable, unique IDs", () => {
+  assert.ok(OBJECT_PRONOUN_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${OBJECT_PRONOUN_QUESTIONS.length} questions`);
+  assert.equal(new Set(OBJECT_PRONOUN_QUESTIONS.map((question) => question.id)).size, OBJECT_PRONOUN_QUESTIONS.length);
   OBJECT_PRONOUN_QUESTIONS.forEach((question, index) => assert.equal(question.id, 5001 + index));
 });
 

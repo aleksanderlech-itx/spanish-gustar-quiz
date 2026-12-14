@@ -8,7 +8,7 @@ import { orderBoard, type BoardTileProgress } from "./board";
 import { readStreakSummary, mergeActivityDays, dayKey, readFlashcardDaysReviewed, ACTIVITY_IDS, type StreakSummary } from "./streak";
 import { emptyQuizProgress, readDailyRoundProgressFor, readHistoryProgress, type DailyRoundProgress, type QuizProgress } from "./quiz-progress";
 import { progressItemsFor } from "./activity-items";
-import { clearQuizCompletion, readQuizCompletion, markQuizCompleted } from "./quiz-completion";
+import { clearQuizCompletion, readCompletionBank, readQuizCompletion, recordCompletionBank, markQuizCompleted } from "./quiz-completion";
 import { addToBoard, boardActivityIds, createStarterBoard, hasChosenBoard, isFirstVisitSession, moveFinishedToShelf, newActivities, rankSuggestions, readBoardState, shelfEntries, type ShelfEntry } from "./board-state";
 import { TUTORIAL_OFFERED_KEY } from "./tutorials";
 import SuggestionDialog, { type SuggestionContent } from "./suggestion-dialog";
@@ -219,12 +219,16 @@ export default function QuizSelector() {
     // Undo completions an older version saved when only the filtered sentences ran out.
     PROGRESS_ACTIVITY_IDS.forEach((id) => {
       const completedAt = readQuizCompletion(id);
-      if (completedAt && isCompletionUnearned(progressItemsFor(id), readActivityHistory(id), completedAt)) clearQuizCompletion(id);
+      if (!completedAt) return;
+      const items = progressItemsFor(id);
+      if (isCompletionUnearned(items, readActivityHistory(id), completedAt, readCompletionBank(id) ?? undefined)) clearQuizCompletion(id);
+      // A completion saved before the ids were recorded keeps today's sentences as its set (decision 0020).
+      else if (!readCompletionBank(id)) recordCompletionBank(id, items.map((item) => item.id));
     });
     PROGRESS_ACTIVITY_IDS.forEach((id) => {
       const progress = progressById[id];
       if (progress.completed > 0 && progress.due === 0 && progress.percent === 100 && !readQuizCompletion(id)) {
-        markQuizCompleted(id, progress.lastActivity ? new Date(progress.lastActivity) : new Date());
+        markQuizCompleted(id, progress.lastActivity ? new Date(progress.lastActivity) : new Date(), progressItemsFor(id).map((item) => item.id));
         moveFinishedToShelf(id);
       }
     });

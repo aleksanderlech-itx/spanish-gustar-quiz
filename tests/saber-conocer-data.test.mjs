@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { SABER_CONOCER_CONJUGATIONS, SABER_CONOCER_FORMS, SABER_CONOCER_QUESTIONS, SABER_CONOCER_USAGES } from "../app/saber-conocer-data.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 // Every form of saber/conocer, keyed to its counterpart in the same person and tense.
 const counterpart = new Map([["saber", "conocer"], ["conocer", "saber"]]);
 const tenseOf = new Map([["saber", "present"], ["conocer", "present"]]);
@@ -15,7 +18,7 @@ for (const row of SABER_CONOCER_CONJUGATIONS) {
 }
 
 test("Saber vs Conocer quiz uses original, complete question records", () => {
-  assert.equal(SABER_CONOCER_QUESTIONS.length, 150);
+  assert.ok(SABER_CONOCER_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${SABER_CONOCER_QUESTIONS.length} questions`);
   assert.equal(new Set(SABER_CONOCER_QUESTIONS.map((question) => question.id)).size, SABER_CONOCER_QUESTIONS.length);
   for (const question of SABER_CONOCER_QUESTIONS) {
     assert.ok(question.translation);
