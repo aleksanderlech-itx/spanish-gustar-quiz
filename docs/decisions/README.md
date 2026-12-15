@@ -48,8 +48,8 @@ content. Each links to the record that explains it.
 2. No em dashes or en dashes anywhere: copy, code comments, data, docs, UI
    text.
 3. Professional tone. No emoticons.
-4. UI border radius is reduced by 50% relative to the current design. Do not
-   apply full radius universally.
+4. Removed: radius and shape belong to the designer's system. See
+   [0022](0022-design-brief-fixed-and-open.md).
 5. Explanations are in English only. Use neutral standard Spanish; regional
    forms only when they are the point of the item, flagged in the PR.
 6. Do not hard-code the number of topics or a hand-written topic list in copy
@@ -127,3 +127,4 @@ content. Each links to the record that explains it.
 | [0018](0018-one-stylesheet-per-thing-styled.md) | One stylesheet per thing styled, spacing on a 4px scale, two button variants | Accepted | 2026-12-09 |
 | [0019](0019-missed-weekend-keeps-streak.md) | A missed weekend does not break the streak | Accepted | 2026-12-09 |
 | [0020](0020-finished-means-the-sentences-it-had.md) | Finished means every sentence the quiz had when it was finished | Accepted | 2026-12-14 |
+| [0022](0022-design-brief-fixed-and-open.md) | Design brief: what is fixed and what is open | Accepted | 2026-11-24 |
