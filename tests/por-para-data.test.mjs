@@ -2,14 +2,17 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { POR_PARA_QUESTIONS } from "../app/por-para-data.ts";
 
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
+
 test("Por vs Para quiz uses original, complete question records", () => {
-  assert.equal(POR_PARA_QUESTIONS.length, 150);
+  assert.ok(POR_PARA_QUESTIONS.length >= MIN_BANK_SIZE, `bank has ${POR_PARA_QUESTIONS.length} questions`);
   assert.equal(new Set(POR_PARA_QUESTIONS.map((question) => question.id)).size, POR_PARA_QUESTIONS.length);
   for (const question of POR_PARA_QUESTIONS) {
     assert.match(question.answer, /^(por|para)$/);
-    assert.ok(question.objectPronoun);
-    assert.notEqual(question.answer, question.objectPronoun);
-    assert.ok(question.translations.en);
+    assert.ok(question.distractors[0]);
+    assert.notEqual(question.answer, question.distractors[0]);
+    assert.ok(question.translation);
     assert.ok(question.explanation);
   }
 });

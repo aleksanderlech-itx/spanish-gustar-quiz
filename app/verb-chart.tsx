@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
+import { groupLabel, QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
 import type { ChartRow } from "./chart-blocks";
 import { speak, speakQueue } from "./speak";
 
@@ -14,7 +14,9 @@ const sectionsFor = (quizId: QuizId, group?: string): string[] => {
   return chart.sections === "group-or-shared" ? [""] : Object.keys(forms);
 };
 
+/** With `onClose` the chart is shown inside the round's dialog, so it renders a <div>: a page has one <main>. */
 export default function VerbChart({ quizId, infinitive, onClose }: { quizId: QuizId; infinitive?: string; onClose?: () => void }) {
+  const Root = onClose ? "div" : "main";
   const quiz = QUIZ_CONFIG[quizId];
   const infinitives = sectionsFor(quizId, infinitive);
   const regularityFor = (group: string) => quiz.chart.regularity?.[group];
@@ -37,14 +39,14 @@ export default function VerbChart({ quizId, infinitive, onClose }: { quizId: Qui
   };
 
   return (
-    <main className="app-shell verb-chart">
+    <Root className="app-shell verb-chart">
       <header className="verb-chart-header">
         {onClose ? (
           <button type="button" className="round-back" aria-label={`Close ${(quiz.chartLabel ?? "conjugation chart").toLocaleLowerCase("en")}`} onClick={onClose}><span aria-hidden="true">←</span></button>
         ) : (
           <Link className="round-back" href={quizPath(quizId)} aria-label="Back to topic"><span aria-hidden="true">←</span></Link>
         )}
-        <h1>{infinitives.length === 1 && infinitives[0] ? infinitives[0] : quiz.title.replace(" Quiz", "")}</h1>
+        <h1>{infinitives.length === 1 && infinitives[0] ? groupLabel(quizId, infinitives[0]) : quiz.title.replace(" Quiz", "")}</h1>
         {infinitives.length === 1 && regularityFor(infinitives[0]) && (
           <span className="verb-chart-regularity-badge">{regularityFor(infinitives[0])}</span>
         )}
@@ -54,7 +56,7 @@ export default function VerbChart({ quizId, infinitive, onClose }: { quizId: Qui
         <div className="verb-chart-verb" key={inf}>
           {infinitives.length > 1 && (
             <h2 className="verb-chart-verb-heading">
-              {inf}
+              {groupLabel(quizId, inf)}
               {regularityFor(inf) && <span className="verb-chart-regularity-badge">{regularityFor(inf)}</span>}
             </h2>
           )}
@@ -86,6 +88,6 @@ export default function VerbChart({ quizId, infinitive, onClose }: { quizId: Qui
           })}
         </div>
       ))}
-    </main>
+    </Root>
   );
 }

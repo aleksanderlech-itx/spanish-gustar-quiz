@@ -30,12 +30,6 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 export const dayKey = (date: Date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
-const previousDayKey = (date: Date) => {
-  const previous = new Date(date);
-  previous.setDate(previous.getDate() - 1);
-  return dayKey(previous);
-};
-
 const isActivityId = (value: unknown): value is ActivityId => (ACTIVITY_IDS as readonly string[]).includes(value as string);
 
 /**
@@ -214,16 +208,35 @@ const writeCounter = (counter: StreakCounter) => {
   }
 };
 
-/** Still running while the last completed day is today or yesterday. */
-const isAlive = (counter: StreakCounter, now: Date) =>
-  counter.lastCompletedDay === dayKey(now) || counter.lastCompletedDay === previousDayKey(now);
+/** Saturday or Sunday, in local time. Missing one never ends the streak (decision 0019). */
+const isWeekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6;
+
+/**
+ * Still running while the last completed day is today, or every day between it and today is a
+ * Saturday or Sunday (yesterday included). A missed weekday ends it; a missed weekend day doesn't.
+ */
+const isAlive = (counter: StreakCounter, now: Date) => {
+  const last = counter.lastCompletedDay;
+  if (!last) return false;
+  if (last === dayKey(now)) return true;
+  const cursor = new Date(now);
+  cursor.setDate(cursor.getDate() - 1);
+  // At most two weekend days sit between a weekday and today, so this stops within three steps.
+  while (dayKey(cursor) > last) {
+    if (!isWeekend(cursor)) return false;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return dayKey(cursor) === last;
+};
 
 /** One-time seed for devices without a v2 counter: take the streak the ledger shows. */
 const seedCounter = (records: Records, ctx: GoalContext): StreakCounter => {
   const count = streakFrom(records, ctx);
   if (!count) return { count: 0, lastCompletedDay: null };
-  const today = dayKey(ctx.now);
-  return { count, lastCompletedDay: isDayComplete(records.get(today), today, ctx) ? today : previousDayKey(ctx.now) };
+  // The most recent completed day: today, or the latest before it (skipped weekend days sit in between).
+  const cursor = new Date(ctx.now);
+  while (!isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) cursor.setDate(cursor.getDate() - 1);
+  return { count, lastCompletedDay: dayKey(cursor) };
 };
 
 const readCounter = (records: Records, ctx: GoalContext): StreakCounter => {
@@ -313,8 +326,9 @@ export const mergeActivityDays = (entries: Array<{ activity: ActivityId; day: st
   if (changed) writeRecords(records);
 };
 
-/** Consecutive days ending today (or yesterday, if today isn't fully done yet) where every required
- * activity was completed. Ledger-based; only used to seed the stored counter. */
+/** Completed days ending today (or yesterday, if today isn't fully done yet), counted back until a weekday
+ * that wasn't completed. A Saturday or Sunday not completed is skipped, not a break. Ledger-based; only
+ * used to seed the stored counter. */
 export const currentStreak = (records: Records, today = new Date(), completions = readAllCompletions()): number =>
   streakFrom(records, goalContext(today, completions));
 
@@ -322,11 +336,11 @@ const streakFrom = (records: Records, ctx: GoalContext): number => {
   const cursor = new Date(ctx.now);
   if (!isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) cursor.setDate(cursor.getDate() - 1);
   let streak = 0;
-  while (isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) {
-    streak += 1;
+  for (;;) {
+    if (isDayComplete(records.get(dayKey(cursor)), dayKey(cursor), ctx)) streak += 1;
+    else if (!isWeekend(cursor)) return streak;
     cursor.setDate(cursor.getDate() - 1);
   }
-  return streak;
 };
 
 export type WeekDay = { letter: string; status: "done" | "today" | "future"; doneCount: number; total: number };

@@ -109,7 +109,7 @@ test("analytics load only after Accept and never in test mode", async () => {
   // Waits while any dialog is open, such as the first-visit welcome.
   assert.match(banner, /if \(!wanted \|\| dialogOpen\) return null;/);
   // Accept and Reject share one style.
-  assert.match(banner, /<button type="button" onClick=\{\(\) => choose\("rejected"\)\}>Reject<\/button>\s*<button type="button" onClick=\{\(\) => choose\("accepted"\)\}>Accept<\/button>/);
+  assert.match(banner, /<button type="button" className="primary" onClick=\{\(\) => choose\("rejected"\)\}>Reject<\/button>\s*<button type="button" className="primary" onClick=\{\(\) => choose\("accepted"\)\}>Accept<\/button>/);
 });
 
 test("the footer links Privacy and Cookie settings", async () => {

@@ -12,15 +12,15 @@ const get = async (url) => {
 };
 
 test("/sentence-builder renders, and is in the sitemap and llms.txt", async () => {
-  const page = await get("http://spanish-quizz.es/sentence-builder");
+  const page = await get("https://spanish-quizz.es/sentence-builder");
   assert.equal(page.status, 200);
   assert.match(await page.text(), /Spanish Sentence Builder/);
-  assert.match(await (await get("http://spanish-quizz.es/sitemap.xml")).text(), /\/sentence-builder</);
-  assert.match(await (await get("http://spanish-quizz.es/llms.txt")).text(), /\/sentence-builder\)/);
+  assert.match(await (await get("https://spanish-quizz.es/sitemap.xml")).text(), /\/sentence-builder</);
+  assert.match(await (await get("https://spanish-quizz.es/llms.txt")).text(), /\/sentence-builder\)/);
 });
 
 test("/sentence-builder has a How this works section like every grammar quiz, with its FAQ as JSON-LD", async () => {
-  const html = await (await get("http://spanish-quizz.es/sentence-builder")).text();
+  const html = await (await get("https://spanish-quizz.es/sentence-builder")).text();
   assert.match(html, /id="sentence-builder-explainer-heading"[^>]*>How this works</);
   assert.match(html, /Example sentences/);
   assert.match(html, /"@type":"FAQPage"/);
@@ -31,11 +31,11 @@ test("/sentence-builder has a How this works section like every grammar quiz, wi
 });
 
 test("Sentence Builder ships with its Notes article, listed on /notes and in the sitemap (Project rule 7)", async () => {
-  const article = await get("http://spanish-quizz.es/notes/spanish-word-order");
+  const article = await get("https://spanish-quizz.es/notes/spanish-word-order");
   assert.equal(article.status, 200);
   assert.match(await article.text(), /href="\/sentence-builder"/);
-  assert.match(await (await get("http://spanish-quizz.es/notes")).text(), /\/notes\/spanish-word-order/);
-  assert.match(await (await get("http://spanish-quizz.es/sitemap.xml")).text(), /\/notes\/spanish-word-order</);
+  assert.match(await (await get("https://spanish-quizz.es/notes")).text(), /\/notes\/spanish-word-order/);
+  assert.match(await (await get("https://spanish-quizz.es/sitemap.xml")).text(), /\/notes\/spanish-word-order</);
 });
 
 test("Sentence Builder has a help modal and is registered as an activity with rounds", async () => {

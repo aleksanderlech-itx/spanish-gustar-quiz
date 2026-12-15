@@ -1,6 +1,6 @@
 # Manual Test Plan: Spanish Quizzes
 
-Last updated: 2026-11-23 (Sentence Builder, #72). Target: production (https://spanish-quizz.es). Testing there is harmless: progress lives only in the tester's own browser, and test mode (`?test=1`) is isolated from real data.
+Last updated: 2026-11-28 (Conditionals, off-roadmap). Target: production (https://spanish-quizz.es). Testing there is harmless: progress lives only in the tester's own browser, and test mode (`?test=1`) is isolated from real data.
 
 Project rules and decisions: `docs/decisions/README.md` in the repo. This plan covers the app as of main at PR #130, including test mode (PR #121), the mistake notebook with retry mode (PR #124), reflexive verbs, the present perfect (#69), the present continuous (#70), the daily goal and day-complete dialog, and Notes for every activity.
 
@@ -69,7 +69,7 @@ Project rules and decisions: `docs/decisions/README.md` in the repo. This plan c
 |---|------|------|----------|
 | 3.1 | T | Rounds of 5, 10, 20 | Correct question count |
 | 3.2 | T | Basic, Intermediate, Advanced | Difficulty applies |
-| 3.3 | T | Choice and typed answers | Both accept. Accents handled |
+| 3.3 | T | Choice and typed answers. In Type mode also try an extra space between words, a full stop after the answer, and a wrong accent (esta for está) | Both modes accept. Extra spaces and edge punctuation are accepted. A wrong accent is marked wrong |
 | 3.4 | T | Finish a round with correct answers | Daily goal, streak and accuracy update |
 | 3.5 | T | Reload page | Values persist |
 | 3.6 | N | Due queue. Record the count before and after a normal round | Behavior is consistent between rounds. The count is a baseline, not a fixed target |
@@ -84,6 +84,16 @@ Project rules and decisions: `docs/decisions/README.md` in the repo. This plan c
 | 3.15 | T | Present continuous: open the topic, filter by each usage group, play a round in Choose and in Type | Every group has questions. Choose shows two options. Type accepts the answer with accents (estáis, leyéndolo) |
 | 3.16 | T | Present continuous: open the continuous chart from the topic and during a question | One shared chart: estar in six persons, regular gerunds, irregular gerunds, pronouns. Title reads Present Continuous |
 | 3.17 | T | Present continuous with `?test=1`: finish a round using only the hints, then open the topic in a new tab without the parameter | The correct option is highlighted (Choose) or prefilled (Type). Real progress for the topic is unchanged |
+| 3.18 | T | Every quiz: open the second filter (Verb, Usage...) and a round in Choose (#152, #158) | Filter options read as before ("past meaning", "haber not tener", "ser / estar"), never with hyphens. Gustar offers three options, the others two, as before. The blank shows the same hint as before (e.g. "ser / estar"); chart titles and headings show the group names with spaces |
+| 3.19 | T | Pinned buttons (#96): a round in Choose and in Type, a mistakes retry and a Sentence Builder round on a phone (360px) | Skip and Next stay at the bottom of the screen while the page scrolls. The last content (explanation, accent keys, Undo and Reset) can be scrolled clear of them. In Type mode the buttons sit above the on-screen keyboard. No sideways scrolling on any page |
+| 3.20 | T | Review (#104): answer question 1 wrong and question 2 right, skip question 3, then tap ‹ | "Reviewing 3 of 5", "Skipped" with the answer and explanation. ‹ shows question 2 as "Correct", ‹ again question 1 with your pick crossed out and the right answer marked. Options, input and accent keys can't be used. Stuck? is hidden. The step bar marks the reviewed question in dark ink |
+| 3.21 | T | Review navigation: ‹ and ›, the left and right arrow keys, and a swipe right and left on a phone. Then "Back to question N" | Each moves one question. › and a left swipe on the question you're on do nothing. "Back to question N" returns to it; text typed there before reviewing is still in the input. ‹ is disabled on question 1 |
+| 3.22 | T | Review in a mistakes retry | Same as 3.20 and 3.21. A skipped retry shows the sentence's own explanation |
+| 3.23 | T | Keyboard only (#143): a round in Type mode | Type, Enter, Enter goes to the next question each time. Focus is on the Next button after Check. In Choose mode, Tab to an option, Enter, then Enter advances |
+| 3.24 | T | Screen reader (#143): VoiceOver or NVDA, answer right, wrong and skip-then-review | "Correct." or "Not quite. The answer is …" is announced with the explanation |
+| 3.25 | T | Chart dialog (#143): open Stuck?, Tab through it, press Escape; open it again and use its back arrow | Focus stays inside the chart. Escape and the back arrow close it, and focus returns to Stuck?. The round is unchanged |
+| 3.26 | T | Skip link: open a quiz question, a quiz setup page and a flashcard deck on a phone (360px), then on a desktop press Tab once | Nothing shows above the header on the phone. Tab brings "Skip to the …" into view at the top left; Enter moves focus to the question, setup or deck |
+| 3.27 | T | Blocked storage (#139): in a browser with site data blocked (or a private window that blocks storage), play a quiz round and a flashcard session to the end. Then open an address that does not exist, such as /nope | Both finish. The result screen shows "Progress could not be saved on this device". The unknown address shows "That page does not exist." with a Back to board link |
 
 ## 4. Mistake notebook and retry mode
 
@@ -107,6 +117,7 @@ Retry practice must never change the daily goal, streak, accuracy, weekly recap,
 | 4.14 | T | Reload and reopen the notebook | Entries and counts persist |
 | 4.15 | T | Backup, Reset all progress, Import backup | Notebook entries and counts restored |
 | 4.16 | T | Block storage, then miss a question | Quizzes keep working. No crash. The miss may not be saved |
+| 4.17 | N | Upgrade from schema 2 (decision 0017). On `main` before this release, or with a backup made before it: in Saber vs Conocer set the Usage filter to "past meaning" and miss a past-meaning sentence; in Present Perfect miss a "haber not tener" sentence. In Conditionals set the Usage filter to "past unreal" and miss a past unreal sentence. Then load this build (or import the backup) | The Usage filter still shows "past meaning" and selects the same sentences. The notebook chips read "Saber vs conocer: past meaning" and "Present perfect: haber not tener", one chip each, not split. Retrying each chip draws its own sentences. Conditionals keeps its "past unreal" filter, with one "Conditionals: past unreal" chip. A link with `?mistakes=1&rule=Saber%20vs%20conocer%3A%20past%20meaning` still opens that chip |
 
 Known behavior: the notebook keeps the newest 500 entries by last miss. Covered by automated tests, not checked by hand.
 
@@ -123,6 +134,9 @@ Known behavior: the notebook keeps the newest 500 entries by last miss. Covered 
 | 5.7 | T | Menu > On your shelf | Every activity not on the board is listed with "Not started", "In progress", "Finished" ("Done <date> · repeat from <date>") or "Repeat due". "Add to board" moves it to the board. With nothing on the shelf: "Every activity is on your board." "Edit your activities" opens the Selection screen. Behavior matches the How to use page |
 | 5.8 | T | Reload after each step above | Values persist |
 | 5.9 | T | Streak panel with one activity on the board | Reads "Goal: a round in your 1 activity"; with more, "Goal: a round in all N activities". N matches the tiles on the board |
+| 5.10 | T | Weekend rule. Needs days to pass: change the device date, or check over a real weekend. Complete Friday, skip Saturday and Sunday, open the board on Monday | The streak still shows Friday's count. Completing Monday adds one |
+| 5.11 | T | Complete Friday and Saturday, skip Sunday, complete Monday | Saturday and Monday each add one |
+| 5.12 | T | Skip a Friday, or skip Monday after a weekend, then open the board the next day | The streak shows 0. Completing that day starts it at 1 |
 
 ## 5a. Choosing activities (Board and Shelf)
 
@@ -165,6 +179,23 @@ Sentence Builder starts on the shelf for existing users and is not part of the s
 | 5b.11 | B | Isolation: play in test mode, then open a tab without `?test=1` | Real Sentence Builder progress, notebook and streak are unchanged |
 | 5b.12 | N | Open `exports/sentence-builder.csv` in the repo | One row per sentence with every accepted order. Owner sample check before release: read about 20 rows and confirm the Spanish is natural and no other correct order is missing |
 | 5b.13 | N | Open `/notes/spanish-word-order` | The article loads, is listed on `/notes`, and links to Sentence Builder |
+| 5b.14 | T | Review (#186): build sentence 1 wrong, sentence 2 right, skip sentence 3, place one word of sentence 4, then tap ‹ | "Reviewing 3 of 5" with "Skipped", the correct sentence, the speaker and the explanation. ‹ shows sentence 2 "Correct", ‹ again sentence 1 with your words, misplaced ones marked, and the correct sentence. No pool, Undo or Reset; Backspace does nothing |
+| 5b.15 | T | Review navigation in Sentence Builder: ‹ ›, arrow keys, a swipe on a phone, then "Back to sentence 4", also in a mistakes retry | Each moves one sentence. "Back to sentence 4" returns with the placed word still there. ‹ is disabled on sentence 1 |
+
+## 5c. Conditionals
+
+Conditionals starts on the shelf for existing users and is not part of the starter board. Add it from Menu > On your shelf first, or open `/conditionals` directly.
+
+| # | Mode | Step | Expected |
+|---|------|------|----------|
+| 5c.1 | B | Existing board: open `/` | A one-time dialog offers Conditionals as New, unticked. "Not now" leaves it on the shelf and the dialog does not return |
+| 5c.2 | T | Open `/conditionals` | Level band B1-B2, "About 150 sentences", Usage filter with six groups (real condition, imperfect subjunctive, regular conditional, irregular conditional, past unreal, polite conditional), six example sentences, four questions under "Questions people ask" |
+| 5c.3 | T | Filter by each usage group and play a round in Choose and in Type | Every group has questions. Choose shows two options. Type accepts two-word answers with accents (hubiéramos tenido, se quedarán) |
+| 5c.4 | T | Open the conditionals chart from the topic and during a question | One shared chart: the three types, imperfect subjunctive in -ra, the conditional, twelve irregular stems, polite requests. No vosotros rows, no -se forms. Title reads Conditionals |
+| 5c.5 | T | Miss one sentence on purpose | The notebook chip reads "Conditionals: <group>", for example "Conditionals: past unreal" |
+| 5c.6 | B | With `?test=1`: finish a round using only the hints, then open `/conditionals` in a new tab without the parameter | The correct option is highlighted (Choose) or prefilled (Type). Real progress for the topic is unchanged |
+| 5c.7 | N | Open `/notes/conditionals-mistakes` | The article loads, is listed on `/notes`, shows the three types and the twelve stems as tables (each scrolls on its own at phone width, the page does not), and links to the quiz |
+| 5c.8 | N | Owner grammar review before merge: read the spot-check list and the flagged items in the PR | Every flagged item is accepted or rewritten |
 
 ## 6. Flashcards
 
@@ -172,8 +203,11 @@ Sentence Builder starts on the shelf for existing users and is not part of the s
 |---|------|------|----------|
 | 6.1 | T | Start a flashcard round, reveal a card, press Got it and the other recall buttons | Card records the answer. Boxes run from 1 to 4. Due copy reads "due now", "due in 1 day", "due in 3 days" or "due in 7 days" |
 | 6.2 | T | Use the difficulty filters | Each filter changes the pool without errors |
+| 6.2a | T | Choose 5, 10 and 20 under Number of words, then reload | Default is 20. The round restarts with up to that many cards. Difficulty and number of words are kept after the reload |
 | 6.3 | T | Reload | Progress and box counts persist |
 | 6.4 | T | Finish today's flashcard round | Flashcards count toward the daily goal and streak like any other activity |
+| 6.4a | T | Choose 5 under Number of words, review 5 cards, open the board. Then choose 10 | With 5 the flashcards daily gauge reads 5 of 5 and is done. With 10 it reads 5 of 10 and is not done |
+| 6.4b | T | Pinned buttons: on a phone (360px), reveal a card, then scroll down to the box stats and the page description | Reveal, then Again and Got it, stay at the bottom of the screen while the card is on screen, with nothing showing behind them at the edges. Scrolling past the card lets them scroll away with it, so the box stats and description are not covered. No sideways scrolling |
 | 6.5 | T | Read 10 example sentences | Short, neutral standard Spanish. No regional forms unless it is the point |
 
 ## 7. Backup, restore, reset
@@ -181,12 +215,13 @@ Sentence Builder starts on the shelf for existing users and is not part of the s
 | # | Mode | Step | Expected |
 |---|------|------|----------|
 | 7.1 | N | Menu > Backup & restore > Download backup | File `spanish-quiz-studio-backup.json` downloads |
-| 7.2 | N | Settings > Reset all progress, confirm | Prompt reads "Delete all progress and settings on this device?" Board, streak, notebook, flashcards, history, quiz settings (round length, answer mode, filters) and flashcard difficulty are cleared. Flashcard progress does not come back after a reload |
-| 7.3 | N | Import backup with the file from 7.1. First cancel the prompt, then import again and confirm | Prompt reads "This replaces the progress on this device." Cancel changes nothing. Confirm restores streak, completed days, flashcards, notebook, topic settings, filters, flashcard difficulty, history and completions, matching the values you noted |
+| 7.2 | N | Settings > Reset all progress, confirm | Prompt reads "Delete all progress and settings on this device?" Board, streak, notebook, flashcards, history, quiz settings (round length, answer mode, filters), flashcard difficulty and number of words are cleared. Flashcard progress does not come back after a reload |
+| 7.3 | N | Import backup with the file from 7.1. First cancel the prompt, then import again and confirm | Prompt reads "This replaces the progress on this device." Cancel changes nothing. Confirm restores streak, completed days, flashcards, notebook, topic settings, filters, flashcard difficulty, flashcard number of words, history and completions, matching the values you noted |
 | 7.4 | N | Import a non-JSON file, a JSON file from another source, and a backup with one value edited to the wrong type (for example a quiz history set to `{}`) | Each shows "This backup file is damaged or not a Spanish Quizzes backup. Nothing was changed." No existing data changes, no crash |
 | 7.5 | N | Edit a backup file's `version` to `99` and import it | Shows "This file is from a newer version of Spanish Quizzes. Reload the page to update, then try again." Nothing changes |
 | 7.6 | N | Make progress in a quiz that is not in an older backup file, then import that file and confirm | The newer quiz's progress is cleared: the device matches the backup exactly, not a mix |
 | 7.7 | N | Import the same file twice in a row | The second import shows the prompt again (choosing the same file is not ignored) |
+| 7.9 | N | Import a backup made before this release (schema 2) whose filters and notebook use group names like "past meaning" | Imports without an error. Filters and notebook chips show the same names as before; the downloaded backup of the device now shows keys like `past-meaning` |
 | 7.8 | T | Import a backup while in test mode | Prompt reads "This replaces the test progress in this tab. Your real progress is not affected." Only test data changes. Real data untouched |
 
 ## 8. Storage resilience
@@ -236,6 +271,17 @@ Normal mode, fresh profile (private window). Analytics only ever load on the pro
 | 10a.8 | N | Footer on every page type (board, topic, round, Notes, About) | "Privacy" and "Cookie settings" are present and work |
 | 10a.9 | N | `/sitemap.xml` and `/llms.txt` on production | Both list `/privacy` |
 | 10a.10 | T | Any page with `?test=1` | No cookie bar, no analytics requests |
+
+## 10b. Buttons and spacing
+
+Decision 0018 (issue #178): every filled and outlined button shares one look, and padding follows a 4px scale. Check at 360 px and desktop width, light and dark.
+
+| # | Mode | Step | Expected |
+|---|------|------|----------|
+| 10b.1 | T | Play a round of an activity on the Shelf, finish it | On the results screen, "Add to your board" has the same side padding and look as "Back to board": outlined, the label clear of the border |
+| 10b.2 | T | Board, topic page, round, results, flashcards, Your activities, the welcome, tutorial, Suggestion and day complete dialogs, cookie bar, drawer | Filled buttons are teal with 10px corners and semibold text. Outlined buttons have a surface fill, an ink border and text, and turn soft teal on hover. Each keeps its own height and width |
+| 10b.3 | T | Round before choosing an answer; flashcard before Reveal | The disabled filled button ("Pick an answer", "Got it") is grey with muted text, never faded teal. A disabled outlined button ("Again") is half transparent |
+| 10b.4 | T | Every screen in 10b.2, plus the mistake notebook, Notes, How to use, About, Privacy | Spacing looks even; nothing touches a border or overflows at 360 px. Padding is a little roomier than before in places (up to 4px) |
 
 ## 11. Copy and UI
 

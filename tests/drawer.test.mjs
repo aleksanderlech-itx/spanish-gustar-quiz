@@ -14,7 +14,7 @@ test("drawer traps focus, closes on Escape, and returns focus to the hamburger",
 });
 
 test("drawer's slide-in animation is dropped under prefers-reduced-motion", async () => {
-  const css = await readFile(new URL("../app/quiz-layout-fix.css", import.meta.url), "utf8");
+  const css = await readFile(new URL("../app/drawer.css", import.meta.url), "utf8");
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.drawer-panel \{\s*animation: none;/);
 });
 

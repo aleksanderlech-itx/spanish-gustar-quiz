@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { availableQuestions, filterQuestions, isCompletionUnearned, getMissedIds, restartSelectedHistory, ruleForTense, scoreRound } from "../app/quiz-logic.ts";
+import { availableQuestions, filterQuestions, isAnswerCorrect, isCompletionUnearned, getMissedIds, restartSelectedHistory, ruleForTense, scoreRound } from "../app/quiz-logic.ts";
 
 const questions = [
-  { id: 1, infinitive: "gustar", answer: "gusta", tense: "present", level: "basic" },
-  { id: 2, infinitive: "gustar", answer: "gustan", tense: "present", level: "intermediate" },
-  { id: 3, infinitive: "doler", answer: "duelen", tense: "present", level: "advanced" },
-  { id: 4, infinitive: "gustar", answer: "gusta", tense: "present", level: "basic" },
+  { id: 1, group: "gustar", answer: "gusta", tense: "present", level: "basic" },
+  { id: 2, group: "gustar", answer: "gustan", tense: "present", level: "intermediate" },
+  { id: 3, group: "doler", answer: "duelen", tense: "present", level: "advanced" },
+  { id: 4, group: "gustar", answer: "gusta", tense: "present", level: "basic" },
 ];
 
 const history = [{
@@ -68,4 +68,39 @@ test("sentenceParts joins the blank without stray spaces and capitalizes an open
   assert.deepEqual(sentenceParts({ before: "Mientras nosotros", answer: "hablábamos", after: ", él se calló." }), { before: "Mientras nosotros ", answer: "hablábamos", after: ", él se calló." });
   assert.deepEqual(sentenceParts({ before: "¿El café? Yo", answer: "lo", after: "tomo sin azúcar." }), { before: "¿El café? Yo ", answer: "lo", after: " tomo sin azúcar." });
   assert.deepEqual(sentenceParts({ before: "Hoy hace frío.", answer: "me duele", after: "la cabeza." }), { before: "Hoy hace frío. ", answer: "Me duele", after: " la cabeza." });
+});
+
+test("a sentence added after a completion does not make it unearned (decision 0020)", () => {
+  const round = (date, questionIds, mode = "regular") => ({ date, questionIds, missedIds: [], mode });
+  const completedAt = "2026-10-01T10:00:00.000Z";
+  const history = [round("2026-10-01T09:00:00.000Z", [1, 2, 3])];
+  const grown = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }];
+  // Sentence 4 was added later. With the ids recorded at completion, the completion stands.
+  assert.equal(isCompletionUnearned(grown, history, completedAt, [1, 2, 3]), false);
+  // A completion saved before ids were recorded still counts every current sentence.
+  assert.equal(isCompletionUnearned(grown, history, completedAt), true);
+  // A sentence removed later does not matter either.
+  assert.equal(isCompletionUnearned([{ id: 1 }, { id: 3 }], history, completedAt, [1, 2, 3]), false);
+  // A recorded sentence that was never answered still makes it unearned.
+  assert.equal(isCompletionUnearned(grown, [round("2026-10-01T09:00:00.000Z", [1, 2])], completedAt, [1, 2, 3]), true);
+});
+
+test("typed answers ignore a combining accent, extra spaces and edge punctuation", () => {
+  const está = { answer: "está" };
+  assert.equal(isAnswerCorrect("está", está), true);
+  assert.equal(isAnswerCorrect("nos  encanta", { answer: "nos encanta" }), true);
+  assert.equal(isAnswerCorrect("es.", { answer: "es" }), true);
+  assert.equal(isAnswerCorrect("¡Es!", { answer: "es" }), true);
+});
+
+test("a wrong accent is still wrong", () => {
+  assert.equal(isAnswerCorrect("esta", { answer: "está" }), false);
+  assert.equal(isAnswerCorrect("", { answer: "es" }), false);
+});
+
+test("acceptedAnswers adds more correct forms, and scoreRound uses them", () => {
+  const question = { id: 1, group: "g", level: "basic", answer: "vosotros habéis", acceptedAnswers: ["habéis"] };
+  assert.equal(isAnswerCorrect("Habéis", question), true);
+  assert.deepEqual(scoreRound([question], ["habéis"]).missedIds, []);
+  assert.deepEqual(scoreRound([question], ["has"]).missedIds, [1]);
 });

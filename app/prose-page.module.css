@@ -1,7 +1,7 @@
 .page {
   width: min(100%, 920px);
   margin: 0 auto;
-  padding: 20px 20px 64px;
+  padding: var(--space-5) var(--space-5) var(--space-16);
   color: var(--ink);
 }
 
@@ -13,7 +13,7 @@
 
 .intro {
   max-width: 760px;
-  padding-bottom: 32px;
+  padding-bottom: var(--space-8);
   border-bottom: 3px solid var(--border-ink);
 }
 
@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   min-height: 50px;
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   font-weight: 700;
@@ -80,7 +80,7 @@
 
 .practiceLoop {
   margin: 0 0 56px;
-  padding: 24px;
+  padding: var(--space-6);
   border: 2px solid var(--border-ink);
   background: var(--sun-soft, var(--paper-white));
   box-shadow: 4px 4px 0 var(--shadow-col);
@@ -102,11 +102,11 @@
   display: grid;
   grid-template-columns: 34px 1fr;
   gap: 10px;
-  padding: 18px 16px 0 0;
+  padding: var(--space-5) var(--space-4) 0 0;
 }
 
 .loopSteps div + div {
-  padding-left: 16px;
+  padding-left: var(--space-4);
   border-left: 1px solid var(--border-ink);
 }
 
@@ -128,13 +128,13 @@
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   gap: 24px;
-  padding: 42px 0;
+  padding: var(--space-10) 0;
   border-top: 1px solid var(--line);
   scroll-margin-top: 24px;
 }
 
 .sectionNumber {
-  padding-top: 7px;
+  padding-top: var(--space-2);
   font-size: 14px;
 }
 
@@ -167,7 +167,7 @@
 .sectionBody ul,
 .sectionBody ol {
   margin: 12px 0 18px;
-  padding-left: 24px;
+  padding-left: var(--space-6);
 }
 
 .sectionBody li + li {
@@ -177,7 +177,7 @@
 .uiLabel {
   display: inline-block;
   margin: 0 2px;
-  padding: 2px 7px;
+  padding: var(--space-1) var(--space-2);
   border: 1px solid var(--border-ink);
   border-radius: 999px;
   background: var(--paper-white);
@@ -190,7 +190,7 @@
 
 .note {
   margin-top: 22px;
-  padding: 18px 20px;
+  padding: var(--space-5) var(--space-5);
   border-left: 5px solid var(--primary);
   background: var(--primary-soft);
 }
@@ -214,7 +214,7 @@
 
 .boxGrid div {
   min-width: 0;
-  padding: 14px 10px;
+  padding: var(--space-4) var(--space-3);
   text-align: center;
 }
 
@@ -245,7 +245,7 @@
 }
 
 .definitionGrid > div {
-  padding: 18px;
+  padding: var(--space-5);
   border: 2px solid var(--border-ink);
   background: var(--paper-white);
 }
@@ -290,13 +290,72 @@
   margin: 0;
 }
 
+/* A compact comparison table inside a section (Notes). Scrolls on its own on narrow screens. */
+.tableWrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--border-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--border-ink);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: 800;
+}
+
+.tableNote {
+  display: block;
+  font-weight: 400;
+}
+
+/* On narrow screens a stacked table shows each row as a block, every cell labelled. */
+@media (max-width: 700px) {
+  .stacked thead {
+    display: none;
+  }
+
+  .stacked tr,
+  .stacked th,
+  .stacked td {
+    display: block;
+  }
+
+  .stacked tr + tr {
+    border-top: 2px solid var(--border-ink);
+  }
+
+  .stacked th,
+  .stacked td {
+    border: 0;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .stacked td::before {
+    content: attr(data-label) ": ";
+    font-weight: 800;
+  }
+}
+
 .footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   margin-top: 24px;
-  padding-top: 28px;
+  padding-top: var(--space-8);
   border-top: 3px solid var(--border-ink);
 }
 
@@ -311,7 +370,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 9px 16px;
+  padding: var(--space-2) var(--space-4);
   border: 2px solid var(--border-ink);
   border-radius: var(--radius, 8px);
   background: var(--primary);
@@ -328,7 +387,7 @@
 
 @media (max-width: 700px) {
   .page {
-    padding: 14px 16px 44px;
+    padding: var(--space-4) var(--space-4) var(--space-12);
   }
 
   .header {
@@ -357,7 +416,7 @@
   .section {
     grid-template-columns: 1fr;
     gap: 5px;
-    padding: 34px 0;
+    padding: var(--space-8) 0;
   }
 
   .sectionNumber {

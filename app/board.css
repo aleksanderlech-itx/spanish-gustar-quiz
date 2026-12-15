@@ -1,0 +1,748 @@
+body.quiz-library-open .app-shell,
+body.quiz-library-open .loading {
+  display: none !important;
+}
+
+.quiz-library {
+  width: min(100% - 32px, 1120px);
+  margin: 0 auto;
+  padding: var(--space-8) 0 var(--space-10);
+}
+
+@media (max-width: 600px) {
+  .quiz-library {
+    width: min(100% - 32px, 1120px);
+    padding-top: var(--space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .quiz-library {
+    width: min(100% - 32px, 1120px);
+    padding-top: var(--space-6);
+  }
+}
+
+/* Board home: see design handoff README "Board home". */
+
+/* Board home header row: hamburger left, title centered, theme toggle right;
+   see design handoff README "Board home" header row. */
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 12px;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.board-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: var(--font-display-weight);
+  flex-wrap: wrap;
+}
+
+.streak-panel {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  margin-bottom: 22px;
+}
+
+.streak-panel-top {
+  display: flex;
+  align-items: center;
+}
+
+.streak-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.streak-count > strong {
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: var(--font-display-weight);
+  line-height: 1;
+}
+
+.streak-count > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.streak-label {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: var(--font-display-weight);
+  line-height: 1.2;
+}
+
+.streak-goal {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.streak-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+
+/* Thin bars: done days in primary, today filled in sun up to its share of
+   activities (inline background from quiz-selector.tsx), the rest on the track. */
+
+.streak-day {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--segment-track);
+}
+
+.streak-day-done {
+  background: var(--primary);
+}
+
+.streak-week-letters {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.streak-week-letters > span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.board-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.board-section-head > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Nav rail and rich page head only render usefully once the sidebar split
+   kicks in below: kept out of the flow on mobile. */
+
+.board-nav,
+.board-page-head,
+.board-nav-theme {
+  display: none;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.board-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  border: 1px solid var(--border-ink);
+  color: var(--ink);
+  text-decoration: none;
+  border-color: var(--line);
+  min-width: 0;
+}
+
+.board-tile h2 {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+}
+
+.board-tile-pinned {
+  border-radius: 18px 26px 14px 26px;
+  background: var(--surface);
+  box-shadow: var(--hard-shadow);
+  padding: var(--space-5);
+  margin-bottom: 24px;
+}
+
+.board-tile-pinned-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  font-size: 16px;
+  margin-top: 16px;
+}
+
+/* The CTA link's ::after covers the whole tile so the tile stays one big
+   click target; the secondary button sits above that overlay. */
+
+.board-tile-pinned-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.board-tile-pinned-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.board-tile-pinned-actions .board-tile-pinned-cta {
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.board-tile-pinned-alt {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  font-size: 16px;
+}
+
+@media (max-width: 767px) {
+/* Both actions share one row on phones: smaller text and padding so
+   "Continue practice" + "Pick another topic" fit from ~360px up. */
+  .board-tile-pinned-actions {
+    gap: 8px;
+  }
+
+  .board-tile-pinned-actions .board-tile-pinned-cta,
+  .board-tile-pinned-alt {
+    padding: var(--space-3);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+.board-section-head-secondary {
+  margin-top: 4px;
+  scroll-margin-top: 16px;
+}
+
+.board-tile-due {
+  min-height: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.board-grid .board-tile {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.board-tile-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.board-tile-content-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.board-tile-content-header h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.board-tile-content > .board-tile-note {
+  display: block;
+  margin-top: 4px;
+}
+
+.board-tile-content > .board-bar {
+  margin-top: 8px;
+}
+
+.board-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--clay);
+}
+
+.board-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.board-icon .card-front {
+  fill: var(--paper);
+}
+
+:root[data-theme="dark"] .board-icon {
+  background: var(--panel);
+}
+
+:root[data-theme="dark"] .board-icon .card-front {
+  fill: var(--panel);
+}
+
+.board-icon-pinned {
+  display: none;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 28px;
+  height: 28px;
+  background: var(--primary-soft);
+}
+
+.board-icon-pinned .card-front {
+  fill: var(--primary-soft);
+}
+
+.board-tile-pill {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.board-tile-pill-progress {
+  align-self: flex-start;
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+.board-tile-pill-due {
+  background: var(--clay-soft);
+  color: var(--muted);
+}
+
+.board-tile-top-pills {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.board-tile-content-header .board-tile-top-pills {
+  max-width: 52%;
+}
+
+.board-tile-pinned > .board-tile-top-pills {
+  align-self: flex-start;
+}
+
+.board-tile-pill-today {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.board-tile-pill-today-pending {
+  background: transparent;
+  border: 2px dashed var(--line);
+  color: var(--muted);
+}
+
+.board-ring {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-top: 12px;
+  border-radius: 50%;
+}
+
+.board-ring-inner {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.board-tile-pinned-body h3 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.board-tile-due h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-family: var(--font-body);
+}
+
+.board-tile-meta,
+.board-tile-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board-tile-note-quiet {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.board-bar {
+  height: 8px;
+  border: 1px solid var(--border-ink);
+  border-radius: 4px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.board-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+@media (min-width: 900px) {
+/* Board home, desktop: the mobile board (hamburger + full-bleed streak strip +
+ * 2-up tile grid) just stretched wider looked like a phone screen blown up: an
+ * unused hamburger, two oversized tiles with mostly empty card, a streak panel
+ * spanning edge to edge for four numbers. At this width there's room for the
+ * header and streak panel to sit as a persistent left rail beside the board
+ * instead, and for the in-progress quiz to read as its own full-width row
+ * rather than one half of a stretched two-up grid. No DOM change needed for
+ * the rail split: .board-home becomes the grid and the header/streak-panel
+ * are simply assigned to its first column, the same technique .app-shell
+ * already uses for its sidebar below. */
+  /* Two grid items, not one item per rail/content row: giving every rail
+   * element (header/nav/streak) its own explicit grid-row previously left
+   * .board-content's items auto-placed into those SAME row tracks (grid
+   * auto-placement fills column 2 row-by-row starting at row 1 too), so
+   * e.g. the pinned tile shared a row with the taller nav list and the
+   * row stretched to the nav's height, leaving visible dead space under
+   * the tile. Wrapping each column's children in one element sidesteps
+   * row-matching entirely: each wrapper is a single grid item (row 1),
+   * stacking its own children with plain flex/block flow instead. */
+  .board-home {
+    width: min(100% - 48px, 1120px);
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    column-gap: 36px;
+    align-items: start;
+  }
+
+  /* A plain unstyled column of links read as stray text next to the
+     bordered/shadowed cards beside it: the design frames it as its own
+     panel, matching every other surface in this design system. */
+  .board-home .board-rail {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1;
+    padding: var(--space-5) var(--space-4);
+    border: 1px solid var(--border-ink);
+    border-radius: 18px 26px 14px 26px;
+    background: var(--surface);
+  }
+
+  .board-home .board-content {
+    grid-column: 2;
+  }
+
+  .board-home .board-header {
+    margin-bottom: 18px;
+  }
+
+  /* The hamburger's overlay-drawer content (history, notebook, backup,
+     settings) is reachable from the nav rail below instead, so the trigger
+     itself is redundant screen real estate once the rail is always visible. */
+  .board-home .board-header > button:first-child {
+    display: none;
+  }
+
+  .board-home .board-title {
+    font-size: 19px;
+  }
+
+  /* The header's small icon toggle is redundant with the labeled row at
+     the foot of the rail once that's always visible at this width. */
+  .board-home .board-header-theme {
+    display: none;
+  }
+
+  .board-home .board-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 20px;
+  }
+
+  .board-home .streak-panel {
+    margin-bottom: 0;
+  }
+
+  .board-home .board-nav-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    margin-top: 16px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--border-ink);
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .board-home .board-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 18px;
+  }
+
+  .board-home .board-page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: var(--font-display-weight);
+    color: var(--ink);
+  }
+
+  .board-home .board-page-sub {
+    margin: 6px 0 0;
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .board-home .board-total {
+    flex: none;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-ink);
+    border-radius: 12px;
+    background: var(--surface);
+    text-align: right;
+  }
+
+  .board-home .board-total strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--ink);
+  }
+
+  .board-home .board-total span {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .board-home .board-section-head-secondary {
+    margin-top: 0;
+  }
+
+  /* The in-progress tile has room to lay its ring beside its copy instead of
+     stacking them, now that it's a full-width row rather than half of a 2-up
+     grid. */
+  .board-home .board-tile-pinned {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  /* The corner icon and the Continue button both read as "this one's
+     active" and land in the same top-right corner once the tile is a row
+     instead of a stacked card: the button already says it, so the badge
+     is dropped rather than repositioned around it. */
+  .board-home .board-tile-pinned .board-icon-pinned {
+    display: none;
+  }
+
+  .board-home .board-tile-pinned .board-ring {
+    flex: none;
+    margin-top: 0;
+  }
+
+  .board-home .board-tile-pinned-body h3 {
+    margin: 0 0 4px;
+  }
+
+  .board-home .board-tile-pinned-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .board-home .board-tile-pinned-cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--space-3) var(--space-5);
+    font-family: var(--font-body);
+    font-size: 16px;
+  }
+
+  .board-home .board-tile-pinned-alt {
+    padding: var(--space-3) var(--space-5);
+  }
+
+  /* Fixed 2-up rather than auto-fill: with the content column free to grow
+     wide, auto-fill kept adding a 3rd/4th column instead of the intended
+     pair-per-row layout. */
+  .board-home .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .board-nav-link:hover {
+    background: var(--panel-soft);
+  }
+
+  .board-nav-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--line);
+  }
+
+  .board-nav-link-active {
+    background: var(--primary-soft);
+  }
+
+  .board-nav-link-active .board-nav-dot {
+    background: var(--primary);
+  }
+}
+
+/* Featured learning introduction and live progress share the topic destination. */
+
+.board-feature-intro {
+  margin-bottom: 20px;
+}
+
+.board-feature-intro .eyebrow {
+  color: var(--primary);
+}
+
+.board-tile .board-feature-intro h2 {
+  margin: 8px 0 12px;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -.7px;
+}
+
+.board-feature-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.board-feature-progress {
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.board-feature-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+@media (min-width: 768px) {
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .board-title {
+    font-size: 18px;
+  }
+  .board-tile {
+    padding: var(--space-4);
+  }
+}
+
+/* Drawer: see design handoff README "Drawer". */
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  width: 18px;
+}
+
+.hamburger-icon > span {
+  height: 2px;
+  background: currentColor;
+}
+
+.library-note {
+  margin: 18px 2px 0;
+  color: var(--muted);
+  font-size: 13px;
+}

@@ -44,8 +44,8 @@ test("flashcard interface reveals answers before recording Leitner progress", as
   assert.match(source, /REVIEW_INTERVAL_DAYS.*1: 0.*2: 1.*3: 3.*4: 7/s);
   assert.match(source, /Math\.min\(MAX_BOX, \(previous\?\.box \?\? 1\) \+ 1\)/);
   // Recall names stay visible and controls stay disabled until meaning is revealed.
-  assert.match(source, /className="flashcard-again" disabled=\{!revealed\}.*<span aria-hidden="true">✖<\/span><span className="recall-label">Again<\/span>/);
-  assert.match(source, /className="flashcard-known" disabled=\{!revealed\}.*<span aria-hidden="true">✔<\/span><span className="recall-label">Got it<\/span>/);
+  assert.match(source, /className="secondary flashcard-again" disabled=\{!revealed\}.*<span aria-hidden="true">✖<\/span><span className="recall-label">Again<\/span>/);
+  assert.match(source, /className="primary flashcard-known" disabled=\{!revealed\}.*<span aria-hidden="true">✔<\/span><span className="recall-label">Got it<\/span>/);
 });
 
 test("flashcard reveal button and box dots stay accurate before assessment", async () => {
@@ -56,4 +56,13 @@ test("flashcard reveal button and box dots stay accurate before assessment", asy
   // Four Leitner box indicators, keyed off the box the card on screen currently sits in.
   assert.match(source, /const boxState = \(box: LeitnerBox, currentBox: LeitnerBox\)/);
   assert.match(source, /if \(box === currentBox\) return "current";/);
+});
+
+test("flashcard buttons are pinned to the bottom of the screen while the card is on screen", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile(new URL("../app/flashcards.css", import.meta.url), "utf8");
+  assert.match(css, /\.flashcard-footer \{[^}]*position: sticky;[^}]*bottom: 0;/s);
+  // The footer is the last item of the stage, so it sticks only while the card is on screen.
+  const source = await readFile(new URL("../app/flashcards.tsx", import.meta.url), "utf8");
+  assert.match(source, /<\/footer>\s*<\/section>/);
 });

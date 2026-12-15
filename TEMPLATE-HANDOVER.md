@@ -6,7 +6,7 @@ This project is now split into three layers:
 | --- | --- | --- |
 | Quiz content | `app/quiz-data.ts`, `app/translations.ts`, `app/complex-questions.ts` | Questions, accepted answers, translations, explanations, levels and filter values |
 | Quiz logic | `app/quiz-logic.ts` | Scoring, answer normalization, filters, missed-answer practice and set restarts |
-| Interface | `app/page.tsx`, `app/globals.css` | Layout, navigation, audio, explanation switch, mobile keyboard handling and presentation |
+| Interface | `app/page.tsx`, `app/base.css` and the area stylesheets | Layout, navigation, audio, explanation switch, mobile keyboard handling and presentation |
 
 The current Spanish Gustar Quiz remains a working example of the template. Its question content is no longer embedded in the interface component.
 

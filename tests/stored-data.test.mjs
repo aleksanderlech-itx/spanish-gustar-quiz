@@ -34,12 +34,16 @@ const { readQuizCompletion } = await import("../app/quiz-completion.ts");
 const { BOARD_KEY, readBoardState } = await import("../app/board-state.ts");
 const { ACTIVITY_REGISTRY } = await import("../app/activity-registry.ts");
 // The Activities that existed at schema 1: an old device or backup is upgraded to exactly these.
-const ALL_IDS = ACTIVITY_REGISTRY.map((entry) => entry.id).filter((id) => id !== "sentence-builder");
+// Activities added after schema 1 never land on a Board rebuilt from it (Project rule 15).
+const AFTER_SCHEMA_1 = ["sentence-builder", "conditionals"];
+const ALL_IDS = ACTIVITY_REGISTRY.map((entry) => entry.id).filter((id) => !AFTER_SCHEMA_1.includes(id));
 const REINSTATED_KEY = "spanish-quiz-reinstated-v1";
-/** The fixture after the schema 2 step: the Board replaces the "show on main screen" choices. */
+/** The fixture after every step: the Board replaces the "show on main screen" choices (schema 2), and the
+ * notebook stores rule keys instead of labels (schema 3, decision 0017). */
 const upgradedFixture = () => {
   const rest = { ...FIXTURE };
   delete rest[REINSTATED_KEY];
+  rest["spanish-quiz-notebook-v1"] = FIXTURE["spanish-quiz-notebook-v1"].replace('"rule":"Gustar pattern: encantar"', '"rule":"encantar"');
   return rest;
 };
 const { readStreakSummary } = await import("../app/streak.ts");
@@ -59,6 +63,8 @@ test("the fixture covers every key a backup carries that today's app writes", ()
   for (const { key } of BACKUP_KEYS) {
     if (key === BOARD_KEY) continue; // schema 2: not in a schema 1 device
     if (key.startsWith("sentence-builder-")) continue; // Sentence Builder came after schema 1 (decision 0013)
+    if (key === "spanish-flashcards-round-size-v1") continue; // round size came after schema 1
+    if (key === "spanish-quiz-completion-banks-v1") continue; // completion ids came after schema 1 (decision 0020)
     if (/-quiz-progress-v1$|-quiz-filters-v1$|-topic-settings-v1$/.test(key)) continue;
     assert.ok(stored.has(key), `fixture is missing ${key}`);
   }
@@ -158,8 +164,10 @@ test("page load upgrades a schema 1 device: the Board is what it showed, the rei
   assert.deepEqual(rest, upgradedFixture());
   assert.deepEqual(JSON.parse(board).onBoard, ALL_IDS);
   // An Activity added after schema 1 is not put on the Board and stays New (Project rule 15).
-  assert.equal(JSON.parse(board).onBoard.includes("sentence-builder"), false);
-  assert.equal(JSON.parse(board).known.includes("sentence-builder"), false);
+  for (const id of AFTER_SCHEMA_1) {
+    assert.equal(JSON.parse(board).onBoard.includes(id), false, `${id} is not put on the Board`);
+    assert.equal(JSON.parse(board).known.includes(id), false, `${id} stays New`);
+  }
 });
 
 test("schema 1 to 2: a Finished quiz neither Repeat due nor shown again starts on the Shelf", () => {
@@ -204,6 +212,15 @@ test("the flashcard key names match the ones flashcards.tsx writes", () => {
   assert.match(source, new RegExp(`STORAGE_KEY = "${FLASHCARD_PROGRESS_KEY}"`));
   assert.match(source, new RegExp(`LEGACY_STORAGE_KEY = "${FLASHCARD_LEGACY_KEY}"`));
   assert.match(source, new RegExp(`DIFFICULTY_STORAGE_KEY = "${FLASHCARD_DIFFICULTY_KEY}"`));
+  assert.match(source, /ROUND_SIZE_STORAGE_KEY = "spanish-flashcards-round-size-v1"/);
+});
+
+test("the board's daily flashcard goal follows the chosen number of words", () => {
+  const selector = readFileSync(new URL("../app/quiz-selector.tsx", import.meta.url), "utf8");
+  assert.match(selector, /readStoredRoundSize as readFlashcardRoundSize/);
+  assert.match(selector, /roundLength: roundSize,/);
+  assert.match(selector, /done: reviewedToday >= roundSize,/);
+  assert.doesNotMatch(selector, /FLASHCARDS_ROUND_SIZE/);
 });
 
 test("the root layout runs the page-load upgrade", () => {
@@ -211,4 +228,15 @@ test("the root layout runs the page-load upgrade", () => {
   assert.match(layout, /<StoredDataUpgrade \/>/);
   const component = readFileSync(new URL("../app/stored-data-upgrade.tsx", import.meta.url), "utf8");
   assert.match(component, /if \(typeof window !== "undefined"\) upgradeStoredData\(\);/);
+});
+
+test("Conditionals shipped before schema 3: its saved filter and notebook rule become keys", () => {
+  const upgraded = upgradeSnapshot({
+    "conditionals-quiz-filters-v1": { level: "all", verb: "past unreal" },
+    "spanish-quiz-notebook-v1": { version: 2, entries: {
+      "q:conditionals:11101": { id: "q:conditionals:11101", kind: "question", quizId: "conditionals", rule: "Conditionals: past unreal", questionId: 11101, missCount: 1, lastMissedAt: "2026-12-01T08:00:00.000Z", retryCount: 0, retryCorrectCount: 0 },
+    } },
+  }, 2);
+  assert.equal(upgraded["conditionals-quiz-filters-v1"].verb, "past-unreal");
+  assert.equal(upgraded["spanish-quiz-notebook-v1"].entries["q:conditionals:11101"].rule, "past-unreal");
 });

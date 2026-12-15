@@ -46,8 +46,8 @@ export default function ConsentBanner() {
         <a href="/privacy">Privacy</a>
       </p>
       <div className="consent-banner-actions">
-        <button type="button" onClick={() => choose("rejected")}>Reject</button>
-        <button type="button" onClick={() => choose("accepted")}>Accept</button>
+        <button type="button" className="primary" onClick={() => choose("rejected")}>Reject</button>
+        <button type="button" className="primary" onClick={() => choose("accepted")}>Accept</button>
       </div>
     </section>
   );

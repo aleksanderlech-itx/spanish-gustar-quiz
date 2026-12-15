@@ -89,16 +89,29 @@ content. Each links to the record that explains it.
 19. Every page has the same footer, rendered only by the layout. Activities in
     it come from the registry; never add a page's own footer or a hand-written
     activity list. See [0014](0014-one-shared-footer.md).
-20. Tutorial video captions come only from `app/tutorials.ts`; a step change
+20. Conditionals owns every si clause with the imperfect or pluperfect
+    subjunctive. Other subjunctive activities do not use si clauses or como si,
+    and never share its chip prefix. See [0015](0015-conditionals-own-si-clauses.md).
+21. Store a group, or any value a learner's browser keeps, by a fixed key,
+    never by the text shown; the label lives in config. See
+    [0017](0017-group-keys-not-labels.md).
+22. Style each component once, in the stylesheet named for its area. Buttons
+    use `.primary` or `.secondary`; a screen may only size or place them. Every
+    padding uses a `--space-*` token. See
+    [0018](0018-one-stylesheet-per-thing-styled.md).
+23. The streak skips a Saturday or Sunday not done; a missed weekday ends it.
+    A streak rule change never recalculates the stored count. See
+    [0019](0019-missed-weekend-keeps-streak.md).
+24. Tutorial video captions come only from `app/tutorials.ts`; a step change
     re-renders and commits `public/tutorials/` in the same PR. See
-    [0016](0016-tutorial-and-launch-videos.md).
-21. Every new activity gets a 35-second launch lesson as a Reel and a feed
+    [0021](0021-tutorial-and-launch-videos.md).
+25. Every new activity gets a 35-second launch lesson as a Reel and a feed
     post. Its PR adds the lesson slides and its entries in
     `tutorial-videos/SOCIAL-POSTS.md`. See
-    [0016](0016-tutorial-and-launch-videos.md).
-22. A launch post goes out only once its activity is live in production. A
+    [0021](0021-tutorial-and-launch-videos.md).
+26. A launch post goes out only once its activity is live in production. A
     late release moves its posts by the same days; an early release keeps
-    the planned dates. See [0016](0016-tutorial-and-launch-videos.md).
+    the planned dates. See [0021](0021-tutorial-and-launch-videos.md).
 
 ## Index
 
@@ -118,4 +131,10 @@ content. Each links to the record that explains it.
 | [0012](0012-analytics-only-with-consent.md) | Analytics load only with opt-in consent | Accepted | 2026-11-22 |
 | [0013](0013-sentence-builder.md) | Sentence Builder: one Activity, every Token in the answer, right or wrong as a whole | Accepted | 2026-11-23 |
 | [0014](0014-one-shared-footer.md) | One footer, shared by every page | Accepted | 2026-11-23 |
-| [0016](0016-tutorial-and-launch-videos.md) | Tutorial videos and activity launch posts | Accepted | 2026-11-23 |
+| [0015](0015-conditionals-own-si-clauses.md) | Conditionals: one activity owns every si clause | Accepted | 2026-11-28 |
+| [0016](0016-flashcards-number-of-words.md) | Flashcards: chosen number of words sets the round and the daily goal | Accepted | 2026-12-05 |
+| [0017](0017-group-keys-not-labels.md) | Groups are stored by key, never by the text on screen | Accepted | 2026-11-24 |
+| [0018](0018-one-stylesheet-per-thing-styled.md) | One stylesheet per thing styled, spacing on a 4px scale, two button variants | Accepted | 2026-12-09 |
+| [0019](0019-missed-weekend-keeps-streak.md) | A missed weekend does not break the streak | Accepted | 2026-12-09 |
+| [0020](0020-finished-means-the-sentences-it-had.md) | Finished means every sentence the quiz had when it was finished | Accepted | 2026-12-14 |
+| [0021](0021-tutorial-and-launch-videos.md) | Tutorial videos and activity launch posts | Accepted | 2026-11-23 |

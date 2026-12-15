@@ -66,7 +66,7 @@ All listed text pairs exceed 4.5:1. Control boundaries exceed 3:1 on paper, surf
 - Practice controls illustrate visual treatment only, not new settings or a new route.
 - Review-board columns are presentation scaffolding. Production exercise content max 640px; library max 1120px with a grid from 768px when cards fit.
 - Drawer panel is a static visual sample, not an implemented modal. Production retains its real close control, focus trapping/restoration, background handling, scrolling and keyboard dismissal.
-- The preview remains static; the approved production palette lives in `app/quiz-layout-fix.css` and its mirror in `design-system/tokens/colors.css`.
+- The preview remains static; the approved production palette lives in `app/tokens.css` and its mirror in `design-system/tokens/colors.css`.
 
 ## Verification and limits
 

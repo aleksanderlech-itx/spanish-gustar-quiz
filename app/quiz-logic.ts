@@ -1,11 +1,14 @@
 export type QuizTense = "present" | "preterite" | "imperfect";
 export type QuizLevel = "basic" | "intermediate" | "advanced";
 
+/** What filtering and round logic read from a question: any quiz's question fits. */
 export type QuizQuestion = {
   id: number;
-  infinitive: string;
+  group: string;
   answer: string;
-  tense: QuizTense;
+  /** Other forms that are also correct, for a sentence with more than one right answer. */
+  acceptedAnswers?: string[];
+  tense?: QuizTense;
   level: QuizLevel;
 };
 
@@ -25,12 +28,40 @@ export type QuizFilters = {
   verb: "all" | string;
 };
 
-export const normalizeAnswer = (value: string) => value.trim().toLocaleLowerCase("es");
+const EDGE_PUNCTUATION = /^[.,;:!?¡¿\s]+|[.,;:!?¡¿\s]+$/g;
+
+/**
+ * The form two answers are compared in: Unicode NFC (so a letter plus a combining accent equals
+ * the single accented letter), lower case, inner whitespace collapsed to one space, and leading
+ * and trailing punctuation removed. Accents themselves are kept: "esta" is not "está".
+ */
+export const normalizeAnswer = (value: string) =>
+  value.normalize("NFC").replace(EDGE_PUNCTUATION, "").replace(/\s+/g, " ").toLocaleLowerCase("es");
+
+/** True when the typed or picked text matches the answer or any accepted answer of the question. */
+export const isAnswerCorrect = (given: string, question: { answer: string; acceptedAnswers?: string[] }) => {
+  const normalized = normalizeAnswer(given);
+  return [question.answer, ...(question.acceptedAnswers ?? [])].some((accepted) => normalizeAnswer(accepted) === normalized);
+};
+
+const isNumberArray = (value: unknown): value is number[] => Array.isArray(value) && value.every((item) => typeof item === "number");
+
+/** The stored rounds that are well formed. Anything else in a stored history (bad entries, a non-array) is dropped. */
+export const validHistory = (value: unknown): QuizResult[] => {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is QuizResult => Boolean(item) && typeof item === "object"
+    && typeof (item as QuizResult).date === "string"
+    && isNumberArray((item as QuizResult).questionIds)
+    && isNumberArray((item as QuizResult).missedIds)
+    && Array.isArray((item as QuizResult).answers)
+    && typeof (item as QuizResult).score === "number"
+    && typeof (item as QuizResult).percent === "number");
+};
 
 export const filterQuestions = <T extends QuizQuestion>(questions: T[], filters: QuizFilters) =>
   questions.filter((question) =>
     (filters.level === "all" || question.level === filters.level) &&
-    (filters.verb === "all" || question.infinitive === filters.verb));
+    (filters.verb === "all" || question.group === filters.verb));
 
 export const getMissedIds = (items: QuizResult[]) => {
   const latest = new Map<number, boolean>();
@@ -39,7 +70,7 @@ export const getMissedIds = (items: QuizResult[]) => {
 };
 
 export const scoreRound = <T extends QuizQuestion>(round: T[], answers: string[]) => {
-  const missedIds = round.filter((question, index) => normalizeAnswer(answers[index] ?? "") !== normalizeAnswer(question.answer)).map((question) => question.id);
+  const missedIds = round.filter((question, index) => !isAnswerCorrect(answers[index] ?? "", question)).map((question) => question.id);
   const score = round.length - missedIds.length;
   return { missedIds, score, percent: round.length ? Math.round((score / round.length) * 100) : 0 };
 };
@@ -58,12 +89,17 @@ export const availableQuestions = <T extends { id: number }>(questions: T[], his
  * filters. Older versions marked it finished when just the filtered sentences ran out; this spots
  * such a completion: regular rounds up to the completion date that don't cover the full set. A set
  * redone after completing has no regular rounds left from before that date, so it's left alone.
+ *
+ * `bankIds` is the set of sentence ids the quiz had when it was finished (decision 0020). Only those
+ * sentences count, so a sentence added to the quiz later never undoes a completion. Without it (a
+ * completion saved before the ids were recorded) every current sentence counts.
  */
-export const isCompletionUnearned = <T extends { id: number }>(questions: T[], history: QuizResult[], completedAt: string) => {
+export const isCompletionUnearned = <T extends { id: number }>(questions: T[], history: QuizResult[], completedAt: string, bankIds?: number[]) => {
   const before = history.filter((item) => item.mode !== "review" && item.date <= completedAt);
   if (!before.length) return false;
   const answered = new Set(before.flatMap((item) => item.questionIds));
-  return questions.some((question) => !answered.has(question.id));
+  const counted = bankIds ? new Set(bankIds) : null;
+  return questions.some((question) => (!counted || counted.has(question.id)) && !answered.has(question.id));
 };
 
 /** Drops the finished regular-mode rounds so every sentence becomes available again, for an early voluntary redo. Review-mode (missed-practice) history is kept. */

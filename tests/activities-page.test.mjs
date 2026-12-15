@@ -12,17 +12,17 @@ const loadWorker = async () => {
 const get = async (url) => (await loadWorker()).fetch(new Request(url, { headers: { accept: "text/html", host: new URL(url).host } }), env, ctx);
 
 test("/activities renders and asks search engines not to index it (decision 0008)", async () => {
-  const response = await get("http://spanish-quizz.es/activities");
+  const response = await get("https://spanish-quizz.es/activities");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<meta[^>]*name="robots"[^>]*content="noindex, nofollow"/i);
 });
 
 test("/activities is in neither the sitemap nor llms.txt", async () => {
-  const sitemap = await (await get("http://spanish-quizz.es/sitemap.xml")).text();
+  const sitemap = await (await get("https://spanish-quizz.es/sitemap.xml")).text();
   assert.match(sitemap, /<urlset/);
   assert.doesNotMatch(sitemap, /\/activities</);
-  const llms = await (await get("http://spanish-quizz.es/llms.txt")).text();
+  const llms = await (await get("https://spanish-quizz.es/llms.txt")).text();
   assert.doesNotMatch(llms, /\/activities\b/);
 });
 

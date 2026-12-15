@@ -1,10 +1,12 @@
 import { QUIZ_CONFIG, QUIZ_IDS } from "./quiz-config.ts";
 import { STREAK_STORAGE_KEYS } from "./streak.ts";
 import { QUIZ_COMPLETION_STORAGE_KEYS } from "./quiz-completion.ts";
-import { NOTEBOOK_KEY } from "./notebook.ts";
+import { NOTEBOOK_KEY, upgradeNotebookToRuleKeys } from "./notebook.ts";
 import { topicSettingsKey } from "./topic-settings.ts";
 import { appStorage } from "./storage.ts";
 import { BOARD_KEY, boardFromSchema1, isBoardStateShape } from "./board-state.ts";
+import { groupKeyFromSchema2, SCHEMA_2_FILTER_KEYS } from "./schema-2-labels.ts";
+import type { ProgressActivityId } from "./activity-registry.ts";
 import { SENTENCE_BUILDER_FILTER_KEY, SENTENCE_BUILDER_ID, SENTENCE_BUILDER_STORAGE_KEY } from "./sentence-builder-config.ts";
 
 /**
@@ -14,7 +16,7 @@ import { SENTENCE_BUILDER_FILTER_KEY, SENTENCE_BUILDER_ID, SENTENCE_BUILDER_STOR
  */
 
 /** The shapes the code reads today. Raise it by one, and add the step below, whenever a stored shape changes. */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 /** Holds the schema version of what is stored on this device. Missing means schema 1. */
 export const SCHEMA_VERSION_KEY = "spanish-quiz-schema-version";
 
@@ -22,9 +24,10 @@ export const SCHEMA_VERSION_KEY = "spanish-quiz-schema-version";
 export const FLASHCARD_PROGRESS_KEY = "spanish-flashcards-leitner-v2";
 export const FLASHCARD_LEGACY_KEY = "spanish-flashcards-progress-v1";
 export const FLASHCARD_DIFFICULTY_KEY = "spanish-flashcards-difficulty-v1";
+export const FLASHCARD_ROUND_SIZE_KEY = "spanish-flashcards-round-size-v1";
 
 const [STREAK_KEY, FLASHCARD_DAYS_KEY, COMPLETED_DAYS_KEY, STREAK_COUNTER_KEY] = STREAK_STORAGE_KEYS;
-const [COMPLETION_KEY, REINSTATED_KEY] = QUIZ_COMPLETION_STORAGE_KEYS;
+const [COMPLETION_KEY, REINSTATED_KEY, COMPLETION_BANKS_KEY] = QUIZ_COMPLETION_STORAGE_KEYS;
 
 /** Stored data as plain values: parsed JSON for JSON keys, the raw string for text keys. */
 export type StoreSnapshot = Record<string, unknown>;
@@ -42,6 +45,19 @@ const STEPS: Record<number, (data: StoreSnapshot) => StoreSnapshot> = {
     if (rest[BOARD_KEY] !== undefined) return rest;
     const board = boardFromSchema1(data, new Date());
     return board ? { ...rest, [BOARD_KEY]: board } : rest;
+  },
+  /** 2 to 3: groups are stored by key, not by the text on screen (decision 0017). Saved filters and notebook
+   * rules turn their schema 2 labels into keys, read from the frozen copy in `schema-2-labels.ts`. */
+  2: (data) => {
+    const next = { ...data };
+    (Object.entries(SCHEMA_2_FILTER_KEYS) as Array<[ProgressActivityId, string]>).forEach(([activityId, filterKey]) => {
+      const filters = next[filterKey];
+      if (isObject(filters) && typeof filters.verb === "string") {
+        next[filterKey] = { ...filters, verb: groupKeyFromSchema2(activityId, filters.verb) };
+      }
+    });
+    if (next[NOTEBOOK_KEY] !== undefined) next[NOTEBOOK_KEY] = upgradeNotebookToRuleKeys(next[NOTEBOOK_KEY]);
+    return next;
   },
 };
 
@@ -79,10 +95,12 @@ const GUARDS = {
     && optional(value.lastCompletedDay, (v) => v === null || typeof v === "string"),
   completions: objectOf((v) => typeof v === "string"),
   reinstated: objectOf((v) => typeof v === "boolean"),
+  completionBanks: objectOf((v) => Array.isArray(v) && v.every((item) => typeof item === "number")),
   // v2 `{ version, entries }` or a v1 map of rule entries; `parseNotebook` reads both.
   notebook: (value: unknown) => isObject(value) && (isObject(value.entries) || Object.values(value).every(isObject)),
   settings: isObject,
   difficulty: (value: unknown) => value === "all" || value === "easy" || value === "medium" || value === "hard",
+  roundSize: (value: unknown) => value === "5" || value === "10" || value === "20",
 };
 
 
@@ -96,11 +114,13 @@ export const BACKUP_KEYS: readonly KeySpec[] = [
   { key: topicSettingsKey(SENTENCE_BUILDER_ID), format: "json", guard: GUARDS.settings },
   { key: FLASHCARD_PROGRESS_KEY, format: "json", guard: GUARDS.flashcards },
   { key: FLASHCARD_DIFFICULTY_KEY, format: "text", guard: GUARDS.difficulty },
+  { key: FLASHCARD_ROUND_SIZE_KEY, format: "text", guard: GUARDS.roundSize },
   { key: STREAK_KEY, format: "json", guard: GUARDS.dayLists },
   { key: FLASHCARD_DAYS_KEY, format: "json", guard: GUARDS.days },
   { key: COMPLETED_DAYS_KEY, format: "json", guard: GUARDS.dayLists },
   { key: STREAK_COUNTER_KEY, format: "json", guard: GUARDS.counter },
   { key: COMPLETION_KEY, format: "json", guard: GUARDS.completions },
+  { key: COMPLETION_BANKS_KEY, format: "json", guard: GUARDS.completionBanks },
   // Schema 1 only: read from old backups so step 1 can fold it into the Board, never written again.
   { key: REINSTATED_KEY, format: "json", guard: GUARDS.reinstated },
   { key: BOARD_KEY, format: "json", guard: isBoardStateShape },

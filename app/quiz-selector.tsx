@@ -8,13 +8,13 @@ import { orderBoard, type BoardTileProgress } from "./board";
 import { readStreakSummary, mergeActivityDays, dayKey, readFlashcardDaysReviewed, ACTIVITY_IDS, type StreakSummary } from "./streak";
 import { emptyQuizProgress, readDailyRoundProgressFor, readHistoryProgress, type DailyRoundProgress, type QuizProgress } from "./quiz-progress";
 import { progressItemsFor } from "./activity-items";
-import { clearQuizCompletion, readQuizCompletion, markQuizCompleted } from "./quiz-completion";
+import { clearQuizCompletion, readCompletionBank, readQuizCompletion, recordCompletionBank, markQuizCompleted } from "./quiz-completion";
 import { addToBoard, boardActivityIds, createStarterBoard, hasChosenBoard, isFirstVisitSession, moveFinishedToShelf, newActivities, rankSuggestions, readBoardState, shelfEntries, type ShelfEntry } from "./board-state";
 import { TUTORIAL_OFFERED_KEY } from "./tutorials";
 import SuggestionDialog, { type SuggestionContent } from "./suggestion-dialog";
 import WelcomeDialog from "./welcome-dialog";
 import { isCompletionUnearned, type QuizResult } from "./quiz-logic";
-import { ROUND_SIZE as FLASHCARDS_ROUND_SIZE, MAX_BOX as MAX_FLASHCARD_BOX } from "./flashcards";
+import { readStoredRoundSize as readFlashcardRoundSize, MAX_BOX as MAX_FLASHCARD_BOX } from "./flashcards";
 import Drawer from "./drawer";
 import TutorialModal from "./tutorial-modal";
 import DayCompleteDialog from "./day-complete-dialog";
@@ -89,8 +89,8 @@ const boardItem = (entry: ActivityRegistryEntry, progress: QuizProgress, daily: 
 /**
  * Flashcards has no round history to read back (each card writes only its current
  * Leitner box, not a per-day log), so the daily gauge is a proxy: cards reviewed today
- * (right or wrong, the Leitner box mechanics stay untouched) against the fixed
- * session size, capped at 100%.
+ * (right or wrong, the Leitner box mechanics stay untouched) against the number of
+ * words the user chose for a round (5, 10 or 20), capped at 100%.
  */
 const readFlashcardProgress = (): { progress: Omit<BoardTileProgress, "id">; daily: DailyRoundProgress } => {
   try {
@@ -108,11 +108,12 @@ const readFlashcardProgress = (): { progress: Omit<BoardTileProgress, "id">; dai
 
     const today = dayKey(new Date());
     const reviewedToday = entries.filter((item) => item.updatedAt && dayKey(new Date(item.updatedAt)) === today).length;
+    const roundSize = readFlashcardRoundSize();
     const daily: DailyRoundProgress = {
       correct: reviewedToday,
-      roundLength: FLASHCARDS_ROUND_SIZE,
-      percent: Math.min(100, Math.round((reviewedToday / FLASHCARDS_ROUND_SIZE) * 100)),
-      done: reviewedToday >= FLASHCARDS_ROUND_SIZE,
+      roundLength: roundSize,
+      percent: Math.min(100, Math.round((reviewedToday / roundSize) * 100)),
+      done: reviewedToday >= roundSize,
     };
 
     return {
@@ -218,12 +219,16 @@ export default function QuizSelector() {
     // Undo completions an older version saved when only the filtered sentences ran out.
     PROGRESS_ACTIVITY_IDS.forEach((id) => {
       const completedAt = readQuizCompletion(id);
-      if (completedAt && isCompletionUnearned(progressItemsFor(id), readActivityHistory(id), completedAt)) clearQuizCompletion(id);
+      if (!completedAt) return;
+      const items = progressItemsFor(id);
+      if (isCompletionUnearned(items, readActivityHistory(id), completedAt, readCompletionBank(id) ?? undefined)) clearQuizCompletion(id);
+      // A completion saved before the ids were recorded keeps today's sentences as its set (decision 0020).
+      else if (!readCompletionBank(id)) recordCompletionBank(id, items.map((item) => item.id));
     });
     PROGRESS_ACTIVITY_IDS.forEach((id) => {
       const progress = progressById[id];
       if (progress.completed > 0 && progress.due === 0 && progress.percent === 100 && !readQuizCompletion(id)) {
-        markQuizCompleted(id, progress.lastActivity ? new Date(progress.lastActivity) : new Date());
+        markQuizCompleted(id, progress.lastActivity ? new Date(progress.lastActivity) : new Date(), progressItemsFor(id).map((item) => item.id));
         moveFinishedToShelf(id);
       }
     });
@@ -422,9 +427,9 @@ export default function QuizSelector() {
             </div>
             <span className="board-icon board-icon-pinned"><BoardIcon id={featuredItem.id} /></span>
             <div className="board-tile-pinned-actions">
-              <a className="board-tile-pinned-cta" href={featuredItem.href}>{featuredItem.completed > 0 ? "Continue practice" : "Start practice"}</a>
+              <a className="primary board-tile-pinned-cta" href={featuredItem.href}>{featuredItem.completed > 0 ? "Continue practice" : "Start practice"}</a>
               {restItems.length > 0 && (
-                <button type="button" className="board-tile-pinned-alt" onClick={scrollToAllTopics}>Pick another topic</button>
+                <button type="button" className="secondary board-tile-pinned-alt" onClick={scrollToAllTopics}>Pick another topic</button>
               )}
             </div>
           </div>
@@ -496,7 +501,7 @@ export default function QuizSelector() {
                     </span>
                     <button
                       type="button"
-                      className="board-tile-pinned-alt"
+                      className="secondary board-tile-pinned-alt"
                       onClick={() => { addToBoard([entry.id]); setBoardVersion((version) => version + 1); }}
                     >
                       Add to board

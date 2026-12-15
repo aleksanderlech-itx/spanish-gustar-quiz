@@ -355,3 +355,80 @@ test("a locked day whose activities are all unknown stays complete", () => {
   assert.equal(summary.streak, 1);
   assert.equal(summary.week[0].status, "done");
 });
+
+// --- A missed weekend doesn't break the streak (decision 0019) ---
+// Thu 8 Oct, Fri 9, Sat 10, Sun 11, Mon 12, Tue 13 (2026).
+
+const THURSDAY = at("2026-10-08T20:00:00");
+const FRIDAY = at("2026-10-09T20:00:00");
+const SATURDAY = at("2026-10-10T11:00:00");
+const SUNDAY = at("2026-10-11T11:00:00");
+const MONDAY = at("2026-10-12T19:00:00");
+const TUESDAY = at("2026-10-13T08:00:00");
+
+test("a skipped weekend keeps the streak, and Monday adds one", () => {
+  freshStart(5, FRIDAY);
+  assert.equal(readStreakSummary(SATURDAY).streak, 5);
+  assert.equal(readStreakSummary(SUNDAY).streak, 5);
+  assert.equal(readStreakSummary(at("2026-10-12T23:59:00")).streak, 5); // Monday not done yet
+  recordActivityToday(requiredOn(SATURDAY)[0], SATURDAY); // a partial weekend day doesn't hurt either
+  completeDay(MONDAY);
+  assert.equal(readStreakSummary(MONDAY).streak, 6);
+});
+
+test("one weekend day done adds one, and the other can be skipped", () => {
+  freshStart(5, FRIDAY);
+  completeDay(SATURDAY);
+  assert.equal(readStreakSummary(SATURDAY).streak, 6);
+  assert.equal(readStreakSummary(at("2026-10-12T08:00:00")).streak, 6); // Sunday skipped
+  completeDay(MONDAY);
+  assert.equal(readStreakSummary(MONDAY).streak, 7);
+
+  freshStart(5, FRIDAY);
+  completeDay(SUNDAY); // Saturday skipped, Sunday done
+  assert.equal(readStreakSummary(SUNDAY).streak, 6);
+  completeDay(MONDAY);
+  assert.equal(readStreakSummary(MONDAY).streak, 7);
+});
+
+test("both weekend days done add one each", () => {
+  freshStart(5, FRIDAY);
+  completeDay(SATURDAY);
+  completeDay(SUNDAY);
+  assert.equal(readStreakSummary(SUNDAY).streak, 7);
+  completeDay(MONDAY);
+  assert.equal(readStreakSummary(MONDAY).streak, 8);
+});
+
+test("a missed Friday still ends the streak, weekend or not", () => {
+  freshStart(5, THURSDAY);
+  assert.equal(readStreakSummary(at("2026-10-09T23:59:00")).streak, 5); // Friday not done yet
+  assert.equal(readStreakSummary(SATURDAY).streak, 0);
+  completeDay(SATURDAY);
+  assert.equal(readStreakSummary(SATURDAY).streak, 1);
+});
+
+test("a missed Monday after a skipped weekend ends the streak", () => {
+  freshStart(5, FRIDAY);
+  assert.equal(readStreakSummary(TUESDAY).streak, 0);
+  completeDay(TUESDAY);
+  assert.equal(readStreakSummary(TUESDAY).streak, 1);
+});
+
+/** A ledger with every listed day complete. */
+const ledgerOf = (days) => Object.fromEntries(days.map((day) => [day, requiredOn(at(`${day}T12:00:00`))]));
+
+test("re-seeding from the ledger skips weekend days not done but stops at a missed weekday", () => {
+  store.clear();
+  everythingOnBoard();
+  // Mon 28 Sep missed; Tue 29 Sep to Fri 2 Oct done; weekend skipped; Mon 5 to Fri 9 done; weekend skipped.
+  store.set(LEDGER_KEY, JSON.stringify(ledgerOf([
+    "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02",
+    "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09",
+  ])));
+  const monday = at("2026-10-12T08:00:00"); // today not done yet
+  assert.equal(readStreakSummary(monday).streak, 9);
+  assert.deepEqual(JSON.parse(store.get(STREAK_COUNTER_KEY)), { count: 9, lastCompletedDay: "2026-10-09" });
+  completeDay(MONDAY);
+  assert.equal(readStreakSummary(MONDAY).streak, 10);
+});

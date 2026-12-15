@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { readStreakSummary } from "./streak";
 import { isTestMode } from "./storage";
-import { readNotebookGroups, type NotebookGroup } from "./notebook";
+import { readNotebookGroups, ruleLabel, type NotebookGroup } from "./notebook";
 import { mistakesPath, mistakesTitle } from "./notebook-retry";
 import { QUIZ_CONFIG, QUIZ_IDS, type QuizId } from "./quiz-config";
 import type { QuizResult } from "./quiz-logic";
@@ -292,7 +292,7 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
                   ))}
                 </ul>
               ) : <p>Every activity is on your board.</p>}
-              <a className="drawer-action-button" href="/activities" onClick={onClose}>Edit your activities</a>
+              <a className="secondary drawer-action-button" href="/activities" onClick={onClose}>Edit your activities</a>
             </div>
           )}
 
@@ -357,11 +357,11 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
                     <div className="drawer-mistake-group" key={group.quizId}>
                       <div className="drawer-mistake-group-head">
                         <span>{mistakesTitle(group.quizId)} ({group.entries.length})</span>
-                        <a className="drawer-mistake-retry" href={mistakesPath(group.quizId)} onClick={onClose}>Retry</a>
+                        <a className="secondary drawer-mistake-retry" href={mistakesPath(group.quizId)} onClick={onClose}>Retry</a>
                       </div>
                       <div className="mistakes-chip-row">
                         {group.rules.map((rule) => (
-                          <a className="mistakes-chip" key={rule} href={mistakesPath(group.quizId, rule)} onClick={onClose}>{rule}</a>
+                          <a className="mistakes-chip" key={rule} href={mistakesPath(group.quizId, rule)} onClick={onClose}>{ruleLabel(group.quizId, rule)}</a>
                         ))}
                       </div>
                     </div>
@@ -378,8 +378,8 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
           </button>
           {expanded === "backup" && (
             <div className="drawer-row-panel drawer-row-panel-actions">
-              <button type="button" className="drawer-action-button" onClick={exportAllProgress}>Download backup</button>
-              <button type="button" className="drawer-action-button" onClick={() => importRef.current?.click()}>Import backup</button>
+              <button type="button" className="secondary drawer-action-button" onClick={exportAllProgress}>Download backup</button>
+              <button type="button" className="secondary drawer-action-button" onClick={() => importRef.current?.click()}>Import backup</button>
               <input
                 ref={importRef}
                 className="sr-only"
@@ -402,7 +402,7 @@ export default function Drawer({ open, onClose, returnFocusRef }: { open: boolea
           </button>
           {expanded === "settings" && (
             <div className="drawer-row-panel drawer-row-panel-actions">
-              <button type="button" className="drawer-action-button drawer-danger" onClick={resetAllProgress}>Reset all progress</button>
+              <button type="button" className="secondary drawer-action-button drawer-danger" onClick={resetAllProgress}>Reset all progress</button>
             </div>
           )}
 

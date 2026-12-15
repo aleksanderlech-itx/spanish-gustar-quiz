@@ -31,6 +31,8 @@ const { markQuizCompleted, readQuizCompletion } = await import("../app/quiz-comp
 const { readTopicSettings, writeTopicSettings } = await import("../app/topic-settings.ts");
 const { updateStoredProgress } = await import("../app/stored-progress.ts");
 const board = await import("../app/board-state.ts");
+const { ACTIVITY_REGISTRY } = await import("../app/activity-registry.ts");
+const { BACKUP_KEYS } = await import("../app/stored-data.ts");
 
 const { TEST_KEY_PREFIX, TEST_MODE_FLAG_KEY } = storage;
 
@@ -41,7 +43,7 @@ const snapshot = (store, wantTest) =>
 const runSession = () => {
   updateStoredProgress("gustar-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-10-16T08:00:00.000Z", score: 4, percent: 80, questionIds: [1, 2, 3, 4, 5], answers: [], missedIds: [5], mode: "regular" }]);
   recordActivityToday("gustar", new Date("2026-10-16T08:00:00"));
-  recordMistakes("ser-estar", [{ question: { id: 2001, infinitive: "ser / estar", tense: "present" }, answer: "está" }]);
+  recordMistakes("ser-estar", [{ question: { id: 2001, group: "ser / estar", tense: "present" }, answer: "está" }]);
   markQuizCompleted("gustar", new Date("2026-10-16T08:00:00"));
   writeTopicSettings("gustar", { roundLength: 10, mode: "choose" });
 };
@@ -50,6 +52,7 @@ const REAL_SEED = {
   "gustar-quiz-progress-v1": JSON.stringify([{ date: "2026-10-01T08:00:00.000Z", score: 5, percent: 100, questionIds: [9], answers: [], missedIds: [], mode: "regular" }]),
   "spanish-quiz-notebook-v1": JSON.stringify({ Imperfect: { rule: "Imperfect", count: 2, lastMissedAt: "2026-10-02T08:00:00.000Z" } }),
   "spanish-flashcards-leitner-v2": JSON.stringify({ ser: { box: 2, attempts: 1, correct: 1, updatedAt: "2026-10-03T08:00:00.000Z", nextReviewAt: "2026-10-04T08:00:00.000Z" } }),
+  "spanish-flashcards-round-size-v1": "10",
   "spanish-quiz-theme": "dark",
 };
 
@@ -77,7 +80,7 @@ test("a present perfect test session leaves every real key unchanged and writes 
   const before = snapshot(localStorage, false);
   updateStoredProgress("present-perfect-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-11-01T08:00:00.000Z", score: 5, percent: 100, questionIds: [8066, 8111, 8131, 8036, 8001], answers: [], missedIds: [], mode: "regular" }]);
   recordActivityToday("present-perfect", new Date("2026-11-01T08:00:00"));
-  recordMistakes("present-perfect", [{ question: { id: 8111, infinitive: "haber not tener", tense: "present" }, answer: "tengo dormido" }]);
+  recordMistakes("present-perfect", [{ question: { id: 8111, group: "haber not tener", tense: "present" }, answer: "tengo dormido" }]);
   markQuizCompleted("present-perfect", new Date("2026-11-01T08:00:00"));
   writeTopicSettings("present-perfect", { roundLength: 5, mode: "choose" });
   assert.deepEqual(snapshot(localStorage, false), before);
@@ -93,11 +96,38 @@ test("a present continuous test session leaves every real key unchanged and writ
   const before = snapshot(localStorage, false);
   updateStoredProgress("present-continuous-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-11-07T08:00:00.000Z", score: 5, percent: 100, questionIds: [9031, 9061, 9091, 9121, 9001], answers: [], missedIds: [], mode: "regular" }]);
   recordActivityToday("present-continuous", new Date("2026-11-07T08:00:00"));
-  recordMistakes("present-continuous", [{ question: { id: 9061, infinitive: "irregular gerund", tense: "present" }, answer: "estoy leiendo" }]);
+  recordMistakes("present-continuous", [{ question: { id: 9061, group: "irregular gerund", tense: "present" }, answer: "estoy leiendo" }]);
   markQuizCompleted("present-continuous", new Date("2026-11-07T08:00:00"));
   writeTopicSettings("present-continuous", { roundLength: 5, mode: "choose" });
   assert.deepEqual(snapshot(localStorage, false), before);
   assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}present-continuous-quiz-progress-v1`], "the round was saved in the test namespace");
+});
+
+test("a conditionals test session leaves every real key unchanged and writes only test keys", () => {
+  const realSeed = {
+    ...REAL_SEED,
+    "conditionals-quiz-progress-v1": JSON.stringify([{ date: "2026-11-27T08:00:00.000Z", score: 4, percent: 80, questionIds: [11001, 11026, 11056, 11076, 11101], answers: [], missedIds: [11076], mode: "regular" }]),
+  };
+  const { localStorage } = install({ search: "?test=1", local: realSeed });
+  const before = snapshot(localStorage, false);
+  assert.equal(readTopicSettings("conditionals").mode, "choose", "test mode starts in choice mode");
+  updateStoredProgress("conditionals-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-11-28T08:00:00.000Z", score: 5, percent: 100, questionIds: [11002, 11027, 11057, 11077, 11131], answers: [], missedIds: [], mode: "regular" }]);
+  recordActivityToday("conditionals", new Date("2026-11-28T08:00:00"));
+  recordMistakes("conditionals", [{ question: { id: 11026, group: "imperfect-subjunctive" }, answer: "tendría" }]);
+  markQuizCompleted("conditionals", new Date("2026-11-28T08:00:00"));
+  writeTopicSettings("conditionals", { roundLength: 5, mode: "choose" });
+  assert.deepEqual(snapshot(localStorage, false), before);
+  assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}conditionals-quiz-progress-v1`], "the round was saved in the test namespace");
+});
+
+test("conditionals choice mode offers the answer the test hint highlights, plus one different wrong option", async () => {
+  const { QUIZ_CONFIG } = await import("../app/quiz-config.ts");
+  // Choice mode offers the answer plus the sentence's distractors (app/answer-choices.ts), and
+  // round-question.tsx highlights the option equal to question.answer only in test mode.
+  for (const question of QUIZ_CONFIG.conditionals.questions) {
+    assert.equal(question.distractors.length, 1, `#${question.id}: two options`);
+    assert.notEqual(question.distractors[0], question.answer, `#${question.id}: the highlighted answer is offered once`);
+  }
 });
 
 test("a Board test session (starter Board, Selection, Finished, Suggestion, Shelf add) leaves every real key unchanged", () => {
@@ -187,12 +217,12 @@ test("a new tab without the parameter is normal mode and reads real data; the pa
   // New tab: no parameter, empty sessionStorage.
   install({ search: "", local: withTest });
   assert.equal(storage.isTestMode(), false);
-  assert.equal(readNotebookEntries()[0].rule, "Imperfect");
+  assert.equal(readNotebookEntries()[0].rule, "imperfect");
 
   // Back with the parameter: same test session.
   install({ search: "?test=1", local: withTest });
   assert.equal(storage.isTestMode(), true);
-  assert.equal(readNotebookEntries()[0].rule, "Ser vs estar");
+  assert.equal(readNotebookEntries()[0].rule, "ser-estar");
 });
 
 test("within one tab, test mode survives navigation that drops the parameter", () => {
@@ -272,4 +302,28 @@ test("analytics scripts are not loaded in test sessions", () => {
   assert.match(scripts, /if \(!enabled\) return null;/);
   const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
   assert.match(layout, /\{isProduction && <AnalyticsScripts /);
+});
+
+// Rounds of every activity except Flashcards are stored in the quiz history shape.
+const ROUND_ACTIVITIES = ACTIVITY_REGISTRY.filter((entry) => entry.activityType !== "flashcards");
+
+test("every activity with rounds keeps its test progress apart from its real progress", () => {
+  assert.ok(ROUND_ACTIVITIES.length > 0);
+  ROUND_ACTIVITIES.forEach(({ id, storageKey: key }) => {
+    const real = JSON.stringify([{ date: "2026-10-01T08:00:00.000Z", score: 5, percent: 100, questionIds: [1], answers: [], missedIds: [], mode: "regular" }]);
+    const { localStorage } = install({ search: "?test=1", local: { [key]: real } });
+    updateStoredProgress(key, () => [], (current) => [...current, { date: "2026-10-16T08:00:00.000Z", score: 4, percent: 80, questionIds: [2], answers: [], missedIds: [2], mode: "regular" }]);
+    assert.equal(localStorage.getItem(key), real, `${id}: real key unchanged`);
+    assert.ok(localStorage.getItem(TEST_KEY_PREFIX + key), `${id}: test key written`);
+    storage.clearTestData();
+    assert.equal(localStorage.getItem(TEST_KEY_PREFIX + key), null, `${id}: reset clears test key`);
+    assert.equal(localStorage.getItem(key), real, `${id}: reset keeps real key`);
+  });
+});
+
+test("backup and reset cover the progress key of every registered activity", () => {
+  const backupKeys = new Set(BACKUP_KEYS.map((spec) => spec.key));
+  ACTIVITY_REGISTRY.forEach(({ id, storageKey }) => {
+    assert.ok(backupKeys.has(storageKey), `${id}: ${storageKey} is in BACKUP_KEYS`);
+  });
 });
