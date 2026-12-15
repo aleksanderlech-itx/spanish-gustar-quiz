@@ -102,6 +102,16 @@ content. Each links to the record that explains it.
 23. The streak skips a Saturday or Sunday not done; a missed weekday ends it.
     A streak rule change never recalculates the stored count. See
     [0019](0019-missed-weekend-keeps-streak.md).
+24. Tutorial video captions come only from `app/tutorials.ts`; a step change
+    re-renders and commits `public/tutorials/` in the same PR. See
+    [0021](0021-tutorial-and-launch-videos.md).
+25. Every new activity gets a 35-second launch lesson as a Reel and a feed
+    post. Its PR adds the lesson slides and its entries in
+    `tutorial-videos/SOCIAL-POSTS.md`. See
+    [0021](0021-tutorial-and-launch-videos.md).
+26. A launch post goes out only once its activity is live in production. A
+    late release moves its posts by the same days; an early release keeps
+    the planned dates. See [0021](0021-tutorial-and-launch-videos.md).
 
 ## Index
 
@@ -127,3 +137,4 @@ content. Each links to the record that explains it.
 | [0018](0018-one-stylesheet-per-thing-styled.md) | One stylesheet per thing styled, spacing on a 4px scale, two button variants | Accepted | 2026-12-09 |
 | [0019](0019-missed-weekend-keeps-streak.md) | A missed weekend does not break the streak | Accepted | 2026-12-09 |
 | [0020](0020-finished-means-the-sentences-it-had.md) | Finished means every sentence the quiz had when it was finished | Accepted | 2026-12-14 |
+| [0021](0021-tutorial-and-launch-videos.md) | Tutorial videos and activity launch posts | Accepted | 2026-11-23 |
