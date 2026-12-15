@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
-import { normalizeAnswer, sentenceParts } from "./quiz-logic";
+import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
 import { readTopicSettings, type AnswerMode } from "./topic-settings";
 import { answerChoicesFor } from "./answer-choices";
-import { dismissEntry, readNotebookEntries, recordRetry, type NotebookEntry } from "./notebook";
-import { buildRetrySession, mistakesTitle, retryExplanation, type RetryItem } from "./notebook-retry";
+import { dismissEntry, readNotebookEntries, recordRetry, ruleLabel, type NotebookEntry } from "./notebook";
+import { buildRetrySession, mistakesTitle, retryExplanation, ruleKeyFromParam, type RetryItem } from "./notebook-retry";
 import RoundQuestion from "./round-question";
 import SiteHeader from "./site-header";
 
@@ -27,13 +27,15 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
 
   const [hydrated, setHydrated] = useState(false);
   const [entries, setEntries] = useState<NotebookEntry[]>([]);
-  const [rule, setRule] = useState<string | null>(initialRule);
+  const [rule, setRule] = useState<string | null>(() => ruleKeyFromParam(quizId, initialRule));
   const [roundLength, setRoundLength] = useState(5);
   const [phase, setPhase] = useState<Phase>("overview");
   const [items, setItems] = useState<RetryItem[]>([]);
   const [choiceSets, setChoiceSets] = useState<Record<number, string[]>>({});
   const [mode, setMode] = useState<AnswerMode>("type");
   const [index, setIndex] = useState(0);
+  /** An earlier question shown for review (#104), or null while the current one is shown. */
+  const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Array<string | null>>([]);
   const [submitted, setSubmitted] = useState<boolean[]>([]);
 
@@ -61,10 +63,11 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
     if (!session.length) return;
     setMode(settings.mode);
     setItems(session);
-    setChoiceSets(Object.fromEntries(session.map((item) => [item.question.id, answerChoicesFor(item.question, quizId)])));
+    setChoiceSets(Object.fromEntries(session.map((item) => [item.question.id, answerChoicesFor(item.question)])));
     setAnswers(Array(session.length).fill(null));
     setSubmitted(Array(session.length).fill(false));
     setIndex(0);
+    setReviewIndex(null);
     setPhase("round");
   };
 
@@ -77,12 +80,14 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
     const { question, entryId } = items[index];
     const isSubmitted = submitted[index];
     const isLast = index === items.length - 1;
+    const shown = reviewIndex ?? index;
+    const shownQuestion = items[shown].question;
 
     const commit = (answer: string) => {
       if (isSubmitted) return;
       setAnswers((current) => current.map((value, i) => (i === index ? answer : value)));
       setSubmitted((current) => current.map((value, i) => (i === index ? true : value)));
-      recordRetry(entryId, normalizeAnswer(answer) === normalizeAnswer(question.answer));
+      recordRetry(entryId, isAnswerCorrect(answer, question));
     };
 
     const goNext = () => {
@@ -103,24 +108,26 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
       <RoundQuestion
         quizId={quizId}
         standalone
-        question={question}
-        index={index}
+        question={shownQuestion}
+        index={shown}
+        currentIndex={index}
         stepKeys={items.map((item) => item.question.id)}
         mode={mode}
-        choices={choiceSets[question.id] ?? answerChoicesFor(question, quizId)}
-        picked={answers[index]}
-        isSubmitted={isSubmitted}
+        choices={choiceSets[shownQuestion.id] ?? answerChoicesFor(shownQuestion)}
+        picked={answers[shown]}
+        isSubmitted={submitted[shown]}
         backHref={quizPath(quizId)}
         backLabel="Back to topic"
         eyebrow={title}
         onCommit={commit}
         onNext={goNext}
         onSkip={skip}
+        onReview={(i) => setReviewIndex(i < index ? i : null)}
         feedback={(isCorrect) => {
           if (isCorrect) {
             return <p className="round-explain-body">Counted on this mistake. It stays in your notebook until you dismiss it.</p>;
           }
-          const explanation = retryExplanation(quizId, question, answers[index] ?? "");
+          const explanation = retryExplanation(quizId, shownQuestion, answers[shown] ?? "");
           return (
             <>
               {explanation.given && <p className="round-explain-body">{explanation.given}</p>}
@@ -135,7 +142,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
 
   if (phase === "done") {
     const answered = items.filter((_, i) => answers[i] !== null).length;
-    const correct = items.filter((item, i) => answers[i] !== null && normalizeAnswer(answers[i] as string) === normalizeAnswer(item.question.answer)).length;
+    const correct = items.filter((item, i) => answers[i] !== null && isAnswerCorrect(answers[i] as string, item.question)).length;
     return (
       <main className="app-shell mistakes-shell">
         <SiteHeader />
@@ -177,9 +184,9 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
           {rules.length > 1 && (
             <div className="mistakes-chip-row" role="group" aria-label="Subtopic">
               <button type="button" className="mistakes-chip" aria-pressed={!activeRule} onClick={() => setRule(null)}>All ({entries.length})</button>
-              {rules.map((label) => (
-                <button type="button" key={label} className="mistakes-chip" aria-pressed={activeRule === label} onClick={() => setRule(label)}>
-                  {label} ({entries.filter((entry) => entry.rule === label).length})
+              {rules.map((key) => (
+                <button type="button" key={key} className="mistakes-chip" aria-pressed={activeRule === key} onClick={() => setRule(key)}>
+                  {ruleLabel(quizId, key)} ({entries.filter((entry) => entry.rule === key).length})
                 </button>
               ))}
             </div>
@@ -192,7 +199,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
               return (
                 <li key={entry.id} className="mistakes-entry">
                   <div className="mistakes-entry-body">
-                    <p className="mistakes-entry-rule">{entry.rule}</p>
+                    <p className="mistakes-entry-rule">{ruleLabel(quizId, entry.rule)}</p>
                     {sentence ? (
                       <p className="mistakes-entry-sentence" lang="es">{sentence.before}<strong>{sentence.answer}</strong>{sentence.after}</p>
                     ) : (
@@ -203,7 +210,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
                       Missed {times(entry.missCount)} · Retried {times(entry.retryCount)}{entry.retryCount ? `, ${entry.retryCorrectCount} correct` : ""}
                     </p>
                   </div>
-                  <button type="button" className="mistakes-dismiss" onClick={() => dismiss(entry.id)} aria-label={`Dismiss ${entry.rule}${sentence ? `: ${question?.before} ${question?.answer} ${question?.after}` : ""}`}>
+                  <button type="button" className="secondary mistakes-dismiss" onClick={() => dismiss(entry.id)} aria-label={`Dismiss ${ruleLabel(quizId, entry.rule)}${sentence ? `: ${question?.before} ${question?.answer} ${question?.after}` : ""}`}>
                     Dismiss
                   </button>
                 </li>

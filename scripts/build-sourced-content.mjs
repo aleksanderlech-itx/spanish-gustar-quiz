@@ -16,6 +16,7 @@ import { CURATED_SABER_CONOCER_PAIRS } from "./curated-saber-conocer-all.mjs";
 import { ORIGINAL_REFLEXIVE_VERB_PAIRS } from "./original-reflexive-verbs-pairs.mjs";
 import { ORIGINAL_PRESENT_PERFECT_PAIRS } from "./original-present-perfect-pairs.mjs";
 import { ORIGINAL_PRESENT_CONTINUOUS_PAIRS } from "./original-present-continuous-pairs.mjs";
+import { ORIGINAL_CONDITIONALS_PAIRS } from "./original-conditionals-pairs.mjs";
 import { PINNED_CORPUS_PAIRS } from "./pinned-corpus-pairs.mjs";
 import { RESTORED_GUSTAR_PAIRS } from "./restored-gustar-pairs.mjs";
 import { RESTORED_SER_ESTAR_PAIRS } from "./restored-ser-estar-pairs.mjs";
@@ -24,16 +25,60 @@ import { RESTORED_OBJECT_PRONOUN_PAIRS } from "./restored-object-pronouns-pairs.
 import { RESTORED_SABER_CONOCER_PAIRS } from "./restored-saber-conocer-pairs.mjs";
 import { RESTORED_FLASHCARD_PAIRS } from "./restored-flashcard-pairs.mjs";
 
-const corpusPath = process.argv[2];
-if (!corpusPath) {
-  throw new Error("Usage: node --experimental-strip-types scripts/build-sourced-content.mjs <spa.txt>");
+// Usage:
+//   node --experimental-strip-types scripts/build-sourced-content.mjs [spa.txt] [--check]
+//
+// Without spa.txt the generator needs no outside file: every corpus pair already in use is
+// pinned in scripts/pinned-corpus-pairs.mjs and its text is recorded in
+// docs/content-attribution.csv, which is read back here. The corpus file is needed only to
+// pick a NEW corpus sentence for an item that has no override and no recorded pin.
+//
+// --check writes nothing and fails when the generated files differ from the committed ones.
+const args = process.argv.slice(2);
+const checkOnly = args.includes("--check");
+const corpusPath = args.find((arg) => !arg.startsWith("--"));
+const ATTRIBUTION_CSV = "docs/content-attribution.csv";
+
+const corpusText = corpusPath ? await readFile(resolve(corpusPath), "utf8") : "";
+if (corpusPath) {
+  // Picks made so far came from this snapshot (spa-eng.zip of 2026-02-13). Another snapshot
+  // is fine for new picks, because each pick is pinned and recorded once it is made.
+  const corpusHash = createHash("sha256").update(corpusText).digest("hex");
+  const originalCorpusHash = "eb9502b1ce4c6f2342795343c1f119f167f48c58af3e45d98a6ae0f16f0984f1";
+  if (corpusHash !== originalCorpusHash) {
+    console.warn(`Note: this corpus is not the 2026-02-13 snapshot (SHA-256 ${corpusHash}). Pin every new pick.`);
+  }
 }
 
-const corpusText = await readFile(resolve(corpusPath), "utf8");
-const corpusHash = createHash("sha256").update(corpusText).digest("hex");
-const expectedCorpusHash = "eb9502b1ce4c6f2342795343c1f119f167f48c58af3e45d98a6ae0f16f0984f1";
-if (corpusHash !== expectedCorpusHash) {
-  throw new Error(`Unexpected corpus SHA-256: ${corpusHash}`);
+const parseCsv = (text) => {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (quoted) {
+      if (char === '"' && text[index + 1] === '"') { field += '"'; index += 1; }
+      else if (char === '"') quoted = false;
+      else field += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ",") { row.push(field); field = ""; }
+    else if (char === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else field += char;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows;
+};
+
+// Corpus pairs already chosen, as recorded by the last run: "<type>:<key>" -> row.
+const recordedCorpusPairs = new Map();
+try {
+  const [, ...rows] = parseCsv(await readFile(resolve(ATTRIBUTION_CSV), "utf8"));
+  for (const [type, key, spanish, english, license, attribution, modified] of rows) {
+    if (license === "CC BY 2.0 France" && modified === "false") recordedCorpusPairs.set(`${type}:${key}`, { english, spanish, attribution });
+  }
+} catch (error) {
+  if (!corpusPath) throw new Error(`${ATTRIBUTION_CSV} is missing and no corpus file was given: ${error.message}`);
 }
 
 const corpusRows = corpusText
@@ -111,8 +156,15 @@ const usedSpanish = new Set();
 // Reserve every pinned row up front so no unpinned item can take it first.
 const pinnedRows = new Map();
 for (const [pinKey, attribution] of Object.entries(PINNED_CORPUS_PAIRS)) {
-  const row = corpusRows.find((candidate) => candidate.attribution === attribution);
-  if (!row) throw new Error(`Pinned corpus pair for ${pinKey} is not in the corpus: ${attribution}`);
+  const recorded = recordedCorpusPairs.get(pinKey);
+  const row = recorded?.attribution === attribution
+    ? recorded
+    : corpusRows.find((candidate) => candidate.attribution === attribution);
+  if (!row) {
+    throw new Error(corpusPath
+      ? `Pinned corpus pair for ${pinKey} is not in the corpus: ${attribution}`
+      : `Pinned corpus pair for ${pinKey} is not recorded in ${ATTRIBUTION_CSV}. Pass the corpus file (docs/content-sources.md).`);
+  }
   pinnedRows.set(pinKey, row);
   usedSpanish.add(fold(row.spanish));
 }
@@ -132,6 +184,9 @@ const selectCorpusPair = (key, pinKey, phrase, alternate = "", requireLeadingTex
     if (!regex.test(pinned.spanish)) throw new Error(`Pinned corpus pair for ${key} does not contain ${phrase}`);
     return { ...pinned, license: "CC BY 2.0 France", modified: false };
   }
+  if (!corpusPath) {
+    throw new Error(`${key} has no override and no pinned corpus pair. Write an original pair for it, or pass the corpus file to pick one (docs/content-sources.md).`);
+  }
   const answerTokens = tokens(phrase);
   const alternateTokens = tokens(alternate);
   const alternateIsPartOfAnswer = alternateTokens.length > 0 && answerTokens.join(" ").includes(alternateTokens.join(" "));
@@ -146,6 +201,7 @@ const selectCorpusPair = (key, pinKey, phrase, alternate = "", requireLeadingTex
   });
   if (!selected) throw new Error(`No corpus pair for ${key}: ${phrase}`);
   usedSpanish.add(fold(selected.spanish));
+  console.warn(`New corpus pick. Add to scripts/pinned-corpus-pairs.mjs:\n  ${JSON.stringify(pinKey)}: ${JSON.stringify(selected.attribution)},`);
   return { ...selected, license: "CC BY 2.0 France", modified: false };
 };
 
@@ -169,6 +225,8 @@ const RESTORED_PAIRS = {
   "present-perfect": ORIGINAL_PRESENT_PERFECT_PAIRS,
   // Written for this bank from the start (#70), so every pair is original content.
   "present-continuous": ORIGINAL_PRESENT_CONTINUOUS_PAIRS,
+  // Written for this bank from the start (off-roadmap, approved 2026-11-28), so every pair is original content.
+  conditionals: ORIGINAL_CONDITIONALS_PAIRS,
 };
 
 // Hand-curated pairs per bank. A bank without curated pairs is simply absent.
@@ -197,7 +255,7 @@ for (const [group, questions] of groups) {
     }
     const pair = override
       ? curatedPair(override)
-      : selectCorpusPair(`${group} #${question.id}`, `quiz-${group}:${question.id}`, question.answer, question.objectPronoun, group === "object-pronouns");
+      : selectCorpusPair(`${group} #${question.id}`, `quiz-${group}:${question.id}`, question.answer, question.objectPronoun ?? question.distractors[0], group === "object-pronouns");
     if (!exactPhraseRegex(question.answer).test(pair.spanish)) {
       throw new Error(`${group} #${question.id} does not contain answer ${question.answer}`);
     }
@@ -212,8 +270,16 @@ for (const [group, questions] of groups) {
 // Sentence Builder Items keep their pair in app/sentence-builder-data.ts (decision 0013). Each must be an
 // unchanged, allowed corpus row with the same attribution; it is then listed in the manifest.
 for (const item of SENTENCE_BUILDER_ITEMS) {
-  const row = corpusRows.find((candidate) => candidate.spanish === item.spanish && candidate.english === item.english);
-  if (!row) throw new Error(`sentence-builder #${item.id} is not an allowed corpus row: ${item.spanish}`);
+  // Without the corpus file, the row recorded by the last run stands in for it (#155).
+  const recorded = recordedCorpusPairs.get(`sentence-builder:${item.id}`);
+  const row = corpusPath
+    ? corpusRows.find((candidate) => candidate.spanish === item.spanish && candidate.english === item.english)
+    : recorded?.spanish === item.spanish && recorded?.english === item.english ? recorded : undefined;
+  if (!row) {
+    throw new Error(corpusPath
+      ? `sentence-builder #${item.id} is not an allowed corpus row: ${item.spanish}`
+      : `sentence-builder #${item.id} is not recorded in ${ATTRIBUTION_CSV}. Pass the corpus file (docs/content-sources.md).`);
+  }
   if (row.attribution !== item.attribution) throw new Error(`sentence-builder #${item.id} attribution differs from the corpus`);
   provenance.push({ type: "sentence-builder", key: item.id, spanish: row.spanish, english: row.english, attribution: row.attribution, license: "CC BY 2.0 France", modified: false });
 }
@@ -235,7 +301,7 @@ for (const card of FLASHCARD_VERBS) {
 const quizTs = `// Generated by scripts/build-sourced-content.mjs. Do not edit by hand.\n` +
 `// Source and licensing details: docs/content-sources.md and docs/content-attribution.csv.\n\n` +
 `type SourcedPair = { spanish: string; english: string };\n` +
-`type SourceableQuestion = { id: number; answer: string; before: string; after: string; explanation: string; translations: { en: string; pl: string } };\n\n` +
+`type SourceableQuestion = { id: number; answer: string; before: string; after: string; explanation: string; translation: string };\n\n` +
 `export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = ${JSON.stringify(quizPairs, null, 2)};\n\n` +
 `// An item's seed explanation describes the seed sentence, so it is kept only when\n` +
 `// that sentence is the one shown. Otherwise the item's entry in\n` +
@@ -249,7 +315,7 @@ const quizTs = `// Generated by scripts/build-sourced-content.mjs. Do not edit b
 `  // The item's own sentence: keep its blank position and explanation. Searching\n` +
 `  // for the answer would match an earlier, unrelated "La" in "¿La sopa? ... la come".\n` +
 `  if (sentenceKey(\`\${question.before} \${question.answer} \${question.after}\`) === sentenceKey(pair.spanish)) {\n` +
-`    return { ...question, before: question.before.trimEnd(), after: question.after.trimStart(), translations: { ...question.translations, en: pair.english } };\n` +
+`    return { ...question, before: question.before.trimEnd(), after: question.after.trimStart(), translation: pair.english };\n` +
 `  }\n` +
 `  const escaped = question.answer.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&");\n` +
 `  const match = new RegExp(\`(?<!\\\\p{L})\${escaped}(?!\\\\p{L})\`, "iu").exec(pair.spanish);\n` +
@@ -259,7 +325,7 @@ const quizTs = `// Generated by scripts/build-sourced-content.mjs. Do not edit b
 `    before: pair.spanish.slice(0, match.index).trimEnd(),\n` +
 `    after: pair.spanish.slice(match.index + match[0].length).trimStart(),\n` +
 `    explanation: "",\n` +
-`    translations: { ...question.translations, en: pair.english },\n` +
+`    translation: pair.english,\n` +
 `  };\n` +
 `}\n`;
 
@@ -276,8 +342,23 @@ const csv = [
   ...provenance.map((item) => [item.type, item.key, item.spanish, item.english, item.license, item.attribution, item.modified]),
 ].map((row) => row.map(csvField).join(",")).join("\n") + "\n";
 
-await writeFile(resolve("app/sourced-quiz-content.ts"), quizTs);
-await writeFile(resolve("app/sourced-flashcard-content.ts"), flashcardTs);
-await writeFile(resolve("docs/content-attribution.csv"), csv);
-await writeFile(resolve("public/content-attribution.csv"), csv);
+const outputs = [
+  ["app/sourced-quiz-content.ts", quizTs],
+  ["app/sourced-flashcard-content.ts", flashcardTs],
+  [ATTRIBUTION_CSV, csv],
+  ["public/content-attribution.csv", csv],
+];
+if (checkOnly) {
+  const stale = [];
+  for (const [path, content] of outputs) {
+    if (await readFile(resolve(path), "utf8").catch(() => null) !== content) stale.push(path);
+  }
+  if (stale.length) {
+    console.error(`Generated files do not match their sources: ${stale.join(", ")}.\nRun: node --experimental-strip-types scripts/build-sourced-content.mjs`);
+    process.exit(1);
+  }
+  console.log(`Generated files match their sources (${Object.keys(quizPairs).length} quiz pairs, ${SENTENCE_BUILDER_ITEMS.length} Sentence Builder pairs and ${Object.keys(flashcardPairs).length} flashcard pairs).`);
+  process.exit(0);
+}
+for (const [path, content] of outputs) await writeFile(resolve(path), content);
 console.log(`Wrote ${Object.keys(quizPairs).length} quiz pairs, ${SENTENCE_BUILDER_ITEMS.length} Sentence Builder pairs and ${Object.keys(flashcardPairs).length} flashcard pairs.`);

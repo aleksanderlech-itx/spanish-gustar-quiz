@@ -11,7 +11,7 @@ import HelpButton from "./help-modal";
 import SupportPrompt from "./support-prompt";
 import AddToBoardOffer from "./add-to-board-offer";
 import { updateStoredProgress } from "./stored-progress";
-import { appStorage, isTestMode } from "./storage";
+import { appStorage, isTestMode, writeJson } from "./storage";
 
 type LeitnerBox = 1 | 2 | 3 | 4;
 type CardRecord = { box: LeitnerBox; attempts: number; correct: number; updatedAt: string; nextReviewAt: string };
@@ -23,7 +23,21 @@ export const FLASHCARDS_DESCRIPTION = "Practise 500 Spanish verbs with spaced-re
 const STORAGE_KEY = "spanish-flashcards-leitner-v2";
 const LEGACY_STORAGE_KEY = "spanish-flashcards-progress-v1";
 const DIFFICULTY_STORAGE_KEY = "spanish-flashcards-difficulty-v1";
+const ROUND_SIZE_STORAGE_KEY = "spanish-flashcards-round-size-v1";
+/** The default round size. The board's daily flashcard goal follows the chosen size. */
 export const ROUND_SIZE = 20;
+const ROUND_SIZE_OPTIONS = [5, 10, 20];
+
+export const readStoredRoundSize = (): number => {
+  if (typeof window === "undefined") return ROUND_SIZE;
+  let saved = 0;
+  try {
+    saved = Number(appStorage.getItem(ROUND_SIZE_STORAGE_KEY));
+  } catch {
+    // Storage blocked: use the default size.
+  }
+  return ROUND_SIZE_OPTIONS.includes(saved) ? saved : ROUND_SIZE;
+};
 
 type DifficultyFilter = FlashcardDifficulty | "all";
 const DIFFICULTY_OPTIONS: { value: DifficultyFilter; label: string }[] = [
@@ -35,7 +49,12 @@ const DIFFICULTY_OPTIONS: { value: DifficultyFilter; label: string }[] = [
 
 const readStoredDifficulty = (): DifficultyFilter => {
   if (typeof window === "undefined") return "all";
-  const saved = appStorage.getItem(DIFFICULTY_STORAGE_KEY);
+  let saved: string | null = null;
+  try {
+    saved = appStorage.getItem(DIFFICULTY_STORAGE_KEY);
+  } catch {
+    // Storage blocked: show every card.
+  }
   return saved === "easy" || saved === "medium" || saved === "hard" ? saved : "all";
 };
 
@@ -70,28 +89,32 @@ const readStoredProgress = (): LeitnerProgress => {
   try {
     const saved = appStorage.getItem(STORAGE_KEY);
     if (saved) {
-      const parsed = JSON.parse(saved) as LeitnerProgress;
+      const parsed = JSON.parse(saved) as unknown;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
       // Earlier versions used 5 Leitner boxes; clamp any box 5 records still in
       // storage down into the new 4-box range instead of losing that progress.
-      return Object.fromEntries(Object.entries(parsed).map(([spanish, record]) => [spanish, { ...record, box: clampBox(record.box) }]));
+      // A record that is not an object with a numeric box is dropped.
+      return Object.fromEntries(Object.entries(parsed as Record<string, LeitnerProgress[string]>)
+        .filter(([, record]) => record && typeof record === "object" && typeof record.box === "number" && typeof record.nextReviewAt === "string")
+        .map(([spanish, record]) => [spanish, { ...record, box: clampBox(record.box) }]));
     }
     const legacy = appStorage.getItem(LEGACY_STORAGE_KEY);
     if (!legacy) return {};
     const migrated = migrateLegacyProgress(JSON.parse(legacy) as LegacyProgress);
-    appStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    writeJson(STORAGE_KEY, migrated);
     return migrated;
   } catch {
     return {};
   }
 };
 
-const selectRound = (pool: FlashcardVerb[], source: LeitnerProgress, now = Date.now()) => {
+const selectRound = (pool: FlashcardVerb[], source: LeitnerProgress, size: number, now = Date.now()) => {
   const due = shuffle(pool.filter((card) => {
     const record = source[card.spanish];
     return record && Date.parse(record.nextReviewAt) <= now;
   })).sort((a, b) => (source[a.spanish]?.box ?? 1) - (source[b.spanish]?.box ?? 1));
   const unseen = shuffle(pool.filter((card) => !source[card.spanish]));
-  return [...due, ...unseen].slice(0, ROUND_SIZE);
+  return [...due, ...unseen].slice(0, size);
 };
 
 export default function Flashcards({ standalone = false }: { standalone?: boolean } = {}) {
@@ -101,7 +124,10 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [saveFailed, setSaveFailed] = useState(false);
   const [difficulty, setDifficulty] = useState<DifficultyFilter>("all");
+
+  const [roundSize, setRoundSize] = useState(ROUND_SIZE);
 
   const pool = useMemo(
     () => (difficulty === "all" ? FLASHCARD_VERBS : FLASHCARD_VERBS.filter((card) => card.difficulty === difficulty)),
@@ -119,18 +145,20 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
     const stored = readStoredProgress();
     const storedDifficulty = readStoredDifficulty();
     const storedPool = storedDifficulty === "all" ? FLASHCARD_VERBS : FLASHCARD_VERBS.filter((card) => card.difficulty === storedDifficulty);
+    const storedRoundSize = readStoredRoundSize();
     const now = Date.now();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgress(stored);
     setDifficulty(storedDifficulty);
-    setRound(selectRound(storedPool, stored, now));
+    setRoundSize(storedRoundSize);
+    setRound(selectRound(storedPool, stored, storedRoundSize, now));
     setCurrentTime(now);
     setReady(true);
   }, []);
 
-  const startRound = (source: LeitnerProgress, roundPool: FlashcardVerb[], now: number) => {
+  const startRound = (source: LeitnerProgress, roundPool: FlashcardVerb[], size: number, now: number) => {
     setCurrentTime(now);
-    setRound(selectRound(roundPool, source, now));
+    setRound(selectRound(roundPool, source, size, now));
     setIndex(0);
     setRevealed(false);
   };
@@ -138,10 +166,24 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
   const changeDifficulty = (next: DifficultyFilter) => {
     if (next === difficulty) return;
     setDifficulty(next);
-    appStorage.setItem(DIFFICULTY_STORAGE_KEY, next);
+    try {
+      appStorage.setItem(DIFFICULTY_STORAGE_KEY, next);
+    } catch {
+      // Storage blocked: the choice lasts until the page closes.
+    }
     const nextPool = next === "all" ? FLASHCARD_VERBS : FLASHCARD_VERBS.filter((card) => card.difficulty === next);
-    // eslint-disable-next-line react-hooks/purity -- only ever invoked from the filter buttons' onClick
-    startRound(progress, nextPool, Date.now());
+    startRound(progress, nextPool, roundSize, Date.now());
+  };
+
+  const changeRoundSize = (next: number) => {
+    if (next === roundSize) return;
+    setRoundSize(next);
+    try {
+      appStorage.setItem(ROUND_SIZE_STORAGE_KEY, String(next));
+    } catch {
+      // Storage blocked: the choice lasts until the page closes.
+    }
+    startRound(progress, pool, next, Date.now());
   };
 
   const totals = useMemo(() => {
@@ -161,7 +203,7 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
       const box = (remembered ? Math.min(MAX_BOX, (previous?.box ?? 1) + 1) : 1) as LeitnerBox;
       const updatedAt = new Date().toISOString();
       return { ...stored, [card.spanish]: { box, attempts: (previous?.attempts ?? 0) + 1, correct: (previous?.correct ?? 0) + (remembered ? 1 : 0), updatedAt, nextReviewAt: nextReviewDate(box) } };
-    });
+    }, () => setSaveFailed(true));
     setProgress(next);
     setCurrentTime(Date.now());
     recordActivityToday("flashcards");
@@ -200,23 +242,26 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
         <HelpButton topic="flashcards" />
       </header>
 
-      <div className="flashcard-difficulty-filter" role="group" aria-label="Filter by difficulty">
-        {DIFFICULTY_OPTIONS.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            className={`flashcard-difficulty-btn${difficulty === option.value ? " flashcard-difficulty-btn-active" : ""}`}
-            aria-pressed={difficulty === option.value}
-            onClick={() => changeDifficulty(option.value)}
-          >
-            {option.label}
-          </button>
-        ))}
+      <div className="flashcard-settings">
+        <label className="flashcard-setting">
+          <span>Difficulty</span>
+          <select value={difficulty} onChange={(event) => changeDifficulty(event.target.value as DifficultyFilter)}>
+            {DIFFICULTY_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+          </select>
+        </label>
+        <label className="flashcard-setting">
+          <span>Number of words</span>
+          <select value={roundSize} onChange={(event) => changeRoundSize(Number(event.target.value))}>
+            {ROUND_SIZE_OPTIONS.map((size) => <option key={size} value={size}>{size}</option>)}
+          </select>
+        </label>
       </div>
+
+      {saveFailed && <p className="flashcard-save-note" role="status">Progress could not be saved on this device.</p>}
 
       {finished ? (
         <>
-          <section className="completion-card flashcard-complete"><p className="eyebrow">Session complete</p><h2>{totals.studied} of 500 verbs entered into the system</h2><p>{totals.due ? `${totals.due} due card${totals.due === 1 ? " is" : "s are"} ready for another session.` : "You are caught up. Return when the next box becomes due."}</p>{totals.due > 0 && <button type="button" className="primary" onClick={() => startRound(progress, pool, Date.now())}>Review due cards</button>}</section>
+          <section className="completion-card flashcard-complete"><p className="eyebrow">Session complete</p><h2>{totals.studied} of 500 verbs entered into the system</h2><p>{totals.due ? `${totals.due} due card${totals.due === 1 ? " is" : "s are"} ready for another session.` : "You are caught up. Return when the next box becomes due."}</p>{totals.due > 0 && <button type="button" className="primary" onClick={() => startRound(progress, pool, roundSize, Date.now())}>Review due cards</button>}</section>
           <AddToBoardOffer activityId="flashcards" />
           <SupportPrompt />
         </>
@@ -255,9 +300,9 @@ export default function Flashcards({ standalone = false }: { standalone?: boolea
           </div>
 
           <footer className="flashcard-footer">
-            {!revealed && <button type="button" className="flashcard-reveal" onClick={reveal}>Reveal</button>}
-            <button type="button" className="flashcard-again" disabled={!revealed} onClick={() => recordAnswer(false)}><span aria-hidden="true">✖</span><span className="recall-label">Again</span></button>
-            <button type="button" className="flashcard-known" disabled={!revealed} onClick={() => recordAnswer(true)} data-test-hint={isTestMode() ? "" : undefined}><span aria-hidden="true">✔</span><span className="recall-label">Got it</span></button>
+            {!revealed && <button type="button" className="primary flashcard-reveal" onClick={reveal}>Reveal</button>}
+            <button type="button" className="secondary flashcard-again" disabled={!revealed} onClick={() => recordAnswer(false)}><span aria-hidden="true">✖</span><span className="recall-label">Again</span></button>
+            <button type="button" className="primary flashcard-known" disabled={!revealed} onClick={() => recordAnswer(true)} data-test-hint={isTestMode() ? "" : undefined}><span aria-hidden="true">✔</span><span className="recall-label">Got it</span></button>
           </footer>
         </section>
       )}

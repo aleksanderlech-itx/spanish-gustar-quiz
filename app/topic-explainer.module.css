@@ -1,7 +1,7 @@
 .wrap {
   width: min(100%, 640px);
   margin: 40px auto 0;
-  padding-top: 32px;
+  padding-top: var(--space-8);
   border-top: 1px solid var(--line);
   color: var(--ink);
 }
@@ -34,7 +34,7 @@
 }
 
 .examples li {
-  padding: 10px 0;
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--line);
 }
 
@@ -54,7 +54,7 @@
 }
 
 .faqItem {
-  padding: 10px 0;
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--line);
 }
 

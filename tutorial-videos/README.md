@@ -56,7 +56,7 @@ npm run render:lessons -- reflexive-verbs  # only the listed lessons
 npm run render:lessons -- --stills         # PNG frames in out/lessons/stills/
 ```
 
-`npm run render` skips the lessons. `exports/activity-launch-videos.zip` holds all six clips for upload; rebuild it after re-rendering with
+`npm run render` skips the lessons. `exports/activity-launch-videos.zip` holds every launch clip for upload; rebuild it after re-rendering with
 `zip -0 -j exports/activity-launch-videos.zip out/lessons/*.mp4`.
 
 ## Changing a tutorial

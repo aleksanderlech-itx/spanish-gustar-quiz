@@ -11,14 +11,14 @@ The package was authored against an earlier snapshot. The current application al
 | Owner | Responsibility |
 |---|---|
 | `app/layout.tsx` | Stylesheet order and pre-paint theme handling |
-| `app/quiz-layout-fix.css` | Shared semantic tokens and both current theme palettes |
-| `app/editorial-polish.css` and `app/activity-chrome.css` | Screen-level visual treatment after the base layers |
+| `app/tokens.css` | Shared semantic tokens, both current theme palettes and the spacing scale |
+| `app/buttons.css` and one stylesheet per area (`board.css`, `round.css`, ...) | Button variants and each screen's visual treatment |
 | `app/quiz-selector.tsx`, `app/topic-detail.tsx` | Library and Practice options |
 | `app/round.tsx`, `app/results.tsx` | Quiz, immediate feedback and results |
 | `app/flashcards.tsx` | Reveal, speech, visible recall labels and four-box scheduling |
 | `app/drawer.tsx`, `app/logo.tsx` | Menu behavior and fixed-color three-block brand mark |
 
-Inspect all stylesheet imports in `app/layout.tsx` and reconcile specificity in their existing order. Runtime colors belong in `app/quiz-layout-fix.css`. The older `design-system/` tokens are historical and should not be copied over the approved target.
+Each component is styled once, in the stylesheet named for its area (decision 0018). Runtime colors belong in `app/tokens.css`. The older `design-system/` tokens are historical and should not be copied over the approved target.
 
 ## Visual and behavior boundary
 

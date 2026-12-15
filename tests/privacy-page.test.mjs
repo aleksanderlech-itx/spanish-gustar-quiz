@@ -11,13 +11,13 @@ const get = async (url) => {
 };
 
 test("/privacy names the controller and is in the sitemap and llms.txt", async () => {
-  const page = await get("http://spanish-quizz.es/privacy");
+  const page = await get("https://spanish-quizz.es/privacy");
   assert.equal(page.status, 200);
   const html = await page.text();
   assert.match(html, /Aleksander Lech/);
   assert.match(html, /spanish-quizzes@proton\.me/);
   assert.match(html, /Microsoft Clarity/);
   assert.match(html, /aepd\.es/);
-  assert.match(await (await get("http://spanish-quizz.es/sitemap.xml")).text(), /\/privacy</);
-  assert.match(await (await get("http://spanish-quizz.es/llms.txt")).text(), /\/privacy\)/);
+  assert.match(await (await get("https://spanish-quizz.es/sitemap.xml")).text(), /\/privacy</);
+  assert.match(await (await get("https://spanish-quizz.es/llms.txt")).text(), /\/privacy\)/);
 });

@@ -1,0 +1,82 @@
+/* Spanish Editorial Learning: semantic runtime tokens. Target: docs/design-system-gpt. */
+
+:root {
+  --paper: #F8EDE1;
+  --surface: #FFFAF3;
+  --panel: #E8DED1;
+  --panel-soft: #F8EDE1;
+  --ink: #0F172A;
+  --muted: #59534B;
+  --line: #D6C9B8;
+  --border-ink: #807366;
+  --primary: #0F766E;
+  --primary-ink: #FFFFFF;
+  --primary-soft: #E8F3EF;
+  --sun: #F59E0B;
+  --sun-ink: var(--ink);
+  --sun-soft: #FFF0D4;
+  --clay: #C75A3A;
+  --clay-soft: #FDECE8;
+  --sage: #166534;
+  --sage-soft: #EAF4E6;
+  --danger: #991B1B;
+  --danger-soft: #FDECE8;
+  --shadow-col: #0F172A;
+  --key: #FFFAF3;
+  --segment-track: var(--panel);
+  --focus-ring: var(--primary);
+  --shadow: 0 4px 14px rgb(15 23 42 / 8%);
+  --soft-shadow: var(--shadow);
+  --hard-shadow: var(--shadow);
+  --radius: 14px;
+  --keyboard-inset: 0px;
+  --quiz-surface: var(--surface);
+  --primary-dark: var(--primary);
+  --success: var(--sage);
+  --success-soft: var(--sage-soft);
+  --accent: var(--clay);
+  --accent-soft: var(--clay-soft);
+  --footer: var(--surface);
+  --paper-white: var(--surface);
+  /* Spacing: a 4px scale. Every padding in the app uses one of these (decision 0018). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1F1D1A;
+  --surface: #2B2824;
+  --panel: #35312C;
+  --panel-soft: #35312C;
+  --ink: #F8EDE1;
+  --muted: #C9BDB0;
+  --line: #665E54;
+  --border-ink: #A49788;
+  --primary: #8BD3C7;
+  --primary-dark: var(--primary);
+  --primary-ink: #142B27;
+  --primary-soft: #243E38;
+  --sun: #F5BC60;
+  --sun-ink: var(--paper);
+  --sun-soft: #35312C;
+  --clay: #E59B7F;
+  --clay-soft: #482B29;
+  --sage: #B8E3AE;
+  --sage-soft: #253629;
+  --danger: #FFC1B5;
+  --danger-soft: #482B29;
+  --shadow-col: #665E54;
+  --shadow: 0 4px 14px rgb(0 0 0 / 18%);
+  --focus-ring: var(--primary);
+  --key: #35312C;
+  --segment-track: #39332D;
+}

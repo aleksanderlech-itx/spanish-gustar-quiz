@@ -9,7 +9,11 @@ import { SABER_CONOCER_QUESTIONS } from "../app/saber-conocer-data.ts";
 import { REFLEXIVE_VERB_QUESTIONS } from "../app/reflexive-verbs-data.ts";
 import { PRESENT_PERFECT_QUESTIONS } from "../app/present-perfect-data.ts";
 import { PRESENT_CONTINUOUS_QUESTIONS } from "../app/present-continuous-data.ts";
+import { CONDITIONALS_QUESTIONS } from "../app/conditionals-data.ts";
 import { FLASHCARD_VERBS } from "../app/flashcards-data.ts";
+
+// Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
+const MIN_BANK_SIZE = 100;
 
 // Stage 6 of docs/issue-24-implementation-plan.md: a single, cross-cutting
 // content-quality suite that checks every dataset against the same bar,
@@ -30,11 +34,12 @@ const QUIZZES = [
   { name: "Reflexive Verbs", questions: REFLEXIVE_VERB_QUESTIONS },
   { name: "Present Perfect", questions: PRESENT_PERFECT_QUESTIONS },
   { name: "Present Continuous", questions: PRESENT_CONTINUOUS_QUESTIONS },
+  { name: "Conditionals", questions: CONDITIONALS_QUESTIONS },
 ];
 
-test("each quiz dataset contains exactly 150 questions", () => {
+test("each quiz dataset has about 150 questions", () => {
   for (const { name, questions } of QUIZZES) {
-    assert.equal(questions.length, 150, `${name} should have exactly 150 questions, has ${questions.length}`);
+    assert.ok(questions.length >= MIN_BANK_SIZE, `${name} should have about 150 questions, has ${questions.length}`);
   }
 });
 
@@ -43,13 +48,15 @@ test("every quiz question has all required fields populated", () => {
     for (const question of questions) {
       assert.ok(question.before.length || question.after.length, `${name} #${question.id}: missing prompt text`);
       assert.ok(question.answer.trim(), `${name} #${question.id}: missing answer`);
-      assert.ok(question.infinitive.trim(), `${name} #${question.id}: missing infinitive`);
+      assert.ok(question.group.trim(), `${name} #${question.id}: missing group`);
       assert.ok(question.explanation.trim(), `${name} #${question.id}: missing explanation`);
-      assert.ok(question.translations.en.trim(), `${name} #${question.id}: missing English translation`);
-      assert.ok(question.objectPronoun.trim(), `${name} #${question.id}: missing objectPronoun/distractor`);
-      assert.notEqual(question.answer, question.objectPronoun, `${name} #${question.id}: answer and distractor are identical`);
-      assert.ok(["singular", "plural"].includes(question.subjectNumber), `${name} #${question.id}: invalid subjectNumber`);
-      assert.ok(["present", "preterite", "imperfect"].includes(question.tense), `${name} #${question.id}: invalid tense`);
+      assert.ok(question.translation.trim(), `${name} #${question.id}: missing English translation`);
+      assert.ok(question.distractors.length >= 1, `${name} #${question.id}: no wrong option`);
+      for (const distractor of question.distractors) {
+        assert.ok(distractor.trim(), `${name} #${question.id}: empty wrong option`);
+        assert.notEqual(distractor, question.answer, `${name} #${question.id}: a wrong option equals the answer`);
+      }
+      assert.ok(question.tense === undefined || ["present", "preterite", "imperfect"].includes(question.tense), `${name} #${question.id}: invalid tense`);
       assert.ok(["basic", "intermediate", "advanced"].includes(question.level), `${name} #${question.id}: invalid level`);
     }
   }

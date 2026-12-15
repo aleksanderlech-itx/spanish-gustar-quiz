@@ -107,12 +107,13 @@ export default function HowToUsePage() {
             <li>The topic reference link opens a conjugation chart where available. Por vs Para opens an explanation of the two words instead.</li>
           </ul>
           <h3>During the round</h3>
-          <p>Read the English meaning, then complete the Spanish sentence. In Type mode, use the accented-letter keys when you need á, é, í, ó, ú, or ñ.</p>
+          <p>Read the English meaning, then complete the Spanish sentence. In Type mode, use the accented-letter keys when you need á, é, í, ó, ú, or ñ. Extra spaces and a full stop at the end are ignored, but a missing accent counts as wrong.</p>
           <ul>
             <li><UiLabel>Check</UiLabel> checks a typed answer.</li>
             <li><UiLabel>Skip</UiLabel> moves on without scoring the current question. It can return in a later round.</li>
             <li><UiLabel>Next question</UiLabel> continues after an answer has been checked.</li>
             <li><UiLabel>See results</UiLabel> finishes the final question and opens the result summary.</li>
+            <li>The <UiLabel>‹</UiLabel> button next to <UiLabel>Skip</UiLabel> shows the questions you have already answered in this round, with your answer and the explanation. You can read them but not change them. Use <UiLabel>‹</UiLabel> and <UiLabel>›</UiLabel>, the left and right arrow keys, or swipe, then <UiLabel>Back to question</UiLabel> returns to where you were.</li>
             <li>The back arrow in the round header returns to the topic setup screen.</li>
           </ul>
           <p>Choose mode grades an option as soon as you select it. In Type mode, select <UiLabel>Check</UiLabel> or press Enter. Read the feedback before continuing. Your score and misses are saved when the round ends. Results offer <UiLabel>Practise the misses</UiLabel> whenever you have saved mistakes, even after a perfect round.</p>
@@ -124,7 +125,7 @@ export default function HowToUsePage() {
         <div className={styles.sectionBody}>
           <h2>How to use Spanish Verb Flashcards</h2>
           <p>Flashcards use the Leitner system: cards you remember return less often, while cards you miss come back quickly.</p>
-          <p>Choose <UiLabel>All</UiLabel>, <UiLabel>Easy</UiLabel>, <UiLabel>Medium</UiLabel>, or <UiLabel>Hard</UiLabel> to filter the deck. A session has up to 20 cards, with due cards shown before new ones.</p>
+          <p>Choose <UiLabel>All</UiLabel>, <UiLabel>Easy</UiLabel>, <UiLabel>Medium</UiLabel>, or <UiLabel>Hard</UiLabel> under Difficulty to filter the deck, and 5, 10, or 20 under Number of words. A session has up to that many cards (20 unless you change it), with due cards shown before new ones. Your daily flashcard goal on the board is the same number of cards.</p>
           <ol>
             <li>Read the Spanish verb and think of its English meaning.</li>
             <li>Select <UiLabel>Reveal</UiLabel>, or tap the card, to see the answer and example sentence.</li>
@@ -152,6 +153,7 @@ export default function HowToUsePage() {
             <li>Some pieces are a few words that always go together, such as se lo or por favor. Capital letters and punctuation are added for you.</li>
             <li><UiLabel>Check</UiLabel> is ready once every word is placed. The whole sentence is right or wrong; when Spanish allows more than one order, any of them counts.</li>
             <li>After checking you see your sentence above the correct one, with misplaced words marked, the explanation and a speaker to hear it. Misses go to your mistake notebook, and a round counts toward your daily goal like a quiz round.</li>
+            <li>As in a quiz round, <UiLabel>‹</UiLabel>, the arrow keys or a swipe show the sentences you have already answered, read-only. <UiLabel>Back to sentence</UiLabel> returns to the one you were building, with your words still in place.</li>
           </ul>
         </div>
       </section>
@@ -168,7 +170,7 @@ export default function HowToUsePage() {
                 <dt>due</dt><dd>Questions or cards ready to practise now.</dd>
                 <dt>done / studied</dt><dd>Material you have already practised.</dd>
                 <dt>Percentage</dt><dd>Your progress through that activity.</dd>
-                <dt>Streak and week</dt><dd>A view of recent practice consistency, not a grade. A day counts once every activity on your board is done; do it again the next calendar day, at any time, to keep the streak.</dd>
+                <dt>Streak and week</dt><dd>A view of recent practice consistency, not a grade. A day counts once every activity on your board is done; do it again the next calendar day, at any time, to keep the streak. Saturday and Sunday are optional: a weekend day done adds to the streak, one skipped does not end it.</dd>
               </dl>
             </div>
             <div>
