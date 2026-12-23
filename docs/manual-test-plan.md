@@ -137,6 +137,8 @@ Known behavior: the notebook keeps the newest 500 entries by last miss. Covered 
 | 5.10 | T | Weekend rule. Needs days to pass: change the device date, or check over a real weekend. Complete Friday, skip Saturday and Sunday, open the board on Monday | The streak still shows Friday's count. Completing Monday adds one |
 | 5.11 | T | Complete Friday and Saturday, skip Sunday, complete Monday | Saturday and Monday each add one |
 | 5.12 | T | Skip a Friday, or skip Monday after a weekend, then open the board the next day | The streak shows 0. Completing that day starts it at 1 |
+| 5.13 | T | Open the Board. Look below the pinned tile | A teal "Climb the Tense Ladder" card, labelled as another site, shows the verb ir in four tenses (voy, fui, he ido, iré). "Start with ir", with an external link icon, opens verbs.spanish-quizz.es in a new tab. The close button does not overlap the rungs. On a narrow screen the rungs stack under the text |
+| 5.14 | T | Close the Tense Ladder card, then reload | It stays hidden for the rest of the browser session and returns in a new session. Progress, streak and backup are unchanged |
 
 ## 5a. Choosing activities (Board and Shelf)
 
