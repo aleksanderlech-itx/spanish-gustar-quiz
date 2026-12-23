@@ -41,10 +41,13 @@ export default function TenseLadderBanner() {
   return (
     <aside className="tl-banner" aria-label="Tense Ladder">
       <div className="tl-banner-text">
-        <p className="eyebrow">New activity</p>
+        <p className="eyebrow">Our other site</p>
         <h2>Climb the Tense Ladder</h2>
         <p className="tl-banner-sub">Pick one verb and practice it in four tenses, rung by rung.</p>
-        <a className="primary tl-banner-cta" href={TENSE_LADDER_URL} target="_blank" rel="noreferrer">Start with ir</a>
+        <a className="primary tl-banner-cta" href={TENSE_LADDER_URL} target="_blank" rel="noreferrer">Start with ir
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+          <span className="sr-only">(opens another site)</span>
+        </a>
       </div>
       <ul className="tl-banner-rungs" lang="es" aria-label="Example: the verb ir in four tenses">
         {RUNGS.map((rung) => (
