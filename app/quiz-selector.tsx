@@ -20,6 +20,7 @@ import TutorialModal from "./tutorial-modal";
 import DayCompleteDialog from "./day-complete-dialog";
 import { takeDayCelebration } from "./day-celebration";
 import Logo from "./logo";
+import TenseLadderBanner from "./tense-ladder-banner";
 import { SunIcon, MoonIcon } from "./theme-icons";
 import { appSessionStorage, appStorage } from "./storage";
 import { readNotebookGroups, type NotebookGroup } from "./notebook";
@@ -434,6 +435,8 @@ export default function QuizSelector() {
             </div>
           </div>
         )}
+
+        <TenseLadderBanner />
 
         {restItems.length > 0 && (
           <div id="all-topics" className="board-section-head board-section-head-secondary">
