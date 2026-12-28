@@ -314,4 +314,63 @@ export const LESSONS: Lesson[] = [
       },
     ],
   },
+  {
+    id: "missing-letters",
+    cycle: 7,
+    issue: 25,
+    title: "Missing Letters",
+    hook: "Spanish spelling follows the sound, except where two letters share one.",
+    endCard: ["About 150 words to spell", "Free, no sign-up"],
+    slides: [
+      {
+        kind: "list",
+        eyebrow: "Same sound, two letters",
+        title: "Learn them with the word",
+        items: [
+          ["b · v", "*hablar* · *vivir*"],
+          ["g · j", "*gente* · *viaje*"],
+          ["ll · y", "*calle* · *playa*"],
+          ["z · c", "*zapato* · *cielo*"],
+          ["rr", "*guitarra*"],
+          ["silent h", "*hacer*"],
+        ],
+      },
+      {
+        kind: "examples",
+        eyebrow: "Written accents",
+        title: "The stress decides",
+        lines: [
+          { es: "avi*ó*n", en: "plane", note: "Stress on the last syllable, ends in n" },
+          { es: "*á*rbol", en: "tree", note: "Stress on the next to last, ends in l" },
+          { es: "tel*é*fono", en: "phone", note: "Three from the end: always" },
+        ],
+      },
+      {
+        kind: "examples",
+        eyebrow: "Two rules that always hold",
+        title: "mb and nv",
+        lines: [
+          { es: "ca*mb*iar", en: "to change", note: "Before b, never n" },
+          { es: "i*nv*ierno", en: "winter", note: "After n, always v" },
+        ],
+      },
+      {
+        kind: "examples",
+        eyebrow: "Watch out",
+        title: "No accent, no point",
+        lines: [
+          { es: "avion", wrong: true, note: "The accent is part of the word" },
+          { es: "avi*ó*n", en: "plane", note: "Spelled right" },
+        ],
+      },
+      {
+        kind: "quiz",
+        prompt: "El coraz___n late más rápido.",
+        en: "The heart beats faster.",
+        options: ["o", "ó"],
+        answer: "ó",
+        why: "Corazón ends in n and is stressed on the last syllable.",
+      },
+    ],
+  },
 ];

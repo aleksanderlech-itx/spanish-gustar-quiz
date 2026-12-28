@@ -248,6 +248,63 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:missing-letters-reel-20261229@spanish-quizz.es
+DTSTAMP:20261004T160000Z
+DTSTART;TZID=Europe/Madrid:20261229T120000
+DTEND;TZID=Europe/Madrid:20261229T123000
+SUMMARY:Post Reel: Missing Letters
+DESCRIPTION:Publish on Instagram and Facebook: Reel.\nOnly if missing lette
+ rs is live on spanish-quizz.es. If the release slipped\, move this event b
+ y the same number of days.\n\nClip: missing-letters-reel.mp4 (tutorial-vid
+ eos/exports/activity-launch-videos.zip)\nTitle: Spanish spelling: the acce
+ nt rule in 38 seconds\n\nCaption:\nAvión\, árbol\, teléfono: the stress
+  tells you where the accent goes. Can you fill the gap before the answer a
+ ppears?\n\nNew activity: about 150 words to spell\, free at spanish-quizz.
+ es\n\n🎵 Music: "Old School Salsa 03" by vjgalaxy from Pixabay\npixabay.
+ com/music/salsa-old-school-salsa-03-499570/\n\n#LearnSpanish #SpanishSpell
+ ing #SpanishGrammar #SpanishTips #SpanishReels #AprenderEspañol #Language
+ Learning #StudySpanish
+URL:https://spanish-quizz.es
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post the Missing Letters Reel in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:missing-letters-feed-20261231@spanish-quizz.es
+DTSTAMP:20261004T160000Z
+DTSTART;TZID=Europe/Madrid:20261231T120000
+DTEND;TZID=Europe/Madrid:20261231T123000
+SUMMARY:Post feed post: Missing Letters
+DESCRIPTION:Publish on Instagram and Facebook: Feed post.\nOnly if missing 
+ letters is live on spanish-quizz.es. If the release slipped\, move this ev
+ ent by the same number of days.\n\nClip: missing-letters-feed.mp4 (tutoria
+ l-videos/exports/activity-launch-videos.zip)\nTitle: New activity: Missing
+  Letters\n\nCaption:\nNew on Spanish Quizzes: Missing Letters.\n\nEach wor
+ d has one or two letters missing. Pick the right ones\, or type them.\n\nW
+ hat the quiz covers:\nWritten accents: avión\, árbol\, teléfono. The st
+ ress decides.\nb or v\, g or j\, ll or y\, z or c: the sound is the same\,
+  so you learn the letters with the word.\nThe silent h: hacer\, ahora\, hu
+ evo.\nrr and ñ: guitarra\, mañana.\n\nTwo rules that always hold: mb is 
+ always b (cambiar) and nv is always v (invierno).\n\nAbout 150 words in Ch
+ oose or Type mode\, each with an English translation and an explanation. A
+ ccents count in Type mode. Free\, no sign-up.\n\nPractise now at spanish-q
+ uizz.es\n\nQuick check: El coraz_n late más rápido. ó or o? Answer in t
+ he comments.\n\n🎵 Music: "Old School Salsa 03" by vjgalaxy from Pixabay
+ \npixabay.com/music/salsa-old-school-salsa-03-499570/\n\n#LearnSpanish #Sp
+ anishSpelling #SpanishGrammar #Ortografía #SpanishLessons #SpanishPractic
+ e #AprenderEspañol #SpanishQuiz #LanguageLearning #StudySpanish
+URL:https://spanish-quizz.es
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post the Missing Letters feed post in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:conditionals-reel-20270104@spanish-quizz.es
 DTSTAMP:20261004T160000Z
 DTSTART;TZID=Europe/Madrid:20270104T120000
