@@ -128,3 +128,4 @@ content. Each links to the record that explains it.
 | [0019](0019-missed-weekend-keeps-streak.md) | A missed weekend does not break the streak | Accepted | 2026-12-09 |
 | [0020](0020-finished-means-the-sentences-it-had.md) | Finished means every sentence the quiz had when it was finished | Accepted | 2026-12-14 |
 | [0021](0021-retry-works-like-a-regular-round.md) | A mistakes retry settles like a regular round: right or corrected leaves the notebook | Accepted | 2026-12-28 |
+| [0024](0024-missing-letters-spelling.md) | Missing Letters: spelling blanks inside a word, typed answers strict | Accepted | 2026-12-28 |

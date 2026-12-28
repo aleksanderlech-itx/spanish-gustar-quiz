@@ -8,12 +8,13 @@ import { REFLEXIVE_FORMS, REFLEXIVE_VERB_QUESTIONS } from "./reflexive-verbs-dat
 import { PRESENT_PERFECT_FORMS, PRESENT_PERFECT_QUESTIONS } from "./present-perfect-data.ts";
 import { PRESENT_CONTINUOUS_FORMS, PRESENT_CONTINUOUS_QUESTIONS } from "./present-continuous-data.ts";
 import { CONDITIONALS_FORMS, CONDITIONALS_QUESTIONS } from "./conditionals-data.ts";
+import { MISSING_LETTERS_FORMS, MISSING_LETTERS_QUESTIONS } from "./missing-letters-data.ts";
 import { ruleForTense } from "./quiz-logic.ts";
 import { CHART_BLOCKS, type ChartBlocks } from "./chart-blocks.ts";
 import { PRETERITE_IMPERFECT_REGULARITY } from "./preterite-imperfect-data.ts";
 import type { Question } from "./quiz-data";
 
-export type QuizId = "gustar" | "ser-estar" | "preterite-imperfect" | "por-para" | "object-pronouns" | "saber-conocer" | "reflexive-verbs" | "present-perfect" | "present-continuous" | "conditionals";
+export type QuizId = "gustar" | "ser-estar" | "preterite-imperfect" | "por-para" | "object-pronouns" | "saber-conocer" | "reflexive-verbs" | "present-perfect" | "present-continuous" | "conditionals" | "missing-letters";
 
 /** Each quiz's own crawlable URL, so every topic canonicalizes to itself instead of
  * every `?quiz=` variant resolving to the same root page. */
@@ -28,6 +29,7 @@ export const QUIZ_SLUGS: Record<QuizId, string> = {
   "present-perfect": "present-perfect",
   "present-continuous": "present-continuous",
   conditionals: "conditionals",
+  "missing-letters": "missing-letters",
 };
 
 export const quizPath = (quizId: QuizId): string => `/${QUIZ_SLUGS[quizId]}`;
@@ -93,6 +95,7 @@ const prefixed = (prefix: string, labels: Record<string, string> = {}) => (key: 
 
 const OBJECT_PRONOUN_LABELS = { "direct-object": "direct object", "indirect-object": "indirect object", "double-pronouns": "double pronouns" };
 const CONDITIONALS_LABELS = { "real-condition": "real condition", "imperfect-subjunctive": "imperfect subjunctive", "regular-conditional": "regular conditional", "irregular-conditional": "irregular conditional", "past-unreal": "past unreal", "polite-conditional": "polite conditional" };
+const MISSING_LETTERS_LABELS = { accents: "written accents", "b-v": "b or v", "g-j": "g or j", "silent-h": "silent h", "ll-y": "ll or y", "c-z-qu-x": "c, z, qu and x", "rr-and-ntilde": "rr and ñ" };
 const SABER_CONOCER_LABELS = { "past-meaning": "past meaning" };
 const REFLEXIVE_LABELS = { "daily-routine": "daily routine", "meaning-change": "meaning change" };
 const PRESENT_PERFECT_LABELS = {
@@ -338,6 +341,35 @@ export const QUIZ_CONFIG: Record<QuizId, QuizConfigEntry> = {
     chart: { blocks: CHART_BLOCKS.conditionals, sections: "shared", link: "chart" },
     // A path that forks in two: if one thing happens, then another.
     iconPath: "M6 21V12a6 6 0 0 1 6-6h6M6 12a6 6 0 0 0 6 6h6M15 3l3 3-3 3M15 15l3 3-3 3",
+  },
+  "missing-letters": {
+    title: "Missing Letters Quiz",
+    eyebrow: "Missing letters",
+    heading: "One or two letters, spelled right.",
+    copy: "Practise Spanish spelling: fill the missing letters in a word, such as written accents, b or v, g or j, silent h, ll or y, c, z, qu and x, rr and ñ.",
+    description: "Practise Spanish spelling with about 150 words, each missing one or two letters: written accents, b or v, g or j, silent h, ll or y, c, z, qu and x, and rr or ñ, with an explanation for every answer.",
+    levelBand: "A2-B1",
+    questions: MISSING_LETTERS_QUESTIONS,
+    forms: MISSING_LETTERS_FORMS,
+    storageKey: "missing-letters-quiz-progress-v1",
+    filterKey: "missing-letters-quiz-filters-v1",
+    backupName: "spanish-missing-letters-quiz-progress.json",
+    sources: [],
+    // The answer is the missing letters, not a verb form, so the blank is a plain question mark.
+    showInfinitiveBlank: false,
+    // The word the blank sits in is the cue, and the sentence only shows part of it.
+    explanationNeedsCue: false,
+    rule: { title: "The sound often does not tell you the letter.", body: "Several Spanish letters sound the same: b and v, g and j before e and i, ll and y, c and z, and the silent h. Learn the word with its letters, and use the few rules that do help: a written accent follows where the stress falls, mb and nv fix b and v, and rr is the strong r between vowels.", singular: "Voy a la estación en avión.", plural: "El viaje es en verano." },
+    filterLabel: { label: "Spelling", all: "All spelling" },
+    chartLabel: "Spelling chart",
+    // Set to the production go-live day so the streak never requires this activity on earlier days.
+    introducedOn: "2026-12-28",
+    groupLabels: MISSING_LETTERS_LABELS,
+    ruleKey: (question) => question.group,
+    ruleLabel: prefixed("Missing letters", MISSING_LETTERS_LABELS),
+    chart: { blocks: CHART_BLOCKS.missingLetters, sections: "shared", link: "chart" },
+    // A word with a gap in it: letters, a dashed blank, a letter.
+    iconPath: "M3 17V8l3.5 6L10 8v9M13 17h3M19 14v3",
   },
 };
 

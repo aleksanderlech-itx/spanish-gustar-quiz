@@ -72,6 +72,18 @@ export function subtopicExplanation(quizId: QuizId, question: Question): string 
       };
       return `${cue} ${rule[question.group] ?? "sets an action in progress: the present of estar that matches the subject, then the gerund."}`;
     }
+    case "missing-letters": {
+      const rule: Record<string, string> = {
+        accents: "is stressed on the syllable that decides it: the accent follows the stress rules for words ending in a vowel, n or s, or in another consonant.",
+        "b-v": "is spelled with the b or the v that belongs to the word. The two sound the same, so learn it with the word.",
+        "g-j": "is spelled with the g or the j that belongs to the word. Before e and i the two sound alike, so learn it with the word.",
+        "silent-h": "keeps a silent h, which is never pronounced, so the spelling is learned with the word.",
+        "ll-y": "is spelled with the ll or the y that belongs to the word. The two can sound alike, so learn it with the word.",
+        "c-z-qu-x": "is spelled with c, z, qu or x by sound and position: ce and ci, za, zo and zu, and qu for k before e and i.",
+        "rr-and-ntilde": "needs rr for the strong rolled r between vowels, or ñ for the ny sound.",
+      };
+      return `${cue} ${rule[question.group] ?? "is spelled with the letters that belong to the word."}`;
+    }
     case "conditionals": {
       const stem = IRREGULAR_CONDITIONAL_STEMS[question.blankHint ?? ""];
       const stemNote = stem ? ` ${capitalize(question.blankHint ?? "")} becomes ${stem}-.` : "";

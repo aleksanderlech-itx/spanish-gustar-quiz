@@ -18,13 +18,15 @@ test("every runtime quiz sentence and translation comes from the sourced pair se
     const pair = SOURCED_QUIZ_PAIRS[question.id];
     assert.ok(pair, `missing sourced pair for #${question.id}`);
     assert.equal(pair.spanish.slice(0, question.before.length), question.before, `prefix mismatch for #${question.id}`);
-    const remainder = pair.spanish.slice(question.before.length).trimStart();
+    // A blank inside a word (Missing Letters) keeps its text exactly: no spaces are trimmed around the answer.
+    const remainder = question.inWord ? pair.spanish.slice(question.before.length) : pair.spanish.slice(question.before.length).trimStart();
     assert.equal(
       remainder.slice(0, question.answer.length).toLocaleLowerCase("es"),
       question.answer.toLocaleLowerCase("es"),
       `answer mismatch for #${question.id}`,
     );
-    assert.equal(question.after, remainder.slice(question.answer.length).trimStart(), `suffix mismatch for #${question.id}`);
+    const rest = remainder.slice(question.answer.length);
+    assert.equal(question.after, question.inWord ? rest : rest.trimStart(), `suffix mismatch for #${question.id}`);
     assert.equal(question.translation, pair.english);
   }
 });

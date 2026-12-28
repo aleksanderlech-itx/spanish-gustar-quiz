@@ -1,6 +1,6 @@
 # Manual Test Plan: Spanish Quizzes
 
-Last updated: 2026-11-28 (Conditionals, off-roadmap). Target: production (https://spanish-quizz.es). Testing there is harmless: progress lives only in the tester's own browser, and test mode (`?test=1`) is isolated from real data.
+Last updated: 2026-12-28 (Missing Letters, #25). Target: production (https://spanish-quizz.es). Testing there is harmless: progress lives only in the tester's own browser, and test mode (`?test=1`) is isolated from real data.
 
 Project rules and decisions: `docs/decisions/README.md` in the repo. This plan covers the app as of main at PR #130, including test mode (PR #121), the mistake notebook with retry mode (PR #124), reflexive verbs, the present perfect (#69), the present continuous (#70), the daily goal and day-complete dialog, and Notes for every activity.
 
@@ -201,6 +201,22 @@ Conditionals starts on the shelf for existing users and is not part of the start
 | 5c.6 | B | With `?test=1`: finish a round using only the hints, then open `/conditionals` in a new tab without the parameter | The correct option is highlighted (Choose) or prefilled (Type). Real progress for the topic is unchanged |
 | 5c.7 | N | Open `/notes/conditionals-mistakes` | The article loads, is listed on `/notes`, shows the three types and the twelve stems as tables (each scrolls on its own at phone width, the page does not), and links to the quiz |
 | 5c.8 | N | Owner grammar review before merge: read the spot-check list and the flagged items in the PR | Every flagged item is accepted or rewritten |
+
+## 5d. Missing Letters
+
+Missing Letters starts on the shelf for existing users and is not part of the starter board. Add it from Menu > On your shelf first, or open `/missing-letters` directly.
+
+| # | Mode | Step | Expected |
+|---|------|------|----------|
+| 5d.1 | B | Existing board: open `/` | A one-time dialog offers Missing Letters as New, unticked. "Not now" leaves it on the shelf and the dialog does not return |
+| 5d.2 | T | Open `/missing-letters` | Level band A2-B1, "About 150 words", Spelling filter with seven groups (written accents, b or v, g or j, silent h, ll or y, c, z, qu and x, rr and ñ), six example sentences, four questions under "Questions people ask" |
+| 5d.3 | T | Play a round in Choose | The word has a blank shown as a question mark inside it, with no stray spaces: "avi?n a Madrid" reads as one word once answered. Two options, both single letters or letter pairs. The explanation names the rule or the word |
+| 5d.4 | T | Play a round in Type | Typing the letter without its accent (o for ó) is marked wrong and the answer is shown. The accent keys under the box insert á, é, í, ó, ú and ñ. Capital letters are accepted |
+| 5d.5 | T | Open the spelling chart from the topic and during a question | One shared chart: written accents, b or v, g or j, silent h, ll or y, c z qu and x, rr and ñ. Title reads Spelling chart |
+| 5d.6 | T | Miss one item on purpose, then retry it from the notebook | The chip reads "Missing letters: <group>", for example "Missing letters: b or v". The retry shows the same blank inside the word and settles like a regular round |
+| 5d.7 | B | With `?test=1`: finish a round using only the hints, then open `/missing-letters` in a new tab without the parameter | The correct option is highlighted (Choose) or prefilled (Type). Real progress for the topic is unchanged |
+| 5d.8 | N | Open `/notes/missing-letters-mistakes` | The article loads, is listed on `/notes`, shows the accent table (it scrolls on its own at phone width, the page does not), and links to the quiz |
+| 5d.9 | T | Check 10 items across the groups against a Spanish dictionary or a native speaker | Every answer is the correct spelling, and the wrong option is not a Spanish word in that sentence |
 
 ## 6. Flashcards
 

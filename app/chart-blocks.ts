@@ -6,6 +6,7 @@ import { PRESENT_PERFECT_CHART } from "./present-perfect-data.ts";
 import { PRESENT_CONTINUOUS_CHART } from "./present-continuous-data.ts";
 import { POR_PARA_CHART } from "./por-para-data.ts";
 import { CONDITIONALS_CHART } from "./conditionals-data.ts";
+import { MISSING_LETTERS_CHART } from "./missing-letters-data.ts";
 
 /**
  * The reference chart of each quiz, as data its config entry points to (issue #151). Full six-pronoun
@@ -68,4 +69,5 @@ export const CHART_BLOCKS = {
   // Por and para don't conjugate: one example sentence per usage instead of a table.
   porPara: sharedTables(POR_PARA_CHART),
   conditionals: sharedTables(CONDITIONALS_CHART),
+  missingLetters: sharedTables(MISSING_LETTERS_CHART),
 };

@@ -24,6 +24,13 @@ The 500-verb ranking comes from FrequencyWords:
 - Source: https://github.com/hermitdave/FrequencyWords
 - Content license: CC BY-SA 4.0
 
+Missing Letters (`app/missing-letters-data.ts`) words were chosen by hand and
+checked against the FrequencyWords Spanish 50,000 list (`content/2018/es/es_50k.txt`,
+CC BY-SA 4.0, the same source as above). Every word in every sentence appears in
+that list, which also catches a misspelt word, and words that rank below 7,000
+were swapped for more common ones. The list is research input and is not
+committed. Every sentence is original (CC BY 4.0).
+
 Sentence Builder Items (`app/sentence-builder-data.ts`) are unchanged Tatoeba
 rows chosen by hand; each keeps its attribution in the data file, and the
 generator lists it in the manifest. Given the corpus file, the generator checks
