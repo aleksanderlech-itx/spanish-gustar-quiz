@@ -23,12 +23,15 @@ Thursday as a reminder that carries the quiz question. Both are published at
 | Thu 5 Nov 2026 | 12:00 CET | 3 | Present perfect | #69 | Feed post | `present-perfect-feed.mp4` | As planned |
 | Mon 16 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Reel | `present-continuous-reel.mp4` | As planned |
 | Thu 19 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Feed post | `present-continuous-feed.mp4` | As planned |
-| Mon 14 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Reel | `sentence-builder-reel.mp4` | Not yet |
-| Thu 17 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Feed post | `sentence-builder-feed.mp4` | Not yet |
-| Tue 29 Dec 2026 | 12:00 CET | 7 | Missing Letters | #25 | Reel | `missing-letters-reel.mp4` | Not yet |
-| Thu 31 Dec 2026 | 12:00 CET | 7 | Missing Letters | #25 | Feed post | `missing-letters-feed.mp4` | Not yet |
-| Mon 4 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Reel | `conditionals-reel.mp4` | Not yet |
-| Thu 7 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Feed post | `conditionals-feed.mp4` | Not yet |
+| Mon 14 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Reel | `sentence-builder-reel.mp4` | Published |
+| Thu 17 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Feed post | `sentence-builder-feed.mp4` | Published |
+| Tue 29 Dec 2026 | 12:00 CET | 7 | Missing Letters | #25 | Reel | `missing-letters-reel.mp4` | Prepared |
+| Thu 31 Dec 2026 | 12:00 CET | 7 | Missing Letters | #25 | Feed post | `missing-letters-feed.mp4` | Prepared |
+| Mon 4 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Reel | `conditionals-reel.mp4` | Prepared |
+| Thu 7 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Feed post | `conditionals-feed.mp4` | Prepared |
+
+Published means posted. Prepared means the clip and caption are ready and wait for
+their date.
 
 Present continuous went live in production on 7 Nov 2026, nine days before its
 Reel. Every Cycle 2 to 4 Reel and post went out on its planned date.
