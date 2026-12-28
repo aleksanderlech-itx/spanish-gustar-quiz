@@ -23,7 +23,7 @@ const install = (local = {}, search = "") => {
 };
 
 const { QUIZ_CONFIG } = await import("../app/quiz-config.ts");
-const { NOTEBOOK_KEY, readNotebookEntries, recordRetry, dismissEntry } = await import("../app/notebook.ts");
+const { NOTEBOOK_KEY, readNotebookEntries, dismissEntry, settleRetry } = await import("../app/notebook.ts");
 const { buildRetrySession } = await import("../app/notebook-retry.ts");
 const { readStreakSummary, STREAK_STORAGE_KEYS } = await import("../app/streak.ts");
 const { TEST_KEY_PREFIX } = await import("../app/storage.ts");
@@ -57,7 +57,7 @@ const SEED = {
 const runRetrySession = () => {
   const session = buildRetrySession("gustar", readNotebookEntries(), gustar, 5);
   assert.equal(session.length, 5);
-  session.forEach((item, i) => recordRetry(item.entryId, i % 2 === 0, NOW));
+  session.forEach((item, i) => settleRetry(item.entryId, i % 2 === 0, NOW));
   dismissEntry("q:gustar:2");
 };
 
@@ -74,13 +74,13 @@ test("a retry session leaves every progress key byte for byte unchanged and writ
   assert.notEqual(storage.getItem(NOTEBOOK_KEY), SEED[NOTEBOOK_KEY], "the notebook did record the retries");
 });
 
-test("retries update only the retry counts, and a correct retry never removes an entry", () => {
+test("a wrong retry only counts on its entry, and a correct retry or a dismiss removes it", () => {
   install(SEED);
   runRetrySession();
   const entries = readNotebookEntries();
-  assert.deepEqual(entries.map((entry) => entry.id).sort(), ["q:gustar:1", "rule:Gustar pattern: doler"]);
-  const total = entries.reduce((sum, entry) => sum + entry.retryCount, 0);
-  assert.ok(total >= 4, "every answer was counted on an entry still in the notebook (one was dismissed)");
+  assert.ok(!entries.some((entry) => entry.id === "q:gustar:2"), "the dismissed entry is gone");
+  assert.ok(entries.every((entry) => entry.retryCorrectCount === 0), "a correct retry removes its entry, so none keeps a correct count");
+  assert.ok(entries.every((entry) => entry.retryCount <= 1), "each wrong retry counted once");
   entries.forEach((entry) => assert.equal(entry.missCount, entry.kind === "rule" ? 3 : 1, "a retry is never a new miss"));
 });
 

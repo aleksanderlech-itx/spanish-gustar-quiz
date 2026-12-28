@@ -106,13 +106,13 @@ Retry practice must never change the daily goal, streak, accuracy, weekly recap,
 | 4.3 | T | Open Mistake notebook in the menu | Per activity: "<Activity>: mistakes (n)" with a Retry link and one chip per subtopic. The note says retries are practice only and do not count toward today's goal. With no entries: "No missed rules yet." |
 | 4.4 | T | Click the group Retry link | Opens that activity's mistakes screen. Entries show miss and retry counts. A subtopic chip row with counts appears when there is more than one subtopic, plus "All (n)" |
 | 4.5 | T | Click a subtopic chip | List narrows to that subtopic. The retry draws only from it |
-| 4.6 | T | Check the start button | Reads "Retry N sentences" where N does not exceed the topic's round length setting (5, 10 or 20). Change the setting and recheck. With nothing to retry it reads "No sentences to retry" and is disabled |
-| 4.7 | T | Answer a retry question wrong | "Not quite" with the right answer, a "You answered ..." line, the subtopic rule and the sentence explanation. No sentence is repeated twice |
-| 4.8 | T | Answer a retry question correctly | Correct confirmation. The entry stays. Its retried and correct counts increase |
+| 4.6 | T | Check the size picker under "How many sentences?" | Offers 5, 10 and 20, only those that do not exceed the number of listed entries, plus "All N sentences" when N is between 2 and 19 and not one of them. Buttons read "5 sentences", "10 sentences" and so on. With 1 entry only "1 sentence" shows, with 3 entries only "All 3 sentences". A subtopic chip changes the count |
+| 4.7 | T | Answer a retry question wrong | "Not quite" with the right answer, a "You answered ..." line, the subtopic rule and the sentence explanation, then a correction step (typed input or the options, matching the mode). No sentence is repeated twice. Giving the right answer shows "Corrected" and removes the entry. A wrong correction clears the input and the entry stays. Moving on without correcting keeps it |
+| 4.8 | T | Answer a retry question correctly | "Correct" and "Removed from your notebook." The entry is gone from the list and the menu count drops by one |
 | 4.9 | T | Finish a retry session | "Retry complete" with "x of y correct". "Retry again" and "Review entries" work. Leaving everything unanswered shows "Retry skipped" |
 | 4.10 | B | Isolation. Normal mode, real data: note goal, streak, weekly recap, history, due counts, board tile progress. Run a retry session with right and wrong answers. Compare | Nothing changes except the entry's retry counts. In test mode do the same against test data |
 | 4.11 | T | Dismiss an entry | Only that entry leaves. The menu count drops by one. The control has an accessible name |
-| 4.12 | T | Retry one entry correctly three times | The entry is still in the notebook. Only Dismiss removes it |
+| 4.12 | T | Answer wrong, move on without correcting, retry again | The entry is still in the notebook with its retry count raised. Dismiss still removes it at any time |
 | 4.13 | N | Optional: import an older backup that has rule-only entries, then retry | The session fills with sentences from the entry's subtopic, no sentence repeats |
 | 4.14 | T | Reload and reopen the notebook | Entries and counts persist |
 | 4.15 | T | Backup, Reset all progress, Import backup | Notebook entries and counts restored |
@@ -137,6 +137,10 @@ Known behavior: the notebook keeps the newest 500 entries by last miss. Covered 
 | 5.10 | T | Weekend rule. Needs days to pass: change the device date, or check over a real weekend. Complete Friday, skip Saturday and Sunday, open the board on Monday | The streak still shows Friday's count. Completing Monday adds one |
 | 5.11 | T | Complete Friday and Saturday, skip Sunday, complete Monday | Saturday and Monday each add one |
 | 5.12 | T | Skip a Friday, or skip Monday after a weekend, then open the board the next day | The streak shows 0. Completing that day starts it at 1 |
+| 5.13 | T | Open the Board. Look below the pinned tile | A teal "Climb the Tense Ladder" card, labelled as another site, shows the verb ir in four tenses (voy, fui, he ido, iré). "Start with ir", with an external link icon, opens verbs.spanish-quizz.es in a new tab. The close button does not overlap the rungs. On a narrow screen the rungs stack under the text |
+| 5.14 | T | Close the Tense Ladder card, then reload | It stays hidden for the rest of the browser session (the small strip comes next visit, see 5.15). Progress, streak and backup are unchanged |
+| 5.15 | T | Open the Board in a new browser session (close the tab, open the site again) | A small teal strip shows with the logo, "Tense Ladder", "Our other site: one verb, four tenses" and an Open button with an external link icon that opens verbs.spanish-quizz.es in a new tab. On a narrow screen the description is hidden and the close button stays clear of Open |
+| 5.16 | T | Close the strip, then open the Board in a new session | The banner never shows again. Clearing site data brings back the full card |
 
 ## 5a. Choosing activities (Board and Shelf)
 
@@ -180,6 +184,7 @@ Sentence Builder starts on the shelf for existing users and is not part of the s
 | 5b.12 | N | Open `exports/sentence-builder.csv` in the repo | One row per sentence with every accepted order. Owner sample check before release: read about 20 rows and confirm the Spanish is natural and no other correct order is missing |
 | 5b.13 | N | Open `/notes/spanish-word-order` | The article loads, is listed on `/notes`, and links to Sentence Builder |
 | 5b.14 | T | Review (#186): build sentence 1 wrong, sentence 2 right, skip sentence 3, place one word of sentence 4, then tap ‹ | "Reviewing 3 of 5" with "Skipped", the correct sentence, the speaker and the explanation. ‹ shows sentence 2 "Correct", ‹ again sentence 1 with your words, misplaced ones marked, and the correct sentence. No pool, Undo or Reset; Backspace does nothing |
+| 5b.14b | T | Sentence Builder mistakes retry with several entries | A "How many sentences?" screen offers 5, 10, 20 (only those that fit) and "All N sentences" as in 4.6. A correct sentence shows "Removed from your notebook." A wrong one shows the explanation, then "Build the right sentence ...": rebuilding it correctly shows "Corrected" and removes the entry; a wrong rebuild clears the line and keeps it; moving on keeps it. "Retry again" repeats the chosen size |
 | 5b.15 | T | Review navigation in Sentence Builder: ‹ ›, arrow keys, a swipe on a phone, then "Back to sentence 4", also in a mistakes retry | Each moves one sentence. "Back to sentence 4" returns with the placed word still there. ‹ is disabled on sentence 1 |
 
 ## 5c. Conditionals
