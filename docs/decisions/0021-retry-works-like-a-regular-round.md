@@ -12,7 +12,7 @@ the topic's round length. In a regular round a missed sentence is cleared once i
 ## Decision
 
 1. Before a retry starts, the learner picks how many sentences to retry: 5, 10 or 20, offering only sizes that do
-   not exceed the number of listed entries, plus "All N" when N is below 20 and is not one of them.
+   not exceed the number of listed entries, plus a button for all N when N is below 20 and is not one of them (labelled "All N sentences", or "1 sentence" for one).
 2. A correct retry answer removes its entry from the notebook.
 3. A wrong retry answer keeps the entry, counts the attempt and shows the explanation, then offers a correction:
    the right answer typed or chosen, matching the topic's answer mode. A correct correction removes the entry.

@@ -16,6 +16,10 @@ import { isTestMode } from "./storage";
 // Practice only. Its one write is the notebook (settleRetry, dismissEntry); it never imports or
 // calls quiz history, the streak, completion or daily goal code, so nothing here counts toward them.
 
+/** "5 sentences", "1 sentence", or "All 7 sentences" for the button that retries every entry when that count is not 5, 10 or 20. */
+const sizeLabel = (size: number, available: number) =>
+  `${size === available && size > 1 && !RETRY_SIZES.includes(size) ? "All " : ""}${size} ${size === 1 ? "sentence" : "sentences"}`;
+
 const times = (n: number) => `${n} time${n === 1 ? "" : "s"}`;
 
 const PRACTICE_NOTE = "Practice only: retries do not count toward today's goal, your streak, accuracy or due counts.";
@@ -262,7 +266,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
               <div className="mistakes-actions">
                 {sizes.map((size) => (
                   <button type="button" key={size} className="primary mistakes-button" onClick={() => start(size)}>
-                    {size === listed.length && !RETRY_SIZES.includes(size) ? `All ${size}` : size}
+                    {sizeLabel(size, listed.length)}
                   </button>
                 ))}
               </div>
