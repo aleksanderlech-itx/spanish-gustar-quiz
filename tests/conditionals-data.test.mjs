@@ -100,6 +100,7 @@ test("real condition: si plus the present, and a result that is never the subjun
     assert.ok(!RA_SUBJUNCTIVE.test(verb) && !CONDITIONAL.test(verb), `#${question.id}: ${question.answer} is not real`);
     if (!blankInSiClause(question)) {
       assert.ok(!["poder", "querer", "deber"].includes(infinitiveOf(question)), `#${question.id}: a modal can take a softening conditional`);
+      assert.doesNotMatch(verbOf(question.distractors[0]), CONDITIONAL, `#${question.id}: a conditional result can soften an offer after a real condition`);
     }
   }
 });

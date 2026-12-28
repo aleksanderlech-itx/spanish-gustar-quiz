@@ -173,8 +173,8 @@ export const readNotebookEntries = (): NotebookEntry[] =>
 
 /**
  * Records one retry answer on its entry. This is the only write a retry makes: it never touches
- * quiz history, the streak, the daily goal or any due count. A correct retry keeps the entry,
- * which leaves the notebook only when dismissed.
+ * quiz history, the streak, the daily goal or any due count. Retry sessions settle answers with
+ * settleRetry, which removes the entry on a correct answer.
  */
 export const recordRetry = (entryId: string, correct: boolean, now = new Date()) => {
   updateNotebook((notebook) => {
@@ -189,7 +189,17 @@ export const recordRetry = (entryId: string, correct: boolean, now = new Date())
   });
 };
 
-/** Removes one entry. The only way an entry leaves the notebook. */
+/**
+ * Settles one retry answer the way a regular round settles a miss (decision 0021): a correct answer
+ * removes the entry, a wrong one keeps it and counts the attempt. Like recordRetry, it writes only
+ * the notebook.
+ */
+export const settleRetry = (entryId: string, correct: boolean, now = new Date()) => {
+  if (correct) dismissEntry(entryId);
+  else recordRetry(entryId, false, now);
+};
+
+/** Removes one entry: a correct retry, a correction after a wrong retry, or Dismiss in the notebook list. */
 export const dismissEntry = (entryId: string) => {
   updateNotebook((notebook) => {
     delete notebook[entryId];

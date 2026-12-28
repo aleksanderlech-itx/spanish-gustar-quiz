@@ -1,4 +1,4 @@
-# 0022. Design brief: what is fixed and what is open
+# 0023. Design brief: what is fixed and what is open
 
 - Status: Accepted
 - Date: 2026-11-24

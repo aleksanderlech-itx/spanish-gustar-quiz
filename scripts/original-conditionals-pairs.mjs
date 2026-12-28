@@ -69,7 +69,7 @@ export const ORIGINAL_CONDITIONALS_PAIRS = {
   11066: { spanish: "Si ellos hablaran español, se entenderían mejor con sus vecinos.", english: "If they spoke Spanish, they would get on better with their neighbours." },
   11067: { spanish: "Mi padre se jubilaría antes si no tuviera tanto trabajo.", english: "My father would retire earlier if he didn't have so much work." },
   11068: { spanish: "Si estudiaras medicina, serías una excelente doctora.", english: "If you studied medicine, you would be an excellent doctor." },
-  11069: { spanish: "Si el museo abriera los lunes, lo veríamos hoy.", english: "If the museum opened on Mondays, we would see it today." },
+  11069: { spanish: "Si el museo abriera los lunes, lo veríamos antes de volver a casa.", english: "If the museum opened on Mondays, we would see it before going home." },
   11070: { spanish: "Ustedes ahorrarían dinero si compraran los billetes por internet.", english: "You would save money if you bought the tickets online." },
   11071: { spanish: "Si yo fuera el alcalde, construiría más parques en la ciudad.", english: "If I were the mayor, I would build more parks in the city." },
   11072: { spanish: "Si tuviéramos más espacio, invitaríamos a toda la familia en Navidad.", english: "If we had more space, we would invite the whole family at Christmas." },
