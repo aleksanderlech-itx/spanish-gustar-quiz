@@ -35,7 +35,7 @@ const { BOARD_KEY, readBoardState } = await import("../app/board-state.ts");
 const { ACTIVITY_REGISTRY } = await import("../app/activity-registry.ts");
 // The Activities that existed at schema 1: an old device or backup is upgraded to exactly these.
 // Activities added after schema 1 never land on a Board rebuilt from it (Project rule 15).
-const AFTER_SCHEMA_1 = ["sentence-builder", "conditionals"];
+const AFTER_SCHEMA_1 = ["sentence-builder", "conditionals", "missing-letters"];
 const ALL_IDS = ACTIVITY_REGISTRY.map((entry) => entry.id).filter((id) => !AFTER_SCHEMA_1.includes(id));
 const REINSTATED_KEY = "spanish-quiz-reinstated-v1";
 /** The fixture after every step: the Board replaces the "show on main screen" choices (schema 2), and the

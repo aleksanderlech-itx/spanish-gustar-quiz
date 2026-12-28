@@ -25,6 +25,7 @@ const SCHEMA_2_GROUP_KEYS: Partial<Record<ProgressActivityId, Record<string, str
   conditionals: {
     "real condition": "real-condition", "imperfect subjunctive": "imperfect-subjunctive", "regular conditional": "regular-conditional", "irregular conditional": "irregular-conditional", "past unreal": "past-unreal", "polite conditional": "polite-conditional",
   },
+  "missing-letters": { "written accents": "accents", "b or v": "b-v", "g or j": "g-j", "silent h": "silent-h", "ll or y": "ll-y", "c, z, qu and x": "c-z-qu-x", "rr and ñ": "rr-and-ntilde" },
   "sentence-builder": { "object pronouns": "object-pronouns", "ser and estar": "ser-and-estar", "present and past": "present-and-past" },
 };
 
@@ -57,6 +58,7 @@ const RULE_PREFIXES: Array<[string, ProgressActivityId]> = [
   ["Present perfect: ", "present-perfect"],
   ["Present continuous: ", "present-continuous"],
   ["Conditionals: ", "conditionals"],
+  ["Missing letters: ", "missing-letters"],
   ["Sentence Builder: ", "sentence-builder"],
 ];
 
