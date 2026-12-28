@@ -153,18 +153,19 @@ test("the notebook keeps only the 500 most recent misses", () => {
   assert.ok(!entries.some((entry) => entry.questionId <= 5), "the five oldest were dropped");
 });
 
-const { recordRetry, dismissEntry } = await import("../app/notebook.ts");
+const { recordRetry, dismissEntry, settleRetry } = await import("../app/notebook.ts");
 
-test("a retry counts on its entry, and a correct retry keeps the entry", () => {
+test("a wrong retry counts on its entry and keeps it, a correct retry removes it", () => {
   installStorage();
   recordMistakes("gustar", [{ question: { ...baseQuestion, id: 12 }, answer: "x" }]);
-  recordRetry("q:gustar:12", false, new Date("2026-10-16T09:00:00.000Z"));
-  recordRetry("q:gustar:12", true, new Date("2026-10-16T09:01:00.000Z"));
+  settleRetry("q:gustar:12", false, new Date("2026-10-16T09:00:00.000Z"));
   const [entry] = readNotebookEntries();
-  assert.equal(entry.retryCount, 2);
-  assert.equal(entry.retryCorrectCount, 1);
+  assert.equal(entry.retryCount, 1);
+  assert.equal(entry.retryCorrectCount, 0);
   assert.equal(entry.missCount, 1, "a wrong retry is not a new miss");
-  assert.equal(entry.lastRetriedAt, "2026-10-16T09:01:00.000Z");
+  assert.equal(entry.lastRetriedAt, "2026-10-16T09:00:00.000Z");
+  settleRetry("q:gustar:12", true);
+  assert.deepEqual(readNotebookEntries(), []);
 });
 
 test("a retry for an unknown entry changes nothing, and dismiss removes only its entry", () => {

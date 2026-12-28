@@ -87,3 +87,13 @@ export const mistakesPath = (activityId: ProgressActivityId, rule?: string) =>
   `${findActivity(activityId)?.path ?? "/"}?mistakes=1${rule ? `&rule=${encodeURIComponent(rule)}` : ""}`;
 
 export const mistakesTitle = (activityId: ProgressActivityId) => `${findActivity(activityId)?.title ?? activityId}: mistakes`;
+
+export const RETRY_SIZES = [5, 10, 20];
+
+/** The retry sizes offered for `available` entries: each of 5, 10 and 20 that fits, plus "all" when
+ * the count falls between them (up to 20), so a small notebook can still be retried whole. */
+export const retrySizeOptions = (available: number): number[] => {
+  const fits = RETRY_SIZES.filter((size) => size <= available);
+  if (available > 0 && available <= Math.max(...RETRY_SIZES) && !fits.includes(available)) fits.push(available);
+  return fits;
+};

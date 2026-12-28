@@ -106,13 +106,13 @@ Retry practice must never change the daily goal, streak, accuracy, weekly recap,
 | 4.3 | T | Open Mistake notebook in the menu | Per activity: "<Activity>: mistakes (n)" with a Retry link and one chip per subtopic. The note says retries are practice only and do not count toward today's goal. With no entries: "No missed rules yet." |
 | 4.4 | T | Click the group Retry link | Opens that activity's mistakes screen. Entries show miss and retry counts. A subtopic chip row with counts appears when there is more than one subtopic, plus "All (n)" |
 | 4.5 | T | Click a subtopic chip | List narrows to that subtopic. The retry draws only from it |
-| 4.6 | T | Check the start button | Reads "Retry N sentences" where N does not exceed the topic's round length setting (5, 10 or 20). Change the setting and recheck. With nothing to retry it reads "No sentences to retry" and is disabled |
-| 4.7 | T | Answer a retry question wrong | "Not quite" with the right answer, a "You answered ..." line, the subtopic rule and the sentence explanation. No sentence is repeated twice |
-| 4.8 | T | Answer a retry question correctly | Correct confirmation. The entry stays. Its retried and correct counts increase |
+| 4.6 | T | Check the size picker under "How many sentences?" | Offers 5, 10 and 20, only those that do not exceed the number of listed entries, plus "All N sentences" when N is between 2 and 19 and not one of them. Buttons read "5 sentences", "10 sentences" and so on. With 1 entry only "1 sentence" shows, with 3 entries only "All 3 sentences". A subtopic chip changes the count |
+| 4.7 | T | Answer a retry question wrong | "Not quite" with the right answer, a "You answered ..." line, the subtopic rule and the sentence explanation, then a correction step (typed input or the options, matching the mode). No sentence is repeated twice. Giving the right answer shows "Corrected" and removes the entry. A wrong correction clears the input and the entry stays. Moving on without correcting keeps it |
+| 4.8 | T | Answer a retry question correctly | "Correct" and "Removed from your notebook." The entry is gone from the list and the menu count drops by one |
 | 4.9 | T | Finish a retry session | "Retry complete" with "x of y correct". "Retry again" and "Review entries" work. Leaving everything unanswered shows "Retry skipped" |
 | 4.10 | B | Isolation. Normal mode, real data: note goal, streak, weekly recap, history, due counts, board tile progress. Run a retry session with right and wrong answers. Compare | Nothing changes except the entry's retry counts. In test mode do the same against test data |
 | 4.11 | T | Dismiss an entry | Only that entry leaves. The menu count drops by one. The control has an accessible name |
-| 4.12 | T | Retry one entry correctly three times | The entry is still in the notebook. Only Dismiss removes it |
+| 4.12 | T | Answer wrong, move on without correcting, retry again | The entry is still in the notebook with its retry count raised. Dismiss still removes it at any time |
 | 4.13 | N | Optional: import an older backup that has rule-only entries, then retry | The session fills with sentences from the entry's subtopic, no sentence repeats |
 | 4.14 | T | Reload and reopen the notebook | Entries and counts persist |
 | 4.15 | T | Backup, Reset all progress, Import backup | Notebook entries and counts restored |
