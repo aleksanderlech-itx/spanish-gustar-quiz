@@ -6234,8 +6234,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "My boss arrives at nine."
   },
   "12058": {
-    "spanish": "La jirafa es muy alta.",
-    "english": "The giraffe is very tall."
+    "spanish": "A los niños les encanta jugar en el parque.",
+    "english": "Children love to play in the park."
   },
   "12059": {
     "spanish": "El viaje dura tres horas.",
@@ -6266,7 +6266,7 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "I like the red dress."
   },
   "12066": {
-    "spanish": "Quiero un zumo de naraja.",
+    "spanish": "Quiero un zumo de naranja.",
     "english": "I would like an orange juice."
   },
   "12067": {
@@ -6310,8 +6310,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "Right now I am at home."
   },
   "12077": {
-    "spanish": "Quiero ahorrar dinero este año.",
-    "english": "I want to save money this year."
+    "spanish": "Tenemos que huir del fuego.",
+    "english": "We have to flee from the fire."
   },
   "12078": {
     "spanish": "No bebo alcohol.",
@@ -6322,8 +6322,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "Smoking is forbidden here."
   },
   "12080": {
-    "spanish": "Quiero una zanahoria cruda.",
-    "english": "I would like a raw carrot."
+    "spanish": "El humo sube por la chimenea.",
+    "english": "The smoke goes up the chimney."
   },
   "12081": {
     "spanish": "Quiero un helado de fresa.",
@@ -6394,8 +6394,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "I need a sharp knife."
   },
   "12098": {
-    "spanish": "Hago una tortilla de queso.",
-    "english": "I am making a cheese omelette."
+    "spanish": "Mi madre está cansada porque ella trabaja mucho.",
+    "english": "My mother is tired because she works a lot."
   },
   "12099": {
     "spanish": "Ayer estuve en casa todo el día.",
@@ -6410,8 +6410,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "I need your help."
   },
   "12102": {
-    "spanish": "Esta joya es muy antigua.",
-    "english": "This jewel is very old."
+    "spanish": "Esta ley es muy importante.",
+    "english": "This law is very important."
   },
   "12103": {
     "spanish": "Tengo un proyecto nuevo.",
@@ -6422,8 +6422,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "The clown makes the children laugh."
   },
   "12105": {
-    "spanish": "Desayuno un yogur con fruta.",
-    "english": "I have a yoghurt with fruit for breakfast."
+    "spanish": "Mañana yo voy a casa.",
+    "english": "Tomorrow I am going home."
   },
   "12106": {
     "spanish": "Mi hermano mayor vive en Madrid.",
@@ -6554,12 +6554,12 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "We live in the mountains."
   },
   "12138": {
-    "spanish": "El ferrocarril llega a las siete.",
-    "english": "The train arrives at seven."
+    "spanish": "Mi hermana estudia una carrera de medicina.",
+    "english": "My sister is studying a degree in medicine."
   },
   "12139": {
-    "spanish": "Hubo un terremoto anoche.",
-    "english": "There was an earthquake last night."
+    "spanish": "Cometí un error en el examen.",
+    "english": "I made a mistake in the exam."
   },
   "12140": {
     "spanish": "Vivo en España desde hace diez años.",
