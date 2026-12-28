@@ -5678,8 +5678,8 @@ export const SOURCED_QUIZ_PAIRS: Record<number, SourcedPair> = {
     "english": "If you studied medicine, you would be an excellent doctor."
   },
   "11069": {
-    "spanish": "Si el museo abriera los lunes, lo veríamos hoy.",
-    "english": "If the museum opened on Mondays, we would see it today."
+    "spanish": "Si el museo abriera los lunes, lo veríamos antes de volver a casa.",
+    "english": "If the museum opened on Mondays, we would see it before going home."
   },
   "11070": {
     "spanish": "Ustedes ahorrarían dinero si compraran los billetes por internet.",
