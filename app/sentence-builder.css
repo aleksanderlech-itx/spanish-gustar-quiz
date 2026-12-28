@@ -127,3 +127,8 @@
   background: none;
   cursor: pointer;
 }
+
+.sb-fix {
+  display: grid;
+  gap: var(--space-3);
+}

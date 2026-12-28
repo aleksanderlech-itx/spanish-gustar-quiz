@@ -17,8 +17,8 @@ import { updateStoredProgress } from "./stored-progress";
 import { recordActivityToday } from "./streak";
 import { markQuizCompleted, readQuizCompletion, repeatDueDate } from "./quiz-completion";
 import { moveFinishedToShelf } from "./board-state";
-import { readNotebookEntries, recordItemMistakes, settleRetry } from "./notebook";
-import { mistakesPath, ruleKeyFromParam } from "./notebook-retry";
+import { dismissEntry, readNotebookEntries, recordItemMistakes, settleRetry } from "./notebook";
+import { mistakesPath, retrySizeOptions, ruleKeyFromParam, sizeLabel } from "./notebook-retry";
 import { isTestMode, readJson } from "./storage";
 import { speak } from "./speak";
 import Results from "./results";
@@ -64,21 +64,36 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
   const [checked, setChecked] = useState<Answer | null>(null);
   const [history, setHistory] = useState<QuizResult[]>([]);
   const [finished, setFinished] = useState<QuizResult | null>(null);
-  const [state, setState] = useState<"round" | "filtered-done" | "set-done" | "no-mistakes">("round");
+  const [state, setState] = useState<"round" | "filtered-done" | "set-done" | "no-mistakes" | "pick">("round");
+  /** Notebook entries a retry can draw from, and the size of the last retry (so Retry again repeats it). */
+  const [retryAvailable, setRetryAvailable] = useState(0);
+  const [retryLength, setRetryLength] = useState(5);
+  /** The right answer being rebuilt after a wrong retry, and which sentences were corrected this way. */
+  const [fixPlaced, setFixPlaced] = useState<Placement>([]);
+  const [fixed, setFixed] = useState<boolean[]>([]);
+  const [fixMiss, setFixMiss] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [testMode, setTestMode] = useState(false);
   const checkRef = useRef<HTMLButtonElement | null>(null);
 
-  const startRound = useCallback((nextMode: Mode, stored: QuizResult[]) => {
+  const startRound = useCallback((nextMode: Mode, stored: QuizResult[], retrySize?: number) => {
     const settings = readTopicSettings(SENTENCE_BUILDER_ID);
     let items: RoundItem[] = [];
     if (nextMode === "retry") {
       const entries = readNotebookEntries().filter((entry) => entry.quizId === SENTENCE_BUILDER_ID && (!retryRule || entry.rule === ruleKeyFromParam(SENTENCE_BUILDER_ID, retryRule)));
-      items = shuffle(entries).slice(0, settings.roundLength).flatMap((entry) => {
+      const usable = shuffle(entries).flatMap((entry) => {
         const item = SENTENCE_BUILDER_ITEMS.find((candidate) => candidate.id === entry.questionId);
         return item ? [{ item, pool: shuffledPool(item), entryId: entry.id }] : [];
       });
-      setState(items.length ? "round" : "no-mistakes");
+      setRetryAvailable(usable.length);
+      if (retrySize === undefined) {
+        // The learner picks the size first (5, 10 or 20, as far as there are that many).
+        setState(usable.length ? "pick" : "no-mistakes");
+      } else {
+        items = usable.slice(0, retrySize);
+        setRetryLength(retrySize);
+        setState(items.length ? "round" : "no-mistakes");
+      }
     } else {
       const pool = availableQuestions(filteredItems(), stored, nextMode === "review");
       items = toRound(shuffle(pool).slice(0, settings.roundLength));
@@ -97,6 +112,9 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
     setAnswers(items.map(() => null));
     setChecked(null);
     setFinished(null);
+    setFixPlaced([]);
+    setFixed(items.map(() => false));
+    setFixMiss(false);
   }, [retryRule]);
 
   useEffect(() => {
@@ -191,6 +209,8 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
     }
     setIndex(index + 1);
     setPlaced([]);
+    setFixPlaced([]);
+    setFixMiss(false);
     setChecked(null);
     setAnnouncement("");
   };
@@ -260,7 +280,7 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
         <h1 className="results-heading">{finished.score} of {round.length} correct</h1>
         <p>Retries are practice only. They don&apos;t change your progress or today&apos;s goal.</p>
         <div className="results-actions">
-          <button type="button" className="primary" onClick={() => startRound("retry", history)}>Retry again</button>
+          <button type="button" className="primary" onClick={() => startRound("retry", history, retryLength)}>Retry again</button>
           <Link className="secondary" href="/">Back to board</Link>
         </div>
       </main>
@@ -278,6 +298,26 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
         standalone
         saveFailed={saveFailed}
       />
+    );
+  }
+
+  if (state === "pick") {
+    const sizes = retrySizeOptions(retryAvailable);
+    return (
+      <main className="app-shell">
+        <SiteHeader />
+        <section className="completion-card">
+          <p className="eyebrow">Mistakes retry</p>
+          <h2>How many sentences?</h2>
+          <p>Practice only: retries do not count toward today&apos;s goal. A correct sentence leaves your notebook.</p>
+          <div role="group" aria-label="Number of sentences to retry">
+            {sizes.map((size) => (
+              <button type="button" key={size} className="primary" onClick={() => startRound("retry", history, size)}>{sizeLabel(size, retryAvailable)}</button>
+            ))}
+            <Link className="secondary" href={backHref}>Back</Link>
+          </div>
+        </section>
+      </main>
     );
   }
 
@@ -445,6 +485,54 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
                 <button type="button" className="sb-speak" aria-label={`Listen to ${shownItem.spanish}`} onClick={() => speak(shownItem.spanish)}>🔊</button>
               </p>
               <p className="round-explain-body">{shownItem.explanation}</p>
+              {mode === "retry" && shownResult?.correct && !reviewing && <p className="round-explain-body">Removed from your notebook.</p>}
+              {mode === "retry" && !reviewing && shownResult && !shownResult.correct && current.entryId && (fixed[index] ? (
+                <p className="round-explain-body">Corrected. Removed from your notebook.</p>
+              ) : (
+                <div className="sb-fix">
+                  <p className="round-explain-body">Build the right sentence to remove it from your notebook, or move on to keep it.</p>
+                  <div className={`sb-line${fixMiss ? " sb-line-wrong" : ""}`} aria-label="Your correction" lang="es">
+                    {fixPlaced.length === 0 && <span className="sb-line-placeholder">Tap the words below in order</span>}
+                    {fixPlaced.map((tokenIndex, position) => (
+                      <button type="button" key={tokenIndex} className="sb-token sb-token-placed" aria-label={`${item.tokens[tokenIndex]}, placed ${position + 1}. Tap to return it.`} onClick={() => { setFixPlaced(unplace(fixPlaced, tokenIndex)); setFixMiss(false); }}>
+                        {item.tokens[tokenIndex]}
+                      </button>
+                    ))}
+                  </div>
+                  {fixMiss && <p className="round-explain-body" role="status">Not quite. Try again.</p>}
+                  <div className="sb-pool" role="group" aria-label="Words to place" lang="es">
+                    {current.pool.map((tokenIndex) => {
+                      const used = fixPlaced.includes(tokenIndex);
+                      return (
+                        <button type="button" key={tokenIndex} className={`sb-token${used ? " sb-token-used" : ""}${testMode && nextHintIndex(item, fixPlaced) === tokenIndex ? " sb-token-test-hint" : ""}`} disabled={used} aria-hidden={used} tabIndex={used ? -1 : 0} onClick={() => { setFixPlaced(place(fixPlaced, tokenIndex)); setFixMiss(false); }}>
+                          {item.tokens[tokenIndex]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="sb-tools">
+                    <button type="button" className="secondary" onClick={() => setFixPlaced(undo(fixPlaced))} disabled={!fixPlaced.length}>Undo</button>
+                    <button type="button" className="secondary" onClick={() => { setFixPlaced(reset()); setFixMiss(false); }} disabled={!fixPlaced.length}>Reset</button>
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={!isComplete(item, fixPlaced)}
+                      onClick={() => {
+                        if (isAccepted(item, tokensOf(item, fixPlaced))) {
+                          dismissEntry(current.entryId as string);
+                          setFixed((list) => list.map((value, i) => (i === index ? true : value)));
+                          setFixMiss(false);
+                        } else {
+                          setFixPlaced(reset());
+                          setFixMiss(true);
+                        }
+                      }}
+                    >
+                      Correct it
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
           <p className="sr-only" aria-live="polite">{announcement}</p>

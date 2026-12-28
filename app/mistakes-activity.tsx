@@ -7,7 +7,7 @@ import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
 import { readTopicSettings, type AnswerMode } from "./topic-settings";
 import { answerChoicesFor } from "./answer-choices";
 import { dismissEntry, readNotebookEntries, settleRetry, ruleLabel, type NotebookEntry } from "./notebook";
-import { buildRetrySession, mistakesTitle, retrySizeOptions, RETRY_SIZES, retryExplanation, ruleKeyFromParam, type RetryItem } from "./notebook-retry";
+import { buildRetrySession, mistakesTitle, retrySizeOptions, sizeLabel, retryExplanation, ruleKeyFromParam, type RetryItem } from "./notebook-retry";
 import RoundQuestion from "./round-question";
 import SiteHeader from "./site-header";
 import { isTestMode } from "./storage";
@@ -15,10 +15,6 @@ import { isTestMode } from "./storage";
 // The temporary mistakes activity for one quiz: shown while that quiz has notebook entries.
 // Practice only. Its one write is the notebook (settleRetry, dismissEntry); it never imports or
 // calls quiz history, the streak, completion or daily goal code, so nothing here counts toward them.
-
-/** "5 sentences", "1 sentence", or "All 7 sentences" for the button that retries every entry when that count is not 5, 10 or 20. */
-const sizeLabel = (size: number, available: number) =>
-  `${size === available && size > 1 && !RETRY_SIZES.includes(size) ? "All " : ""}${size} ${size === 1 ? "sentence" : "sentences"}`;
 
 const times = (n: number) => `${n} time${n === 1 ? "" : "s"}`;
 
