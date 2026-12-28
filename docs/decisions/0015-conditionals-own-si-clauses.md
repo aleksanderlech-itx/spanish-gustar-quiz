@@ -38,6 +38,9 @@ could repeat sentences and share Mistake notebook chips.
     conditional), and hubiera plus participle there (an accepted alternative);
   - the conditional of poder, querer or deber after a real condition (it
     softens an offer);
+  - the conditional in any result after a real condition (si llueve, nos
+    quedaríamos is heard as a softened offer): the wrong option there is the
+    imperfect indicative (nos quedábamos);
   - puedes, pudieras, quisiera or quería in a polite request.
 
 ## Consequences
