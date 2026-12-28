@@ -192,3 +192,8 @@ a.mistakes-chip {
   margin: 0;
   font-weight: 600;
 }
+
+.mistakes-fix {
+  display: grid;
+  gap: var(--space-2);
+}

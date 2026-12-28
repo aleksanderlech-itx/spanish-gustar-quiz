@@ -17,7 +17,7 @@ import { updateStoredProgress } from "./stored-progress";
 import { recordActivityToday } from "./streak";
 import { markQuizCompleted, readQuizCompletion, repeatDueDate } from "./quiz-completion";
 import { moveFinishedToShelf } from "./board-state";
-import { readNotebookEntries, recordItemMistakes, recordRetry } from "./notebook";
+import { readNotebookEntries, recordItemMistakes, settleRetry } from "./notebook";
 import { mistakesPath, ruleKeyFromParam } from "./notebook-retry";
 import { isTestMode, readJson } from "./storage";
 import { speak } from "./speak";
@@ -144,7 +144,7 @@ export default function SentenceBuilderRound({ retry = false, retryRule = null }
     setChecked(answer);
     setAnswers((list) => list.map((value, i) => (i === index ? answer : value)));
     announce(answer.correct ? "Correct." : `Not quite. The sentence is: ${item.spanish}`);
-    if (mode === "retry" && current.entryId) recordRetry(current.entryId, answer.correct);
+    if (mode === "retry" && current.entryId) settleRetry(current.entryId, answer.correct);
   };
 
   const finishRound = (final: Array<Answer | null>) => {

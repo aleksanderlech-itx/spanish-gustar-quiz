@@ -127,3 +127,4 @@ content. Each links to the record that explains it.
 | [0018](0018-one-stylesheet-per-thing-styled.md) | One stylesheet per thing styled, spacing on a 4px scale, two button variants | Accepted | 2026-12-09 |
 | [0019](0019-missed-weekend-keeps-streak.md) | A missed weekend does not break the streak | Accepted | 2026-12-09 |
 | [0020](0020-finished-means-the-sentences-it-had.md) | Finished means every sentence the quiz had when it was finished | Accepted | 2026-12-14 |
+| [0021](0021-retry-works-like-a-regular-round.md) | A mistakes retry settles like a regular round: right or corrected leaves the notebook | Accepted | 2026-12-28 |

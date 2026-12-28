@@ -6,13 +6,14 @@ import { QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
 import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
 import { readTopicSettings, type AnswerMode } from "./topic-settings";
 import { answerChoicesFor } from "./answer-choices";
-import { dismissEntry, readNotebookEntries, recordRetry, ruleLabel, type NotebookEntry } from "./notebook";
+import { dismissEntry, readNotebookEntries, settleRetry, ruleLabel, type NotebookEntry } from "./notebook";
 import { buildRetrySession, mistakesTitle, retrySizeOptions, RETRY_SIZES, retryExplanation, ruleKeyFromParam, type RetryItem } from "./notebook-retry";
 import RoundQuestion from "./round-question";
 import SiteHeader from "./site-header";
+import { isTestMode } from "./storage";
 
 // The temporary mistakes activity for one quiz: shown while that quiz has notebook entries.
-// Practice only. Its one write is the notebook (recordRetry, dismissEntry); it never imports or
+// Practice only. Its one write is the notebook (settleRetry, dismissEntry); it never imports or
 // calls quiz history, the streak, completion or daily goal code, so nothing here counts toward them.
 
 const times = (n: number) => `${n} time${n === 1 ? "" : "s"}`;
@@ -39,6 +40,9 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
   const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const [answers, setAnswers] = useState<Array<string | null>>([]);
   const [submitted, setSubmitted] = useState<boolean[]>([]);
+  /** Wrong answers the learner then corrected, by position in the session. */
+  const [corrected, setCorrected] = useState<boolean[]>([]);
+  const [fix, setFix] = useState("");
 
   const reload = () => setEntries(readNotebookEntries().filter((entry) => entry.quizId === quizId));
 
@@ -68,6 +72,8 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
     setChoiceSets(Object.fromEntries(session.map((item) => [item.question.id, answerChoicesFor(item.question)])));
     setAnswers(Array(session.length).fill(null));
     setSubmitted(Array(session.length).fill(false));
+    setCorrected(Array(session.length).fill(false));
+    setFix("");
     setIndex(0);
     setReviewIndex(null);
     setPhase("round");
@@ -89,10 +95,21 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
       if (isSubmitted) return;
       setAnswers((current) => current.map((value, i) => (i === index ? answer : value)));
       setSubmitted((current) => current.map((value, i) => (i === index ? true : value)));
-      recordRetry(entryId, isAnswerCorrect(answer, question));
+      settleRetry(entryId, isAnswerCorrect(answer, question));
+      setFix(isTestMode() ? question.answer : "");
+    };
+
+    const applyFix = (value: string) => {
+      if (!isAnswerCorrect(value, question)) {
+        setFix("");
+        return;
+      }
+      dismissEntry(entryId);
+      setCorrected((current) => current.map((done, i) => (i === index ? true : done)));
     };
 
     const goNext = () => {
+      setFix("");
       if (isLast) {
         reload();
         setPhase("done");
@@ -127,7 +144,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
         onReview={(i) => setReviewIndex(i < index ? i : null)}
         feedback={(isCorrect) => {
           if (isCorrect) {
-            return <p className="round-explain-body">Counted on this mistake. It stays in your notebook until you dismiss it.</p>;
+            return <p className="round-explain-body">Removed from your notebook.</p>;
           }
           const explanation = retryExplanation(quizId, shownQuestion, answers[shown] ?? "");
           return (
@@ -135,6 +152,25 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
               {explanation.given && <p className="round-explain-body">{explanation.given}</p>}
               {explanation.rule && <p className="round-explain-body">{explanation.rule}</p>}
               {explanation.sentence && <p className="round-explain-body">{explanation.sentence}</p>}
+              {shown === index && (corrected[shown] ? (
+                <p className="round-explain-body">Corrected. Removed from your notebook.</p>
+              ) : (
+                <div className="mistakes-fix">
+                  <p className="round-explain-body">Give the right answer to remove it from your notebook, or move on to keep it.</p>
+                  {mode === "choose" ? (
+                    <div className="mistakes-actions">
+                      {(choiceSets[shownQuestion.id] ?? answerChoicesFor(shownQuestion)).map((choice) => (
+                        <button type="button" key={choice} className="secondary mistakes-button" onClick={() => applyFix(choice)}>{choice}</button>
+                      ))}
+                    </div>
+                  ) : (
+                    <form className="mistakes-actions" onSubmit={(event) => { event.preventDefault(); applyFix(fix); }}>
+                      <input className="round-type-input" lang="es" value={fix} onChange={(event) => setFix(event.target.value)} aria-label="Right answer" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+                      <button type="submit" className="secondary mistakes-button">Correct it</button>
+                    </form>
+                  )}
+                </div>
+              ))}
             </>
           );
         }}
@@ -151,7 +187,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
         <p className="eyebrow-clay">Retry complete</p>
         <h1 className="results-heading">{answered ? `${correct} of ${answered} correct` : "Retry skipped"}</h1>
         <p className="mistakes-note">{PRACTICE_NOTE}</p>
-        <p className="mistakes-note">Entries stay in the notebook until you dismiss them.</p>
+        <p className="mistakes-note">Corrected and correct sentences left the notebook. The rest stay until you get them right or dismiss them.</p>
         <div className="mistakes-actions">
           {entries.length > 0 && <button type="button" className="primary mistakes-button" onClick={() => start()}>Retry again</button>}
           <button type="button" className="secondary mistakes-button" onClick={() => setPhase("overview")}>Review entries</button>
