@@ -882,7 +882,7 @@ body.quiz-library-open .loading {
 
 .tl-banner-mark {
   flex: none;
-  padding: 2px;
+  padding: var(--space-1);
   border-radius: 6px;
   background: #F8EDE1;
 }
