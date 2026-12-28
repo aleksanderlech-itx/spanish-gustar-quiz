@@ -97,3 +97,7 @@ export const retrySizeOptions = (available: number): number[] => {
   if (available > 0 && available <= Math.max(...RETRY_SIZES) && !fits.includes(available)) fits.push(available);
   return fits;
 };
+
+/** "5 sentences", "1 sentence", or "All 7 sentences" for the button that retries every entry when that count is not 5, 10 or 20. */
+export const sizeLabel = (size: number, available: number) =>
+  `${size === available && size > 1 && !RETRY_SIZES.includes(size) ? "All " : ""}${size} ${size === 1 ? "sentence" : "sentences"}`;
