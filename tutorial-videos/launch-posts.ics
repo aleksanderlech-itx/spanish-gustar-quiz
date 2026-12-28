@@ -248,10 +248,10 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:missing-letters-reel-20261229@spanish-quizz.es
+UID:missing-letters-reel-20270118@spanish-quizz.es
 DTSTAMP:20261004T160000Z
-DTSTART;TZID=Europe/Madrid:20261229T120000
-DTEND;TZID=Europe/Madrid:20261229T123000
+DTSTART;TZID=Europe/Madrid:20270118T120000
+DTEND;TZID=Europe/Madrid:20270118T123000
 SUMMARY:Post Reel: Missing Letters
 DESCRIPTION:Publish on Instagram and Facebook: Reel.\nOnly if missing lette
  rs is live on spanish-quizz.es. If the release slipped\, move this event b
@@ -273,10 +273,10 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:missing-letters-feed-20261231@spanish-quizz.es
+UID:missing-letters-feed-20270121@spanish-quizz.es
 DTSTAMP:20261004T160000Z
-DTSTART;TZID=Europe/Madrid:20261231T120000
-DTEND;TZID=Europe/Madrid:20261231T123000
+DTSTART;TZID=Europe/Madrid:20270121T120000
+DTEND;TZID=Europe/Madrid:20270121T123000
 SUMMARY:Post feed post: Missing Letters
 DESCRIPTION:Publish on Instagram and Facebook: Feed post.\nOnly if missing 
  letters is live on spanish-quizz.es. If the release slipped\, move this ev

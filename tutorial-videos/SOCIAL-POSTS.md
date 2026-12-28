@@ -25,8 +25,8 @@ Thursday as a reminder that carries the quiz question. Both are published at
 | Thu 19 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Feed post | `present-continuous-feed.mp4` | As planned |
 | Mon 14 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Reel | `sentence-builder-reel.mp4` | Published |
 | Thu 17 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Feed post | `sentence-builder-feed.mp4` | Published |
-| Tue 29 Dec 2026 | 12:00 CET | 7 | Missing Letters | #25 | Reel | `missing-letters-reel.mp4` | Prepared |
-| Thu 31 Dec 2026 | 12:00 CET | 7 | Missing Letters | #25 | Feed post | `missing-letters-feed.mp4` | Prepared |
+| Mon 18 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Reel | `missing-letters-reel.mp4` | Prepared |
+| Thu 21 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Feed post | `missing-letters-feed.mp4` | Prepared |
 | Mon 4 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Reel | `conditionals-reel.mp4` | Prepared |
 | Thu 7 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Feed post | `conditionals-feed.mp4` | Prepared |
 
@@ -40,8 +40,8 @@ Sentence Builder went live on 24 Nov 2026 and Conditionals, an off-roadmap activ
 on 28 Nov 2026. Their posts are scheduled after release: Sentence Builder on the
 Cycle 6 release week, Conditionals after the Christmas weeks.
 
-Missing Letters went live on 28 Dec 2026, its release day, so its Reel follows the next
-day and its feed post on the Thursday. The Conditionals posts keep their dates.
+Missing Letters went live on 28 Dec 2026. Its posts are scheduled after the Conditionals
+posts, on Mon 18 Jan and Thu 21 Jan 2027, at the owner's request.
 
 Madrid moves from CEST to CET on Sun 25 Oct, so 12:00 Madrid is 10:00 UTC in October
 and 11:00 UTC in November.
@@ -262,7 +262,7 @@ pixabay.com/music/salsa-old-school-salsa-03-499570/
 
 ## Cycle 7 · Missing Letters · live Mon 28 Dec 2026
 
-### Reel, Tue 29 Dec, 12:00, `missing-letters-reel.mp4`
+### Reel, Mon 18 Jan, 12:00, `missing-letters-reel.mp4`
 
 **Title:** Spanish spelling: the accent rule in 38 seconds
 
@@ -279,7 +279,7 @@ pixabay.com/music/salsa-old-school-salsa-03-499570/
 #LearnSpanish #SpanishSpelling #SpanishGrammar #SpanishTips #SpanishReels #AprenderEspañol #LanguageLearning #StudySpanish
 ```
 
-### Feed post, Thu 31 Dec, 12:00, `missing-letters-feed.mp4`
+### Feed post, Thu 21 Jan, 12:00, `missing-letters-feed.mp4`
 
 **Title:** New activity: Missing Letters
 
