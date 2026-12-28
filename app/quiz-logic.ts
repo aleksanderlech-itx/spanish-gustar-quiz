@@ -123,7 +123,9 @@ export const ruleForTense = () => {
 /** The sentence around the blank, ready to render: spaces only where the text
  * needs them (none after ¿ or before a comma) and the answer capitalized when
  * the blank opens a sentence. */
-export const sentenceParts = (question: { before: string; answer: string; after: string }) => {
+export const sentenceParts = (question: { before: string; answer: string; after: string; inWord?: boolean }) => {
+  // A blank inside a word keeps its text exactly as written: no spaces are added around the answer.
+  if (question.inWord) return { before: question.before, answer: question.answer, after: question.after };
   const before = question.before.trim();
   const after = question.after.trim();
   const opensSentence = !before || /[.?!¿¡]$/.test(before);

@@ -28,6 +28,9 @@ export type Question = {
   /** Shown in the empty blank instead of the group, e.g. the bare gerund
    * when the learner has to attach pronouns to it. */
   blankHint?: string;
+  /** The blank sits inside a word: `before` and `after` touch the answer with no space, and the sentence is
+   * `before + answer + after`. Set only by Missing Letters. */
+  inWord?: boolean;
   /** Set only by quizzes whose sentences differ in tense. */
   tense?: "present" | "preterite" | "imperfect";
 };
