@@ -864,3 +864,71 @@ body.quiz-library-open .loading {
     min-width: 0;
   }
 }
+
+/* Tense Ladder small strip, shown on the visit after the full card was closed. */
+.tl-banner-small {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin-bottom: var(--space-6);
+  padding: var(--space-2) var(--space-12) var(--space-2) var(--space-3);
+  border: 2px solid #2C2B29;
+  border-radius: 14px 20px 12px 20px;
+  background: #00625D;
+  color: #FFFAF3;
+}
+
+.tl-banner-mark {
+  flex: none;
+  padding: 2px;
+  border-radius: 6px;
+  background: #F8EDE1;
+}
+
+.tl-banner-small strong {
+  font-family: var(--font-display, inherit);
+  font-weight: var(--font-display-weight, 500);
+  font-size: 16px;
+}
+
+.tl-banner-small-text {
+  flex: 1;
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.tl-banner-small-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  font-size: 14px;
+  text-decoration: none;
+  background: #FFFAF3;
+  border-color: #FFFAF3;
+  color: #00625D;
+}
+
+.tl-banner-small .tl-banner-close {
+  top: 0;
+  bottom: 0;
+  right: var(--space-1);
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  .tl-banner-small {
+    flex-wrap: wrap;
+  }
+
+  .tl-banner-small strong {
+    flex: 1;
+  }
+
+  .tl-banner-small-text {
+    display: none;
+  }
+}
