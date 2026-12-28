@@ -14,6 +14,13 @@ import { isTestMode } from "./storage";
 
 const ACCENTS = ["á", "é", "í", "ó", "ú", "ñ"];
 
+/** The sentence around an in-word blank, split so the letters of the word on either side of the blank can be kept together. */
+const splitAroundWord = (before: string, after: string) => {
+  const start = /[\p{L}]+$/u.exec(before)?.[0] ?? "";
+  const end = /^[\p{L}]+/u.exec(after)?.[0] ?? "";
+  return { head: before.slice(0, before.length - start.length), start, end, tail: after.slice(end.length) };
+};
+
 const LEVEL_BADGE: Record<Question["level"], string> = {
   basic: "A1",
   intermediate: "A2",
@@ -159,6 +166,12 @@ export default function RoundQuestion({
 
   const blankPlaceholder = question.blankHint ?? (quiz.showInfinitiveBlank === false ? "?" : groupLabel(quizId, question.group));
   const sentence = sentenceParts(question);
+  const blank = (
+    <span className={`round-blank ${question.inWord ? "round-blank-inword " : ""}${isSubmitted ? "round-blank-filled" : ""}`}>
+      {isSubmitted ? sentence.answer : mode === "type" ? (typed || blankPlaceholder) : blankPlaceholder}
+    </span>
+  );
+  const wordSplit = splitAroundWord(sentence.before, sentence.after);
   const chartLabel = quiz.chartLabel ?? DEFAULT_CHART_LABEL;
   const isLast = index === total - 1;
   const isCorrect = picked !== null && isAnswerCorrect(picked, question);
@@ -233,9 +246,14 @@ export default function RoundQuestion({
           <span className="round-level-badge">{LEVEL_BADGE[question.level]}</span>
         </div>
         <p className="round-sentence" lang="es">
-          {sentence.before}<span className={`round-blank ${isSubmitted ? "round-blank-filled" : ""}`}>
-            {isSubmitted ? sentence.answer : mode === "type" ? (typed || blankPlaceholder) : blankPlaceholder}
-          </span>{sentence.after}
+          {question.inWord ? (
+            // A blank inside a word: the letters around it stay in one unbreakable piece, so the word never splits across lines.
+            <>
+              {wordSplit.head}<span className="round-word">{wordSplit.start}{blank}{wordSplit.end}</span>{wordSplit.tail}
+            </>
+          ) : (
+            <>{sentence.before}{blank}{sentence.after}</>
+          )}
         </p>
         <p className="round-translation" lang="en">{question.translation}</p>
       </section>

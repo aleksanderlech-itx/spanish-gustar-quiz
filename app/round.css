@@ -190,6 +190,21 @@
   color: var(--ink);
 }
 
+/* A blank inside a word holds one or two letters, so it is narrow and sits in the word. */
+.round-blank-inword {
+  min-width: 1.1em;
+  padding: 0 var(--space-1);
+}
+
+/* Once answered, the letters close up with the rest of the word. */
+.round-blank-inword.round-blank-filled {
+  padding: 0;
+}
+
+.round-word {
+  white-space: nowrap;
+}
+
 .round-answer-area {
   display: flex;
   flex: none;
