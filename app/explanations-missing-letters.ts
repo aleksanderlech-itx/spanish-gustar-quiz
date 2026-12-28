@@ -151,7 +151,7 @@ export const MISSING_LETTERS_EXPLANATIONS: Record<number, ItemExplanation> = {
   12145: { cue: "pequeño", explanation: "Pequeño ends in -eño, with the letter ñ for the ny sound." },
   12146: { cue: "otoño", explanation: "Otoño has ñ, the letter for the ny sound. Without the tilde, the sound would be different." },
   12147: { cue: "compañero", explanation: "Compañero has ñ, the letter for the ny sound, like compañía and montaña." },
-  12148: { cue: "cumpleaños", explanation: "Cumpleaños ends in año, which has ñ, the letter for the ny sound." },
+  12148: { cue: "cumpleaños", explanation: "Cumpleaños ends in años, which has ñ, the letter for the ny sound." },
   12149: { cue: "enseñar", explanation: "Enseñar has ñ, the letter for the ny sound, like seña and enseñanza." },
   12150: { cue: "baño", explanation: "Baño has ñ, the letter for the ny sound. Without the tilde, the sound would be different." },
 
