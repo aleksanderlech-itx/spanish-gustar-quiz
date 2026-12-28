@@ -130,6 +130,34 @@ test("conditionals choice mode offers the answer the test hint highlights, plus 
   }
 });
 
+test("a missing letters test session leaves every real key unchanged and writes only test keys", () => {
+  const realSeed = {
+    ...REAL_SEED,
+    "missing-letters-quiz-progress-v1": JSON.stringify([{ date: "2026-12-27T08:00:00.000Z", score: 4, percent: 80, questionIds: [12001, 12025, 12047, 12067, 12087], answers: [], missedIds: [12047], mode: "regular" }]),
+  };
+  const { localStorage } = install({ search: "?test=1", local: realSeed });
+  const before = snapshot(localStorage, false);
+  assert.equal(readTopicSettings("missing-letters").mode, "choose", "test mode starts in choice mode");
+  updateStoredProgress("missing-letters-quiz-progress-v1", () => [], (current) => [...current, { date: "2026-12-28T08:00:00.000Z", score: 5, percent: 100, questionIds: [12002, 12026, 12048, 12068, 12088], answers: [], missedIds: [], mode: "regular" }]);
+  recordActivityToday("missing-letters", new Date("2026-12-28T08:00:00"));
+  recordMistakes("missing-letters", [{ question: { id: 12047, group: "g-j" }, answer: "j" }]);
+  markQuizCompleted("missing-letters", new Date("2026-12-28T08:00:00"));
+  writeTopicSettings("missing-letters", { roundLength: 5, mode: "choose" });
+  assert.deepEqual(snapshot(localStorage, false), before);
+  assert.ok(snapshot(localStorage, true)[`${TEST_KEY_PREFIX}missing-letters-quiz-progress-v1`], "the round was saved in the test namespace");
+});
+
+test("missing letters choice mode offers the answer the test hint highlights, plus one different wrong option", async () => {
+  const { QUIZ_CONFIG } = await import("../app/quiz-config.ts");
+  // Choice mode offers the answer plus the sentence's distractors (app/answer-choices.ts), and
+  // round-question.tsx highlights the option equal to question.answer only in test mode. Type mode
+  // prefills question.answer in test mode, so a tester finishes it without a Spanish keyboard.
+  for (const question of QUIZ_CONFIG["missing-letters"].questions) {
+    assert.equal(question.distractors.length, 1, `#${question.id}: two options`);
+    assert.notEqual(question.distractors[0], question.answer, `#${question.id}: the highlighted answer is offered once`);
+  }
+});
+
 test("a Board test session (starter Board, Selection, Finished, Suggestion, Shelf add) leaves every real key unchanged", () => {
   const realSeed = { ...REAL_SEED, "spanish-quiz-board-v1": JSON.stringify({ onBoard: ["gustar", "flashcards"], known: ["gustar"], suggestion: null }) };
   const { localStorage } = install({ search: "?test=1", local: realSeed });

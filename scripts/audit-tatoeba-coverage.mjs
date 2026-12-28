@@ -13,6 +13,7 @@ import { REFLEXIVE_VERB_QUESTIONS } from "../app/reflexive-verbs-data.ts";
 import { PRESENT_PERFECT_QUESTIONS } from "../app/present-perfect-data.ts";
 import { PRESENT_CONTINUOUS_QUESTIONS } from "../app/present-continuous-data.ts";
 import { CONDITIONALS_QUESTIONS } from "../app/conditionals-data.ts";
+import { MISSING_LETTERS_QUESTIONS } from "../app/missing-letters-data.ts";
 import { FLASHCARD_VERBS } from "../app/flashcards-data.ts";
 
 const corpusPath = process.argv[2];
@@ -42,6 +43,7 @@ const quizzes = [
   ["present-perfect", PRESENT_PERFECT_QUESTIONS],
   ["present-continuous", PRESENT_CONTINUOUS_QUESTIONS],
   ["conditionals", CONDITIONALS_QUESTIONS],
+  ["missing-letters", MISSING_LETTERS_QUESTIONS],
 ];
 
 const fold = (value) => value.normalize("NFC").toLocaleLowerCase("es");

@@ -10,6 +10,7 @@ import { REFLEXIVE_VERB_QUESTIONS } from "../app/reflexive-verbs-data.ts";
 import { PRESENT_PERFECT_QUESTIONS } from "../app/present-perfect-data.ts";
 import { PRESENT_CONTINUOUS_QUESTIONS } from "../app/present-continuous-data.ts";
 import { CONDITIONALS_QUESTIONS } from "../app/conditionals-data.ts";
+import { MISSING_LETTERS_QUESTIONS } from "../app/missing-letters-data.ts";
 import { FLASHCARD_VERBS } from "../app/flashcards-data.ts";
 
 // Decision 0003 and 0020: a bank has "about 150" sentences, so tests set a floor, not an exact count.
@@ -35,6 +36,7 @@ const QUIZZES = [
   { name: "Present Perfect", questions: PRESENT_PERFECT_QUESTIONS },
   { name: "Present Continuous", questions: PRESENT_CONTINUOUS_QUESTIONS },
   { name: "Conditionals", questions: CONDITIONALS_QUESTIONS },
+  { name: "Missing Letters", questions: MISSING_LETTERS_QUESTIONS },
 ];
 
 test("each quiz dataset has about 150 questions", () => {

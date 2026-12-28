@@ -30,6 +30,7 @@ test("a rule key names the grammar point per quiz, and its label is the text sho
   assert.equal(labelFor({ ...baseQuestion, group: "irregular-participle" }, "present-perfect"), "Present perfect: irregular participle");
   assert.equal(labelFor({ ...baseQuestion, group: "irregular-gerund" }, "present-continuous"), "Present continuous: irregular gerund");
   assert.equal(labelFor({ ...baseQuestion, group: "past-unreal" }, "conditionals"), "Conditionals: past unreal");
+  assert.equal(labelFor({ ...baseQuestion, group: "b-v" }, "missing-letters"), "Missing letters: b or v");
   assert.equal(ruleLabel("sentence-builder", "ser-and-estar"), "Sentence Builder: ser and estar");
 });
 
@@ -78,6 +79,7 @@ test("every schema 2 rule label maps to its activity and rule key (decision 0017
     "Present perfect: haber not tener": ["present-perfect", "haber-not-tener"],
     "Present continuous: pronoun placement": ["present-continuous", "pronoun-placement"],
     "Conditionals: polite conditional": ["conditionals", "polite-conditional"],
+    "Missing letters: rr and ñ": ["missing-letters", "rr-and-ntilde"],
     Imperfect: ["preterite-imperfect", "imperfect"],
     "Gustar pattern: interesar": ["gustar", "interesar"],
     "Sentence Builder: present and past": ["sentence-builder", "present-and-past"],
