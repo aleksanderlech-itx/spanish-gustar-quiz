@@ -23,10 +23,15 @@ Thursday as a reminder that carries the quiz question. Both are published at
 | Thu 5 Nov 2026 | 12:00 CET | 3 | Present perfect | #69 | Feed post | `present-perfect-feed.mp4` | As planned |
 | Mon 16 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Reel | `present-continuous-reel.mp4` | As planned |
 | Thu 19 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Feed post | `present-continuous-feed.mp4` | As planned |
-| Mon 14 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Reel | `sentence-builder-reel.mp4` | Not yet |
-| Thu 17 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Feed post | `sentence-builder-feed.mp4` | Not yet |
-| Mon 4 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Reel | `conditionals-reel.mp4` | Not yet |
-| Thu 7 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Feed post | `conditionals-feed.mp4` | Not yet |
+| Mon 14 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Reel | `sentence-builder-reel.mp4` | Published |
+| Thu 17 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Feed post | `sentence-builder-feed.mp4` | Published |
+| Mon 4 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Reel | `conditionals-reel.mp4` | Prepared |
+| Thu 7 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Feed post | `conditionals-feed.mp4` | Prepared |
+| Mon 18 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Reel | `missing-letters-reel.mp4` | Prepared |
+| Thu 21 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Feed post | `missing-letters-feed.mp4` | Prepared |
+
+Published means posted. Prepared means the clip and caption are ready and wait for
+their date.
 
 Present continuous went live in production on 7 Nov 2026, nine days before its
 Reel. Every Cycle 2 to 4 Reel and post went out on its planned date.
@@ -34,6 +39,9 @@ Reel. Every Cycle 2 to 4 Reel and post went out on its planned date.
 Sentence Builder went live on 24 Nov 2026 and Conditionals, an off-roadmap activity,
 on 28 Nov 2026. Their posts are scheduled after release: Sentence Builder on the
 Cycle 6 release week, Conditionals after the Christmas weeks.
+
+Missing Letters went live on 28 Dec 2026. Its posts are scheduled after the Conditionals
+posts, on Mon 18 Jan and Thu 21 Jan 2027, at the owner's request.
 
 Madrid moves from CEST to CET on Sun 25 Oct, so 12:00 Madrid is 10:00 UTC in October
 and 11:00 UTC in November.
@@ -248,6 +256,58 @@ Quick check: No ___ lo digas. (Don't tell him.) Answer in the comments.
 pixabay.com/music/salsa-old-school-salsa-03-499570/
 
 #LearnSpanish #SpanishGrammar #SpanishWordOrder #SentenceBuilder #SpanishLessons #SpanishPractice #AprenderEspañol #SpanishQuiz #LanguageLearning #StudySpanish
+```
+
+---
+
+## Cycle 7 · Missing Letters · live Mon 28 Dec 2026
+
+### Reel, Mon 18 Jan, 12:00, `missing-letters-reel.mp4`
+
+**Title:** Spanish spelling: the accent rule in 38 seconds
+
+**Content:**
+
+```
+Avión, árbol, teléfono: the stress tells you where the accent goes. Can you fill the gap before the answer appears?
+
+New activity: about 150 words to spell, free at spanish-quizz.es
+
+🎵 Music: "Old School Salsa 03" by vjgalaxy from Pixabay
+pixabay.com/music/salsa-old-school-salsa-03-499570/
+
+#LearnSpanish #SpanishSpelling #SpanishGrammar #SpanishTips #SpanishReels #AprenderEspañol #LanguageLearning #StudySpanish
+```
+
+### Feed post, Thu 21 Jan, 12:00, `missing-letters-feed.mp4`
+
+**Title:** New activity: Missing Letters
+
+**Content:**
+
+```
+New on Spanish Quizzes: Missing Letters.
+
+Each word has one or two letters missing. Pick the right ones, or type them.
+
+What the quiz covers:
+Written accents: avión, árbol, teléfono. The stress decides.
+b or v, g or j, ll or y, z or c: the sound is the same, so you learn the letters with the word.
+The silent h: hacer, ahora, huevo.
+rr and ñ: guitarra, mañana.
+
+Two rules that always hold: mb is always b (cambiar) and nv is always v (invierno).
+
+About 150 words in Choose or Type mode, each with an English translation and an explanation. Accents count in Type mode. Free, no sign-up.
+
+Practise now at spanish-quizz.es
+
+Quick check: El coraz_n late más rápido. ó or o? Answer in the comments.
+
+🎵 Music: "Old School Salsa 03" by vjgalaxy from Pixabay
+pixabay.com/music/salsa-old-school-salsa-03-499570/
+
+#LearnSpanish #SpanishSpelling #SpanishGrammar #Ortografía #SpanishLessons #SpanishPractice #AprenderEspañol #SpanishQuiz #LanguageLearning #StudySpanish
 ```
 
 ---
