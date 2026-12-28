@@ -138,7 +138,9 @@ Known behavior: the notebook keeps the newest 500 entries by last miss. Covered 
 | 5.11 | T | Complete Friday and Saturday, skip Sunday, complete Monday | Saturday and Monday each add one |
 | 5.12 | T | Skip a Friday, or skip Monday after a weekend, then open the board the next day | The streak shows 0. Completing that day starts it at 1 |
 | 5.13 | T | Open the Board. Look below the pinned tile | A teal "Climb the Tense Ladder" card, labelled as another site, shows the verb ir in four tenses (voy, fui, he ido, iré). "Start with ir", with an external link icon, opens verbs.spanish-quizz.es in a new tab. The close button does not overlap the rungs. On a narrow screen the rungs stack under the text |
-| 5.14 | T | Close the Tense Ladder card, then reload | It stays hidden for the rest of the browser session and returns in a new session. Progress, streak and backup are unchanged |
+| 5.14 | T | Close the Tense Ladder card, then reload | It stays hidden for the rest of the browser session (the small strip comes next visit, see 5.15). Progress, streak and backup are unchanged |
+| 5.15 | T | Open the Board in a new browser session (close the tab, open the site again) | A small teal strip shows with the logo, "Tense Ladder", "Our other site: one verb, four tenses" and an Open button with an external link icon that opens verbs.spanish-quizz.es in a new tab. On a narrow screen the description is hidden and the close button stays clear of Open |
+| 5.16 | T | Close the strip, then open the Board in a new session | The banner never shows again. Clearing site data brings back the full card |
 
 ## 5a. Choosing activities (Board and Shelf)
 

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { appSessionStorage } from "./storage";
-
-export const TENSE_LADDER_URL = "https://verbs.spanish-quizz.es";
-export const TENSE_LADDER_BANNER_DISMISSED_KEY = "spanish-tense-ladder-banner-dismissed";
+import { appSessionStorage, appStorage } from "./storage";
+import {
+  bannerMode, parseCloses, TENSE_LADDER_CLOSED_THIS_VISIT_KEY, TENSE_LADDER_CLOSES_KEY, TENSE_LADDER_URL,
+  type TenseLadderBannerMode,
+} from "./tense-ladder-banner-state";
 
 /** The four rungs of the example verb, in ladder order. Colors match the Tense Ladder app. */
 const RUNGS = [
@@ -14,29 +15,67 @@ const RUNGS = [
   { tense: "Futuro", form: "iré", color: "#B9A3D6" },
 ];
 
-/** Promotes the separate Tense Ladder app on the Board. Closing it hides it for the rest of the browser session. */
+const ExternalIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 4h6v6" />
+    <path d="M20 4l-9 9" />
+    <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </svg>
+);
+
+/** Promotes the separate Tense Ladder app on the Board: the full card, then a small strip on the next visit,
+ * then nothing. See `tense-ladder-banner-state.ts`. */
 export default function TenseLadderBanner() {
-  const [visible, setVisible] = useState(false);
+  const [mode, setMode] = useState<TenseLadderBannerMode>("hidden");
 
   useEffect(() => {
+    let next: TenseLadderBannerMode;
     try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setVisible(appSessionStorage.getItem(TENSE_LADDER_BANNER_DISMISSED_KEY) !== "1");
+      next = bannerMode(
+        parseCloses(appStorage.getItem(TENSE_LADDER_CLOSES_KEY)),
+        appSessionStorage.getItem(TENSE_LADDER_CLOSED_THIS_VISIT_KEY) === "1",
+      );
     } catch {
-      setVisible(true);
+      next = "full";
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMode(next);
   }, []);
 
-  if (!visible) return null;
+  if (mode === "hidden") return null;
 
   const close = () => {
     try {
-      appSessionStorage.setItem(TENSE_LADDER_BANNER_DISMISSED_KEY, "1");
+      const closes = parseCloses(appStorage.getItem(TENSE_LADDER_CLOSES_KEY));
+      appStorage.setItem(TENSE_LADDER_CLOSES_KEY, String(closes + 1));
+      appSessionStorage.setItem(TENSE_LADDER_CLOSED_THIS_VISIT_KEY, "1");
     } catch {
       // Blocked storage: the banner simply returns on the next load.
     }
-    setVisible(false);
+    setMode("hidden");
   };
+
+  if (mode === "small") {
+    return (
+      <aside className="tl-banner-small" aria-label="Tense Ladder">
+        <svg className="tl-banner-mark" width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
+          <rect x="2" y="2" width="30" height="7" fill="#00625D" stroke="#2C2B29" strokeWidth="1.5" />
+          <rect x="2" y="13.5" width="30" height="7" fill="#C4553F" stroke="#2C2B29" strokeWidth="1.5" />
+          <rect x="2" y="25" width="30" height="7" fill="#F2A81D" stroke="#2C2B29" strokeWidth="1.5" />
+        </svg>
+        <strong>Tense Ladder</strong>
+        <span className="tl-banner-small-text">Our other site: one verb, four tenses</span>
+        <a className="primary tl-banner-small-cta" href={TENSE_LADDER_URL} target="_blank" rel="noreferrer">
+          Open
+          <ExternalIcon />
+          <span className="sr-only">(opens another site)</span>
+        </a>
+        <button type="button" className="tl-banner-close" onClick={close} aria-label="Close the Tense Ladder banner for good">
+          <span aria-hidden="true">×</span>
+        </button>
+      </aside>
+    );
+  }
 
   return (
     <aside className="tl-banner" aria-label="Tense Ladder">
@@ -45,7 +84,7 @@ export default function TenseLadderBanner() {
         <h2>Climb the Tense Ladder</h2>
         <p className="tl-banner-sub">Pick one verb and practice it in four tenses, rung by rung.</p>
         <a className="primary tl-banner-cta" href={TENSE_LADDER_URL} target="_blank" rel="noreferrer">Start with ir
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+          <ExternalIcon />
           <span className="sr-only">(opens another site)</span>
         </a>
       </div>
