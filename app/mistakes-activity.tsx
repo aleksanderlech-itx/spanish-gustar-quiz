@@ -7,7 +7,7 @@ import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
 import { readTopicSettings, type AnswerMode } from "./topic-settings";
 import { answerChoicesFor } from "./answer-choices";
 import { dismissEntry, readNotebookEntries, recordRetry, ruleLabel, type NotebookEntry } from "./notebook";
-import { buildRetrySession, mistakesTitle, retryExplanation, ruleKeyFromParam, type RetryItem } from "./notebook-retry";
+import { buildRetrySession, mistakesTitle, retrySizeOptions, RETRY_SIZES, retryExplanation, ruleKeyFromParam, type RetryItem } from "./notebook-retry";
 import RoundQuestion from "./round-question";
 import SiteHeader from "./site-header";
 
@@ -28,6 +28,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
   const [hydrated, setHydrated] = useState(false);
   const [entries, setEntries] = useState<NotebookEntry[]>([]);
   const [rule, setRule] = useState<string | null>(() => ruleKeyFromParam(quizId, initialRule));
+  /** The size of the last retry, so "Retry again" repeats it. */
   const [roundLength, setRoundLength] = useState(5);
   const [phase, setPhase] = useState<Phase>("overview");
   const [items, setItems] = useState<RetryItem[]>([]);
@@ -45,7 +46,6 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
     // The notebook lives only in this device's browser storage, which isn't readable until the client mounts.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     reload();
-    setRoundLength(readTopicSettings(quizId).roundLength);
     setHydrated(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quizId]);
@@ -55,12 +55,14 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
   const rules = [...new Set(entries.map((entry) => entry.rule))];
   const activeRule = rule && rules.includes(rule) ? rule : null;
   const listed = activeRule ? entries.filter((entry) => entry.rule === activeRule) : entries;
-  const preview = buildRetrySession(quizId, entries, quiz.questions, roundLength, activeRule);
 
-  const start = () => {
+  const sizes = retrySizeOptions(listed.length);
+
+  const start = (length: number = roundLength) => {
     const settings = readTopicSettings(quizId);
-    const session = buildRetrySession(quizId, readNotebookEntries(), quiz.questions, settings.roundLength, activeRule);
+    const session = buildRetrySession(quizId, readNotebookEntries(), quiz.questions, length, activeRule);
     if (!session.length) return;
+    setRoundLength(length);
     setMode(settings.mode);
     setItems(session);
     setChoiceSets(Object.fromEntries(session.map((item) => [item.question.id, answerChoicesFor(item.question)])));
@@ -151,7 +153,7 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
         <p className="mistakes-note">{PRACTICE_NOTE}</p>
         <p className="mistakes-note">Entries stay in the notebook until you dismiss them.</p>
         <div className="mistakes-actions">
-          {entries.length > 0 && <button type="button" className="primary mistakes-button" onClick={start}>Retry again</button>}
+          {entries.length > 0 && <button type="button" className="primary mistakes-button" onClick={() => start()}>Retry again</button>}
           <button type="button" className="secondary mistakes-button" onClick={() => setPhase("overview")}>Review entries</button>
           <Link className="secondary mistakes-button" href="/">Back to board</Link>
         </div>
@@ -219,13 +221,16 @@ export default function MistakesActivity({ quizId, initialRule = null }: { quizI
           </ul>
 
           <footer className="topic-detail-footer">
-            {preview.length ? (
-              <button type="button" className="primary topic-start mistakes-start" onClick={start}>
-                Retry {preview.length} {preview.length === 1 ? "sentence" : "sentences"}
-              </button>
-            ) : (
-              <span className="primary topic-start topic-start-disabled mistakes-start" aria-disabled="true">No sentences to retry</span>
-            )}
+            <div className="mistakes-size" role="group" aria-label="Number of sentences to retry">
+              <p className="mistakes-size-label">How many sentences?</p>
+              <div className="mistakes-actions">
+                {sizes.map((size) => (
+                  <button type="button" key={size} className="primary mistakes-button" onClick={() => start(size)}>
+                    {size === listed.length && !RETRY_SIZES.includes(size) ? `All ${size}` : size}
+                  </button>
+                ))}
+              </div>
+            </div>
           </footer>
         </>
       )}
