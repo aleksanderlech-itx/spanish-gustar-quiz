@@ -25,10 +25,10 @@ Thursday as a reminder that carries the quiz question. Both are published at
 | Thu 19 Nov 2026 | 12:00 CET | 4 | Present continuous | #70 | Feed post | `present-continuous-feed.mp4` | As planned |
 | Mon 14 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Reel | `sentence-builder-reel.mp4` | Published |
 | Thu 17 Dec 2026 | 12:00 CET | 5 | Sentence Builder | #72 | Feed post | `sentence-builder-feed.mp4` | Published |
-| Mon 18 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Reel | `missing-letters-reel.mp4` | Prepared |
-| Thu 21 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Feed post | `missing-letters-feed.mp4` | Prepared |
 | Mon 4 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Reel | `conditionals-reel.mp4` | Prepared |
 | Thu 7 Jan 2027 | 12:00 CET | Off-cycle | Conditionals | #180 | Feed post | `conditionals-feed.mp4` | Prepared |
+| Mon 18 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Reel | `missing-letters-reel.mp4` | Prepared |
+| Thu 21 Jan 2027 | 12:00 CET | 7 | Missing Letters | #25 | Feed post | `missing-letters-feed.mp4` | Prepared |
 
 Published means posted. Prepared means the clip and caption are ready and wait for
 their date.
