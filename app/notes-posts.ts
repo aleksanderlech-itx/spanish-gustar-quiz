@@ -4,6 +4,11 @@ export type NotesPost = { href: string; title: string; excerpt: string };
 
 export const NOTES_POSTS: NotesPost[] = [
   {
+    href: "/notes/missing-letters-mistakes",
+    title: "Spanish spelling: accents, b or v, g or j and 4 common mistakes",
+    excerpt: "Avión, not avion. The written accent rule in one table, the letters that sound alike, the silent h and the four slips that keep coming back.",
+  },
+  {
     href: "/notes/conditionals-mistakes",
     title: "Spanish conditionals: si clauses and 4 common mistakes",
     excerpt: "Si tuviera, not si tendría. The three kinds of si clause in one table, the polite conditional, the twelve irregular stems and the slips that keep coming back.",

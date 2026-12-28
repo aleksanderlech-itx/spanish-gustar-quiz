@@ -302,4 +302,31 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       },
     ],
   },
+  "missing-letters": {
+    paragraphs: [
+      "Spanish spelling follows the sound more closely than English does, but a handful of letters share a sound, so the ear cannot always decide. B and v are pronounced the same, g and j sound alike before e and i, ll and y often do too, and the h is never pronounced at all. Those are the blanks this quiz asks you to fill.",
+      "Each sentence has one word with one or two letters missing. In choose mode you pick between two spellings, in type mode you write the missing letters yourself, and an accent counts as part of the answer: avión needs the ó, and avion is marked wrong. The explanation after every answer names the rule or the word that decides it.",
+      "A few rules do settle a lot. A written accent follows the stress: words stressed on the last syllable and ending in a vowel, n or s take one (café, avión, inglés), words stressed on the next to last syllable and ending in another consonant take one (árbol, fácil), and words stressed three syllables from the end always do (teléfono, música). Mb is always b and nv is always v. The strong rolled r between vowels is rr, and ñ is its own letter.",
+      "This quiz has about 150 words, split into written accents, b or v, g or j, silent h, ll or y, c, z, qu and x, and rr or ñ, from A2 to B1. Use the spelling chart when you are stuck, and the Mistake notebook brings back the spellings you missed.",
+    ],
+    examples: sourcedExamples([12001, 12025, 12036, 12047, 12067, 12129]),
+    faq: [
+      {
+        question: "If b and v sound the same, how do I know which one to write?",
+        answer: "Mostly you learn it with the word. A few rules help: mb is always b (cambiar) and nv is always v (invierno), the imperfect of -ar verbs ends in -aba, and verbs ending in -bir take b except vivir, servir and hervir.",
+      },
+      {
+        question: "When does a Spanish word need a written accent?",
+        answer: "It depends on where the stress falls. Stressed on the last syllable and ending in a vowel, n or s: accent (café, avión). Stressed on the next to last syllable and ending in another consonant: accent (árbol). Stressed three syllables from the end: always an accent (teléfono).",
+      },
+      {
+        question: "Is the Spanish h ever pronounced?",
+        answer: "Not in Spanish words: hacer, hombre and ahora are said without it. It only sounds in a few borrowed words such as hámster. In this quiz the h is a letter you learn with the word.",
+      },
+      {
+        question: "Do I have to type the accents in type mode?",
+        answer: "Yes. The accent is part of the spelling, so avion is marked wrong where avión is asked. The accent keys under the answer box give you á, é, í, ó, ú and ñ without a Spanish keyboard.",
+      },
+    ],
+  },
 };
