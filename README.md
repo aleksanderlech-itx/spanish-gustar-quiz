@@ -10,7 +10,7 @@ additional lessons can reuse the same shell.
 
 ## Prerequisites
 
-- Node.js `>=22.13.0`
+- Node.js `>=22.19.0`
 - Linux with `flock`, `curl`, and GNU `timeout`
 
 ## Cloudflare Pages deployment
@@ -24,7 +24,7 @@ In Cloudflare Dashboard:
 
 1. Create or open a Pages project connected to
    `aleksanderlech-itx/spanish-gustar-quiz`.
-2. Use the repository's build command, `npm run build`, and Node.js `22.13.0`
+2. Use the repository's build command, `npm run build`, and Node.js `22.19.0`
    or newer.
 3. Add `spanish-quizz.es` under Pages project **Custom domains**.
 4. If the domain is not already managed by Cloudflare, apply the DNS records
