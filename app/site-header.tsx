@@ -1,12 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import Link from "next/link";
 import Logo from "./logo";
-import Drawer from "./drawer";
 import { useTheme } from "./use-theme";
 import { SunIcon, MoonIcon } from "./theme-icons";
 import { SITE_CONFIG } from "./site-config";
+
+// The drawer reads every question bank for history and weak areas, so it loads on first use (issue #145).
+const loadDrawer = () => import("./drawer");
+const Drawer = lazy(loadDrawer);
 
 /** The same hamburger/logo/theme-toggle header as the home board, reused on every
  * other page so identity and the menu (progress, notebook, backup, settings) are
@@ -15,11 +18,17 @@ import { SITE_CONFIG } from "./site-config";
 export default function SiteHeader() {
   const { theme, toggleTheme } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Mounted from the first open on; it renders nothing while closed.
+  const [drawerRequested, setDrawerRequested] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement | null>(null);
 
   return (
     <>
-      <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} returnFocusRef={hamburgerRef} />
+      {drawerRequested && (
+        <Suspense fallback={null}>
+          <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} returnFocusRef={hamburgerRef} />
+        </Suspense>
+      )}
       <header className="board-header site-header">
         <button
           type="button"
@@ -28,7 +37,12 @@ export default function SiteHeader() {
           aria-haspopup="dialog"
           aria-expanded={drawerOpen}
           ref={hamburgerRef}
-          onClick={() => setDrawerOpen(true)}
+          onPointerEnter={() => void loadDrawer()}
+          onFocus={() => void loadDrawer()}
+          onClick={() => {
+            setDrawerRequested(true);
+            setDrawerOpen(true);
+          }}
         >
           <span className="hamburger-icon" aria-hidden="true"><span /><span /><span /></span>
         </button>

@@ -22,6 +22,12 @@ test("drawer links to How to Use and keeps it keyboard-focusable", async () => {
 
 test("home board is scoped to the root path so content routes render on their own", async () => {
   const source = await readFile(new URL("../app/quiz-selector.tsx", import.meta.url), "utf8");
+  const route = await readFile(new URL("../app/board-route.ts", import.meta.url), "utf8");
+  const gate = await readFile(new URL("../app/board-gate.tsx", import.meta.url), "utf8");
   assert.match(source, /usePathname/);
-  assert.match(source, /const open = pathname === "\/"/);
+  assert.match(source, /const open = isBoardRoute\(pathname, params\);/);
+  assert.match(route, /pathname === "\/"/);
+  // The layout loads the Board only on the home route (issue #145), with the same rule.
+  assert.match(gate, /isBoardRoute\(pathname, params\)/);
+  assert.match(gate, /lazy\(\(\) => import\("\.\/quiz-selector"\)\)/);
 });

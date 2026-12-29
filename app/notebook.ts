@@ -1,5 +1,5 @@
 import type { Question } from "./quiz-data";
-import { QUIZ_CONFIG, type QuizId } from "./quiz-config.ts";
+import { QUIZ_META, type QuizId } from "./quiz-meta.ts";
 import type { ProgressActivityId } from "./activity-registry.ts";
 import { SENTENCE_BUILDER_ID, sentenceBuilderRuleLabel } from "./sentence-builder-config.ts";
 import { ruleFromSchema2Label } from "./schema-2-labels.ts";
@@ -36,11 +36,11 @@ export const NOTEBOOK_VERSION = 2;
 export const NOTEBOOK_CAP = 500;
 
 /** The stable key of the grammar point a missed question exercises: declared by each quiz (issues #151, #158). */
-export const ruleKeyFor = (question: Question, quizId: QuizId): string => QUIZ_CONFIG[quizId].ruleKey(question);
+export const ruleKeyFor = (question: Question, quizId: QuizId): string => QUIZ_META[quizId].ruleKey(question);
 
 /** The text shown for a rule key: notebook chips, the mistakes activity and the results screen. */
 export const ruleLabel = (activityId: ProgressActivityId, key: string): string =>
-  activityId === SENTENCE_BUILDER_ID ? sentenceBuilderRuleLabel(key) : QUIZ_CONFIG[activityId].ruleLabel(key);
+  activityId === SENTENCE_BUILDER_ID ? sentenceBuilderRuleLabel(key) : QUIZ_META[activityId].ruleLabel(key);
 
 /** A stored rule from before schema 3, when the label was stored: its activity and key. A label no
  * activity claims stays as it is, under gustar, as v1 did. */

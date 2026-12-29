@@ -1,4 +1,4 @@
-import { QUIZ_CONFIG, QUIZ_IDS } from "./quiz-config.ts";
+import { QUIZ_META, QUIZ_IDS } from "./quiz-meta.ts";
 import { STREAK_STORAGE_KEYS } from "./streak.ts";
 import { QUIZ_COMPLETION_STORAGE_KEYS } from "./quiz-completion.ts";
 import { NOTEBOOK_KEY, upgradeNotebookToRuleKeys } from "./notebook.ts";
@@ -106,8 +106,8 @@ const GUARDS = {
 
 /** Every key a backup carries and a reset clears, with its shape check. */
 export const BACKUP_KEYS: readonly KeySpec[] = [
-  ...QUIZ_IDS.map((id): KeySpec => ({ key: QUIZ_CONFIG[id].storageKey, format: "json", guard: GUARDS.quizHistory })),
-  ...QUIZ_IDS.map((id): KeySpec => ({ key: QUIZ_CONFIG[id].filterKey, format: "json", guard: GUARDS.settings })),
+  ...QUIZ_IDS.map((id): KeySpec => ({ key: QUIZ_META[id].storageKey, format: "json", guard: GUARDS.quizHistory })),
+  ...QUIZ_IDS.map((id): KeySpec => ({ key: QUIZ_META[id].filterKey, format: "json", guard: GUARDS.settings })),
   ...QUIZ_IDS.map((id): KeySpec => ({ key: topicSettingsKey(id), format: "json", guard: GUARDS.settings })),
   { key: SENTENCE_BUILDER_STORAGE_KEY, format: "json", guard: GUARDS.quizHistory },
   { key: SENTENCE_BUILDER_FILTER_KEY, format: "json", guard: GUARDS.settings },
