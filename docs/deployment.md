@@ -52,6 +52,7 @@ PR preview Workers deploy to their default `*.workers.dev` subdomain and don't n
 - `.github/workflows/pr-preview.yml` builds (it does not repeat the tests, CI runs those) and deploys/updates a preview Worker on every PR push, comments the URL, and deletes the preview Worker when the PR closes.
 - `.github/workflows/branch-cleanup.yml` deletes a PR's head branch once it's merged.
 - `.github/workflows/deploy-production.yml` deploys `main` to production with `wrangler deploy --env production`, but only when manually triggered via GitHub Actions `workflow_dispatch`: never automatically on push. The job runs only on `main`: starting it from another branch skips it. After the deploy it requests `/`, `/robots.txt` and `/gustar` on the production domain and fails the run on any non-200.
+- `.github/dependabot.yml` opens one grouped PR a week for npm minor and patch updates and one for GitHub Actions. Major updates (for example `vinext`) are not grouped and need a deliberate decision. Check the preview of every update PR before merging.
 - Actions are pinned to commit SHAs, with the tag in a comment. To update one, look up the new tag's SHA with `git ls-remote --tags https://github.com/<owner>/<repo>.git <tag>` and change both.
 
 ## Wrangler
