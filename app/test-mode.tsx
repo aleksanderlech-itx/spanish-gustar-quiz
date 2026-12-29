@@ -74,6 +74,8 @@ export default function TestMode() {
     forgetTestModeForTab();
     const url = new URL(window.location.href);
     url.searchParams.delete(TEST_MODE_PARAM);
+    // A full page load is intended: leaving test mode must reset all in-memory state.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(`${url.pathname}${url.search}${url.hash}`);
   };
 
