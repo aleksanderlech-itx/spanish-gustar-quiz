@@ -20,7 +20,7 @@ import "./consent.css";
 import "./site-footer.css";
 import "./sentence-builder.css";
 import StoredDataUpgrade from "./stored-data-upgrade";
-import QuizSelector from "./quiz-selector";
+import BoardGate from "./board-gate";
 import TestMode from "./test-mode";
 import AnalyticsScripts from "./analytics-scripts";
 import ConsentBanner from "./consent-banner";
@@ -121,7 +121,7 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <TestMode />
         </Suspense>
-        <QuizSelector />
+        <BoardGate />
         {children}
         <SiteFooter />
         <ConsentBanner />

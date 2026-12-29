@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ACTIVITY_REGISTRY, PROGRESS_ACTIVITY_IDS, findActivity, type ActivityId, type ActivityRegistryEntry, type ProgressActivityId } from "./activity-registry";
+import { isBoardRoute } from "./board-route";
 import { useTheme } from "./use-theme";
 import { orderBoard, type BoardTileProgress } from "./board";
 import { readStreakSummary, mergeActivityDays, dayKey, readFlashcardDaysReviewed, ACTIVITY_IDS, type StreakSummary } from "./streak";
@@ -184,7 +185,7 @@ export default function QuizSelector() {
   // rendering the board behind them.
   const pathname = usePathname();
   const params = useSearchParams();
-  const open = pathname === "/" && !params.has("quiz") && params.get("play") !== "1";
+  const open = isBoardRoute(pathname, params);
   const [ready, setReady] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);

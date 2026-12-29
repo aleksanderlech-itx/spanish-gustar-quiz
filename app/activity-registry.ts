@@ -1,4 +1,4 @@
-import { QUIZ_CONFIG, QUIZ_IDS, QUIZ_SLUGS, quizPath, isQuizId, type QuizId } from "./quiz-config.ts";
+import { QUIZ_META, QUIZ_IDS, QUIZ_SLUGS, quizPath, isQuizId, type QuizId } from "./quiz-meta.ts";
 
 import {
   SENTENCE_BUILDER_DESCRIPTION, SENTENCE_BUILDER_ICON_PATH, SENTENCE_BUILDER_ID, SENTENCE_BUILDER_INTRODUCED_ON,
@@ -15,7 +15,7 @@ export type ActivityType = "fill-in-blank" | "flashcards" | "sentence-builder";
  * One entry per activity on the homepage board: enough metadata to drive the
  * selector, navigation and progress lookups without each of those hardcoding
  * the list of activities themselves. Fill-in-the-blank entries are derived
- * from QUIZ_CONFIG (the single source for that content) rather than repeated
+ * from QUIZ_META (the single source for that content) rather than repeated
  * here; flashcards is the one activity that isn't quiz-shaped.
  */
 export type ActivityRegistryEntry = {
@@ -38,13 +38,13 @@ const quizActivities: ActivityRegistryEntry[] = QUIZ_IDS.map((id) => ({
   id,
   slug: QUIZ_SLUGS[id],
   path: quizPath(id),
-  title: QUIZ_CONFIG[id].title.replace(" Quiz", ""),
-  shortDescription: QUIZ_CONFIG[id].copy,
+  title: QUIZ_META[id].title.replace(" Quiz", ""),
+  shortDescription: QUIZ_META[id].copy,
   activityType: "fill-in-blank",
   icon: "quiz",
-  storageKey: QUIZ_CONFIG[id].storageKey,
-  iconPath: QUIZ_CONFIG[id].iconPath,
-  introducedOn: QUIZ_CONFIG[id].introducedOn,
+  storageKey: QUIZ_META[id].storageKey,
+  iconPath: QUIZ_META[id].iconPath,
+  introducedOn: QUIZ_META[id].introducedOn,
 }));
 
 const sentenceBuilderActivity: ActivityRegistryEntry = {
