@@ -1,6 +1,7 @@
-import { isGustarQuestion, type Question } from "./quiz-data.ts";
-import type { QuizId } from "./quiz-config";
-import { IRREGULAR_CONDITIONAL_STEMS } from "./conditionals-data.ts";
+import { isGustarQuestion } from "./question-kinds.ts";
+import type { Question } from "./quiz-data.ts";
+import type { QuizId } from "./quiz-meta";
+import { IRREGULAR_CONDITIONAL_STEMS } from "./conditionals-stems.ts";
 
 // Fallback explanations, one rule per subtopic, that name the item's cue when it
 // has one. Every quiz item has its own explanation (app/explanations-<topic>.ts);

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
+import { quizPath, type QuizId } from "./quiz-meta";
+import { useQuizConfig } from "./quiz-bank-context";
 import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
 import { readTopicSettings, type AnswerMode } from "./topic-settings";
 import { answerChoicesFor } from "./answer-choices";
@@ -23,7 +24,7 @@ const PRACTICE_NOTE = "Practice only: retries do not count toward today's goal, 
 type Phase = "overview" | "round" | "done";
 
 export default function MistakesActivity({ quizId, initialRule = null }: { quizId: QuizId; initialRule?: string | null }) {
-  const quiz = QUIZ_CONFIG[quizId];
+  const quiz = useQuizConfig(quizId);
   const title = mistakesTitle(quizId);
 
   const [hydrated, setHydrated] = useState(false);

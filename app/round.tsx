@@ -2,9 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { type Question } from "./quiz-data";
+import type { Question } from "./quiz-data";
 import { availableQuestions, clearRegularHistory, filterQuestions, getMissedIds, scoreRound, validHistory, type QuizResult } from "./quiz-logic";
-import { groupKeys, QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
+import { quizPath, type QuizId } from "./quiz-meta";
+import { groupKeysOf } from "./quiz-bank";
+import { useQuizConfig } from "./quiz-bank-context";
 import { recordActivityToday } from "./streak";
 import { markQuizCompleted, readQuizCompletion, repeatDueDate } from "./quiz-completion";
 import { moveFinishedToShelf } from "./board-state";
@@ -32,7 +34,7 @@ const presentOnlyHistory = (items: Result[], questions: Question[]) => items.fla
 });
 
 export default function Round({ quizId, standalone = false }: { quizId: QuizId; standalone?: boolean }) {
-  const quiz = QUIZ_CONFIG[quizId];
+  const quiz = useQuizConfig(quizId);
   const { questions, storageKey } = quiz;
 
   const [hydrated, setHydrated] = useState(false);
@@ -56,7 +58,7 @@ export default function Round({ quizId, standalone = false }: { quizId: QuizId; 
   const missedIds = useMemo(() => getMissedIds(history), [history]);
 
   const startRound = (missedOnly: boolean, sourceHistory: Result[]) => {
-    const filteredQuestions = filterQuestions(questions, readQuizFilters(quiz.filterKey, groupKeys(quizId)));
+    const filteredQuestions = filterQuestions(questions, readQuizFilters(quiz.filterKey, groupKeysOf(quiz.forms)));
     let pool = availableQuestions(filteredQuestions, sourceHistory, missedOnly);
     if (missedOnly && pool.length === 0) {
       missedOnly = false;

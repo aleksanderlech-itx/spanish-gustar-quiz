@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { DEFAULT_CHART_LABEL, DEFAULT_FILTER_LABEL, groupKeys, groupLabel, QUIZ_CONFIG, type QuizId } from "./quiz-config";
+import { DEFAULT_CHART_LABEL, DEFAULT_FILTER_LABEL, groupLabel, type QuizId } from "./quiz-meta";
+import { groupKeysOf } from "./quiz-bank";
+import { useQuizConfig } from "./quiz-bank-context";
 import { emptyQuizProgress, readQuizProgress, type QuizProgress } from "./quiz-progress";
 import { DEFAULT_SETTINGS, readTopicSettings, writeTopicSettings, type AnswerMode, type RoundLength } from "./topic-settings";
 import { filterQuestions, type QuizFilters } from "./quiz-logic";
 import { DEFAULT_FILTERS, readQuizFilters, writeQuizFilters } from "./quiz-filters";
-import { quizPath } from "./quiz-config";
+import { quizPath } from "./quiz-meta";
 import TopicExplainer from "./topic-explainer";
 import { QUIZ_CONTENT } from "./quiz-content";
 import { ActivityChips, SkipLink } from "./activity-chrome";
@@ -21,7 +23,7 @@ const LEVELS: Array<QuizFilters["level"]> = ["all", "basic", "intermediate", "ad
  * never on the home board, where this same component renders behind the board (display:none)
  * for the default `?quiz=` state. */
 export default function TopicDetail({ quizId, standalone = false }: { quizId: QuizId; standalone?: boolean }) {
-  const quiz = QUIZ_CONFIG[quizId];
+  const quiz = useQuizConfig(quizId);
   const filterLabel = quiz.filterLabel ?? DEFAULT_FILTER_LABEL;
   const [progress, setProgress] = useState<QuizProgress>(() => emptyQuizProgress(quiz.questions.length));
   // Start with the same defaults on the server and the first client render.
@@ -32,10 +34,10 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
   useEffect(() => {
     // Browser storage is unavailable during the server render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setProgress(readQuizProgress(quizId));
+    setProgress(readQuizProgress(quizId, quiz.questions.length));
     setSettings(readTopicSettings(quizId));
-    setFilters(readQuizFilters(quiz.filterKey, groupKeys(quizId)));
-  }, [quizId, quiz.filterKey]);
+    setFilters(readQuizFilters(quiz.filterKey, groupKeysOf(quiz.forms)));
+  }, [quizId, quiz.filterKey, quiz.forms, quiz.questions.length]);
 
   const updateSettings = (next: Partial<{ roundLength: RoundLength; mode: AnswerMode }>) => {
     setSettings((current) => {
@@ -127,7 +129,7 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
             <span>{filterLabel.label}</span>
             <select value={filters.verb} onChange={(event) => updateFilters({ verb: event.target.value })}>
               <option value="all">{filterLabel.all}</option>
-              {groupKeys(quizId).map((key) => <option value={key} key={key}>{groupLabel(quizId, key)}</option>)}
+              {groupKeysOf(quiz.forms).map((key) => <option value={key} key={key}>{groupLabel(quizId, key)}</option>)}
             </select>
           </label>
         </div>

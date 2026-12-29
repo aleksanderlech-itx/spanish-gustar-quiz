@@ -1,5 +1,5 @@
 import { getMissedIds, type QuizResult } from "./quiz-logic";
-import { QUIZ_CONFIG, type QuizId } from "./quiz-config";
+import { QUIZ_META, type QuizId } from "./quiz-meta";
 import { readTopicSettings } from "./topic-settings";
 import { dayKey } from "./streak";
 import type { BoardTileProgress } from "./board";
@@ -39,8 +39,8 @@ export const readHistoryProgress = (storageKey: string, total: number): QuizProg
 };
 
 /** Derives board/topic-detail progress from the grammar quiz's own stored history. */
-export const readQuizProgress = (quizId: QuizId): QuizProgress =>
-  readHistoryProgress(QUIZ_CONFIG[quizId].storageKey, QUIZ_CONFIG[quizId].questions.length);
+export const readQuizProgress = (quizId: QuizId, total: number): QuizProgress =>
+  readHistoryProgress(QUIZ_META[quizId].storageKey, total);
 
 export type DailyRoundProgress = { correct: number; roundLength: number; percent: number; done: boolean };
 
@@ -51,7 +51,7 @@ export type DailyRoundProgress = { correct: number; roundLength: number; percent
  * today, whatever the score, since finishing the round is what meets the goal.
  */
 export const readDailyRoundProgress = (quizId: QuizId): DailyRoundProgress =>
-  readDailyRoundProgressFor(QUIZ_CONFIG[quizId].storageKey, quizId);
+  readDailyRoundProgressFor(QUIZ_META[quizId].storageKey, quizId);
 
 /** Today's round for any Activity with rounds: its storage key, and the id its round length is saved under. */
 export const readDailyRoundProgressFor = (storageKey: string, settingsId: string): DailyRoundProgress => {

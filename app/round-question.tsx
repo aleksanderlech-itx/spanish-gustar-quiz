@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import Link from "next/link";
-import { type Question } from "./quiz-data";
+import type { Question } from "./quiz-data";
 import { isAnswerCorrect, sentenceParts } from "./quiz-logic";
-import { DEFAULT_CHART_LABEL, groupLabel, QUIZ_CONFIG, type QuizId } from "./quiz-config";
+import { DEFAULT_CHART_LABEL, groupLabel, type QuizId } from "./quiz-meta";
+import { useQuizConfig } from "./quiz-bank-context";
 import type { AnswerMode } from "./topic-settings";
 import VerbChart from "./verb-chart";
 import { SkipLink } from "./activity-chrome";
@@ -79,7 +80,7 @@ export default function RoundQuestion({
   /** The feedback body once answered; defaults to the sentence's own explanation. */
   feedback?: (isCorrect: boolean) => ReactNode;
 }) {
-  const quiz = QUIZ_CONFIG[quizId];
+  const quiz = useQuizConfig(quizId);
   const [typed, setTyped] = useState("");
   const [showChart, setShowChart] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);

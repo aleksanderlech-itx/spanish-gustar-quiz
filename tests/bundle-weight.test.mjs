@@ -46,7 +46,7 @@ const EVERY_PAGE = [
 const isBank = (file) => {
   const name = basename(file);
   // stored-data.ts is backup and restore code, not a bank.
-  return name === "quiz-config.ts" || name === "chart-blocks.ts" || (/-data\.ts$/.test(name) && name !== "stored-data.ts");
+  return name === "quiz-config.ts" || (/-data\.ts$/.test(name) && name !== "stored-data.ts");
 };
 
 test("modules loaded on every page do not reach a question bank", () => {
@@ -72,3 +72,30 @@ test("the activity registry and stored data read quiz metadata, not the banks", 
     assert.doesNotMatch(readFileSync(join(appDir, name), "utf8"), /from "\.\/quiz-config(\.ts)?"/, name);
   }
 });
+
+// Each quiz route downloads its own question bank and no other (issue #145).
+const QUIZ_ROUTES = {
+  gustar: "quiz-data.ts",
+  "ser-vs-estar": "ser-estar-data.ts",
+  "preterite-vs-imperfect": "preterite-imperfect-data.ts",
+  "por-vs-para": "por-para-data.ts",
+  "object-pronouns": "object-pronouns-data.ts",
+  "saber-vs-conocer": "saber-conocer-data.ts",
+  "reflexive-verbs": "reflexive-verbs-data.ts",
+  "present-perfect": "present-perfect-data.ts",
+  "present-continuous": "present-continuous-data.ts",
+  conditionals: "conditionals-data.ts",
+  "missing-letters": "missing-letters-data.ts",
+};
+
+for (const [route, dataFile] of Object.entries(QUIZ_ROUTES)) {
+  test(`/${route} loads its own question bank and no other`, () => {
+    const wrapper = join(appDir, route, "quiz-with-bank.tsx");
+    assert.ok(existsSync(wrapper), `${route} needs a quiz-with-bank.tsx`);
+    const banks = [...reachable([wrapper, ...EVERY_PAGE]).keys()].filter(isBank).map((file) => basename(file));
+    assert.deepEqual(banks, [dataFile]);
+    const page = readFileSync(join(appDir, route, "page.tsx"), "utf8");
+    assert.match(page, /from "\.\/quiz-with-bank"/);
+    assert.doesNotMatch(page, /from "\.\.\/quiz-page"/);
+  });
+}

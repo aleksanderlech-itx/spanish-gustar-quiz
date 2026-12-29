@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { groupLabel, QUIZ_CONFIG, quizPath, type QuizId } from "./quiz-config";
+import { groupLabel, quizPath, type QuizId } from "./quiz-meta";
+import { useQuizConfig } from "./quiz-bank-context";
+import type { QuizConfigEntry } from "./quiz-bank";
 import type { ChartRow } from "./chart-blocks";
 import { speak, speakQueue } from "./speak";
 
 /** Which group sections the chart shows, by the quiz's declared `chart.sections` (issue #151). */
-const sectionsFor = (quizId: QuizId, group?: string): string[] => {
-  const { forms, chart } = QUIZ_CONFIG[quizId];
+const sectionsFor = ({ forms, chart }: QuizConfigEntry, group?: string): string[] => {
   if (chart.sections === "shared") return [""];
   if (group && forms[group]) return [group];
   return chart.sections === "group-or-shared" ? [""] : Object.keys(forms);
@@ -17,8 +18,8 @@ const sectionsFor = (quizId: QuizId, group?: string): string[] => {
 /** With `onClose` the chart is shown inside the round's dialog, so it renders a <div>: a page has one <main>. */
 export default function VerbChart({ quizId, infinitive, onClose }: { quizId: QuizId; infinitive?: string; onClose?: () => void }) {
   const Root = onClose ? "div" : "main";
-  const quiz = QUIZ_CONFIG[quizId];
-  const infinitives = sectionsFor(quizId, infinitive);
+  const quiz = useQuizConfig(quizId);
+  const infinitives = sectionsFor(quiz, infinitive);
   const regularityFor = (group: string) => quiz.chart.regularity?.[group];
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
 

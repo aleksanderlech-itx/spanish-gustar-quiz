@@ -1,5 +1,5 @@
 import type { Question } from "./quiz-data";
-import { type QuizId } from "./quiz-config.ts";
+import type { QuizId } from "./quiz-meta.ts";
 import { findActivity, type ProgressActivityId } from "./activity-registry.ts";
 import { ruleKeyFor, type NotebookEntry } from "./notebook.ts";
 import { ruleFromSchema2Label } from "./schema-2-labels.ts";
