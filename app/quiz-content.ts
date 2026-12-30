@@ -1,5 +1,4 @@
 import type { QuizId } from "./quiz-meta";
-import { SOURCED_QUIZ_PAIRS } from "./sourced-quiz-content.ts";
 
 export type QuizExample = { es: string; en: string };
 export type QuizFaqItem = { question: string; answer: string };
@@ -10,22 +9,26 @@ export type QuizContent = {
   faq: QuizFaqItem[];
 };
 
-function sourcedExamples(ids: number[]): QuizExample[] {
+/** What a topic page shows for a quiz before its example sentences are looked up: `exampleIds` are question ids. */
+export type QuizContentSeed = Omit<QuizContent, "examples"> & { exampleIds: number[] };
+
+/** Looks the example ids up in the quiz's own sentence table, so a quiz page needs no other quiz's sentences (issue #145). */
+export function sourcedExamples(ids: number[], pairs: Record<number, { spanish: string; english: string }>): QuizExample[] {
   return ids.map((id) => {
-    const pair = SOURCED_QUIZ_PAIRS[id];
+    const pair = pairs[id];
     if (!pair) throw new Error(`Missing sourced example pair for question ${id}`);
     return { es: pair.spanish, en: pair.english };
   });
 }
 
-export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
+export const QUIZ_CONTENT: Record<QuizId, QuizContentSeed> = {
   gustar: {
     paragraphs: [
       "Gustar does not work the way most English speakers expect it to. In English you say I like coffee, so I is the subject and coffee is the object. In Spanish it flips around. Me gusta el café means something closer to coffee is pleasing to me, the coffee becomes the subject and you turn into an indirect object, marked by me, te, le, nos or les.",
       "That is why gustar shows up almost only in the third person, gusta or gustan, depending on whether the thing being liked is singular or plural. A mi hermano le gustan los perros uses gustan because perros is plural, even though the sentence is really about my brother. A handful of other verbs follow the exact same pattern: encantar, interesar, molestar, importar, faltar, quedar, doler and parecer.",
       "Once you stop asking who likes what and start asking what is the subject here, the pattern gets a lot easier. This quiz has about 150 sentences built around gustar and its relatives so you can practice spotting the subject and picking the right pronoun until it stops feeling backwards.",
     ],
-    examples: sourcedExamples([1, 2, 36, 58, 128]),
+    exampleIds: [1, 2, 36, 58, 128],
     faq: [
       {
         question: "Why does gustar work backwards in English?",
@@ -53,7 +56,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "Some adjectives actually shift meaning depending on which verb they are paired with. Ser aburrido means a person or thing is boring by nature. Estar aburrido means someone feels bored right now, a completely different idea using the same word.",
       "This quiz walks through about 150 sentences covering identity, description, location, events and changing states, with an explanation for every answer, so the pattern starts to feel familiar instead of random.",
     ],
-    examples: sourcedExamples([2001, 2002, 2009, 2015]),
+    exampleIds: [2001, 2002, 2009, 2015],
     faq: [
       {
         question: "Is there a simple rule for ser vs estar?",
@@ -82,7 +85,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "The two often show up in the same sentence. Mientras Marta preparaba la cena, sonó el teléfono uses imperfect for the ongoing action and preterite for the interruption. A useful trick is picturing imperfect as the scene and preterite as the event that happens inside it.",
       "This quiz has about 150 sentences moving between completed actions, habits, background description and interruptions, with the reasoning behind every answer, until the difference stops feeling random.",
     ],
-    examples: sourcedExamples([3001, 3002, 3007, 3008]),
+    exampleIds: [3001, 3002, 3007, 3008],
     faq: [
       {
         question: "What is the easiest way to tell preterite and imperfect apart?",
@@ -113,7 +116,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "A handful of contexts show the contrast clearly with the same verb. Trabajo por mi familia means I work for my family's sake, out of love or necessity. Trabajo para mi familia means my family's business employs me. Same verb, same object, a completely different relationship because of one preposition.",
       "This quiz has about 150 sentences covering cause, duration, exchange, means, movement, purpose, recipients, deadlines and destinations, with an explanation for every answer, until the backward-versus-forward instinct starts to feel automatic.",
     ],
-    examples: sourcedExamples([4001, 4016, 4076, 4091, 4106]),
+    exampleIds: [4001, 4016, 4076, 4091, 4106],
     faq: [
       {
         question: "What is the simplest way to choose between por and para?",
@@ -142,7 +145,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "Both kinds go before a conjugated verb (lo veo, no le escribo, lo he leído) or attach to the end of a gerund or infinitive (estoy leyéndolo, voy a comprarla). Attaching usually needs a written accent to keep the stress where it was. With two pronouns, the indirect one always goes first, and le or les turns into se before lo, la, los or las: le doy el libro becomes se lo doy, never le lo doy. Because se can mean him, her, you or them, Spanish often adds a + person to make it clear: se lo di a María.",
       "This quiz has about 150 sentences split into direct, indirect and double-pronoun items, with an explanation for every answer. Use the pronoun type filter to drill one set at a time, then mix them once the choice feels automatic.",
     ],
-    examples: sourcedExamples([5001, 5051, 5101, 5037, 5146]),
+    exampleIds: [5001, 5051, 5101, 5037, 5146],
     faq: [
       {
         question: "How do I know whether to use lo or le?",
@@ -172,7 +175,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "The past tense adds a twist. In the preterite, the moment of knowing becomes an event: supe means I found out, and conocí means I met, or saw a place for the first time. The imperfect keeps the ordinary meaning of a state: sabía means I knew, and conocía means I was acquainted with. Ayer supe la noticia and ayer conocí a tu hermana both describe something that happened, not something you already knew.",
       "This quiz has about 150 sentences split into facts, skills, people, places, familiarity and past-tense meaning, with an explanation for every answer. Use the usage filter to drill one group at a time, then mix them once the choice feels automatic.",
     ],
-    examples: sourcedExamples([6001, 6031, 6061, 6091, 6121]),
+    exampleIds: [6001, 6031, 6061, 6091, 6121],
     faq: [
       {
         question: "What is the simplest way to choose between saber and conocer?",
@@ -201,7 +204,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "Some verbs change meaning with se. Ir is to go, irse is to leave; dormir is to sleep, dormirse is to fall asleep; acordar is to agree, acordarse de is to remember; llamar is to call, llamarse is to be called. Placement matters too: the pronoun goes before a conjugated verb (no me acuerdo), or on the end of an infinitive or gerund (tengo que levantarme, está duchándose).",
       "This quiz has about 150 sentences split into daily routine, movement, emotions, meaning change, placement and idiomatic uses, with an explanation for every answer. Use the usage filter to drill one group at a time, then mix them once the pronoun comes without thinking.",
     ],
-    examples: sourcedExamples([7001, 7031, 7051, 7076, 7106, 7131]),
+    exampleIds: [7001, 7031, 7051, 7076, 7106, 7131],
     faq: [
       {
         question: "How do I know which reflexive pronoun to use?",
@@ -228,7 +231,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "Two habits keep the tense correct. First, the have of I have eaten is haber, never tener: tengo means I own. Second, haber and the participle stay together. Pronouns, no, ya and nunca all go before haber (no lo he visto, ya hemos comido), and the participle never changes for gender or number after haber.",
       "This quiz has 150 sentences split into regular -ado participles, regular -ido participles, irregular participles, haber not tener, and negatives and questions, with an explanation for every answer. Use the usage filter to drill one group at a time, then mix them once haber comes without thinking.",
     ],
-    examples: sourcedExamples([8001, 8036, 8066, 8070, 8111, 8131]),
+    exampleIds: [8001, 8036, 8066, 8070, 8111, 8131],
     faq: [
       {
         question: "When do I use the present perfect instead of the preterite?",
@@ -255,7 +258,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "Pronouns have two homes: before estar (lo estoy leyendo, me estoy duchando) or attached to the end of the gerund, which then needs a written accent (estoy leyéndolo, estoy duchándome). Pick one: the pronoun never sits between estar and the gerund, and it never appears twice.",
       "English uses -ing in places where Spanish uses the infinitive: after a preposition (antes de comer), after verbs like gustar, querer or tener que, and when the activity is a noun (nadar es sano). This quiz has about 150 sentences split into regular -ando gerunds, regular -iendo gerunds, irregular gerunds, pronoun placement, and gerund or infinitive, with an explanation for every answer.",
     ],
-    examples: sourcedExamples([9001, 9031, 9061, 9091, 9106, 9121]),
+    exampleIds: [9001, 9031, 9061, 9091, 9106, 9121],
     faq: [
       {
         question: "When do I use the present continuous instead of the simple present?",
@@ -282,7 +285,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "A condition about the past that did not happen takes si plus hubiera and the participle: si hubiera tenido tiempo, habría ido. The result is habría plus the participle. Twelve common verbs shorten their stem in the conditional: podría, tendría, haría, diría, querría, sabría, saldría, vendría, pondría, habría, cabría, valdría.",
       "The conditional also works without si, to make a request or a wish polite: ¿podrías ayudarme?, me gustaría un café, querría reservar una mesa. This quiz has about 150 sentences split into real conditions, the imperfect subjunctive, the regular conditional, irregular conditional stems, the past unreal and the polite conditional, with an explanation for every answer.",
     ],
-    examples: sourcedExamples([11002, 11026, 11076, 11101, 11116, 11131]),
+    exampleIds: [11002, 11026, 11076, 11101, 11116, 11131],
     faq: [
       {
         question: "Can I use the conditional after si?",
@@ -309,7 +312,7 @@ export const QUIZ_CONTENT: Record<QuizId, QuizContent> = {
       "A few rules do settle a lot. A written accent follows the stress: words stressed on the last syllable and ending in a vowel, n or s take one (café, avión, inglés), words stressed on the next to last syllable and ending in another consonant take one (árbol, fácil), and words stressed three syllables from the end always do (teléfono, música). Mb is always b and nv is always v. The strong rolled r between vowels is rr, and ñ is its own letter.",
       "This quiz has about 150 words, split into written accents, b or v, g or j, silent h, ll or y, c, z, qu and x, and rr or ñ, from A2 to B1. Use the spelling chart when you are stuck, and the Mistake notebook brings back the spellings you missed.",
     ],
-    examples: sourcedExamples([12001, 12025, 12036, 12047, 12067, 12129]),
+    exampleIds: [12001, 12025, 12036, 12047, 12067, 12129],
     faq: [
       {
         question: "If b and v sound the same, how do I know which one to write?",

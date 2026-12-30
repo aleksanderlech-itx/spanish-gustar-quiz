@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/ser-estar.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { SER_ESTAR_EXPLANATIONS } from "./explanations-ser-estar.ts";
 
@@ -183,7 +184,7 @@ export const SER_ESTAR_QUESTIONS: Question[] = seed.map(([id, before, after, ans
   explanation: "",
   translation: en,
   level,
-})).map(applySourcedQuestionPair).map(withItemExplanation(SER_ESTAR_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(SER_ESTAR_EXPLANATIONS));
 
 export const SER_ESTAR_FORMS: Record<string, [string, string]> = {
   "ser-estar": ["ser", "estar"],

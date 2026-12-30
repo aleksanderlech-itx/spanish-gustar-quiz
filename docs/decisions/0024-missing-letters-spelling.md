@@ -23,7 +23,7 @@ looks for the answer as a whole word, so none of it fits a blank in a word.
   are permanent: accents, b-v, g-j, silent-h, ll-y, c-z-qu-x, rr-and-ntilde.
 - **In-word blanks.** A question may set `inWord`. Its sentence is exactly
   `before + answer + after`, and `sentenceParts` returns the three parts
-  untouched. The generator and `applySourcedQuestionPair` compare the whole
+  untouched. The generator and `sourcedPairApplier` compare the whole
   sentence with its pair instead of searching for the answer as a word.
 - **Typed answers are strict.** The answer is exactly the missing letters, so
   an accent counts: ó is right, o is wrong. Matching ignores letter case only.

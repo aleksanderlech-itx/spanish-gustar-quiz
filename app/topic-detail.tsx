@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { DEFAULT_CHART_LABEL, DEFAULT_FILTER_LABEL, groupLabel, type QuizId } from "./quiz-meta";
 import { groupKeysOf } from "./quiz-bank";
@@ -11,7 +11,7 @@ import { filterQuestions, type QuizFilters } from "./quiz-logic";
 import { DEFAULT_FILTERS, readQuizFilters, writeQuizFilters } from "./quiz-filters";
 import { quizPath } from "./quiz-meta";
 import TopicExplainer from "./topic-explainer";
-import { QUIZ_CONTENT } from "./quiz-content";
+import { QUIZ_CONTENT, sourcedExamples } from "./quiz-content";
 import { ActivityChips, SkipLink } from "./activity-chrome";
 import SiteHeader from "./site-header";
 import HelpButton from "./help-modal";
@@ -24,6 +24,10 @@ const LEVELS: Array<QuizFilters["level"]> = ["all", "basic", "intermediate", "ad
  * for the default `?quiz=` state. */
 export default function TopicDetail({ quizId, standalone = false }: { quizId: QuizId; standalone?: boolean }) {
   const quiz = useQuizConfig(quizId);
+  const explainerContent = useMemo(() => {
+    const { exampleIds, ...rest } = QUIZ_CONTENT[quizId];
+    return { ...rest, examples: sourcedExamples(exampleIds, quiz.pairs) };
+  }, [quizId, quiz.pairs]);
   const filterLabel = quiz.filterLabel ?? DEFAULT_FILTER_LABEL;
   const [progress, setProgress] = useState<QuizProgress>(() => emptyQuizProgress(quiz.questions.length));
   // Start with the same defaults on the server and the first client render.
@@ -160,7 +164,7 @@ export default function TopicDetail({ quizId, standalone = false }: { quizId: Qu
         )}
       </footer>
 
-      <TopicExplainer id={quizId} content={QUIZ_CONTENT[quizId]} />
+      <TopicExplainer id={quizId} content={explainerContent} />
 
       {standalone && (
         <>

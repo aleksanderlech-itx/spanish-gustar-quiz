@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/object-pronouns.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { OBJECT_PRONOUN_EXPLANATIONS } from "./explanations-object-pronouns.ts";
 
@@ -208,7 +209,7 @@ export const OBJECT_PRONOUN_QUESTIONS: Question[] = seed.map(([id, type, before,
   translation: en,
   level,
   ...(blankHint ? { blankHint } : {}),
-})).map(applySourcedQuestionPair).map(withItemExplanation(OBJECT_PRONOUN_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(OBJECT_PRONOUN_EXPLANATIONS));
 
 /** One entry per pronoun type, so the shared "second filter" and chart can list them. */
 export const OBJECT_PRONOUN_FORMS: Record<string, [string, string]> = {

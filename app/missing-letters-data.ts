@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/missing-letters.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { MISSING_LETTERS_EXPLANATIONS } from "./explanations-missing-letters.ts";
 
@@ -197,7 +198,7 @@ export const MISSING_LETTERS_QUESTIONS: Question[] = seed.map(([id, group, befor
   translation: en,
   level,
   inWord: true,
-})).map(applySourcedQuestionPair).map(withItemExplanation(MISSING_LETTERS_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(MISSING_LETTERS_EXPLANATIONS));
 
 /** One entry per group, so the shared "second filter" can list them. */
 export const MISSING_LETTERS_FORMS: Record<MissingLettersGroup, [string, string]> = {

@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-// app/sourced-quiz-content.ts, app/sourced-flashcard-content.ts and both copies of
+// app/sourced-quiz-content.ts, app/sourced-pairs/*.ts, app/sourced-flashcard-content.ts and both copies of
 // content-attribution.csv are generated. This runs the generator in check mode, without the
 // Tatoeba corpus file, so a hand edit or a forgotten run fails here.
 test("generated content files match their sources, with no corpus file needed", () => {

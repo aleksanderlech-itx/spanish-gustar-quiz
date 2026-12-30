@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/present-perfect.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { PRESENT_PERFECT_EXPLANATIONS } from "./explanations-present-perfect.ts";
 
@@ -203,7 +204,7 @@ export const PRESENT_PERFECT_QUESTIONS: Question[] = seed.map(([id, group, befor
   translation: en,
   level,
   blankHint,
-})).map(applySourcedQuestionPair).map(withItemExplanation(PRESENT_PERFECT_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(PRESENT_PERFECT_EXPLANATIONS));
 
 /** One entry per group, so the shared "second filter" can list them. */
 export const PRESENT_PERFECT_FORMS: Record<PresentPerfectGroup, [string, string]> = {

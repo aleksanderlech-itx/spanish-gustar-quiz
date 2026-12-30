@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/preterite-imperfect.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { PRETERITE_IMPERFECT_EXPLANATIONS } from "./explanations-preterite-imperfect.ts";
 
@@ -197,7 +198,7 @@ export const PRETERITE_IMPERFECT_QUESTIONS: Question[] = templates.map((template
   translation: template.en,
   tense: template.answerTense,
   level: template.level,
-})).map(applySourcedQuestionPair).map(withItemExplanation(PRETERITE_IMPERFECT_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(PRETERITE_IMPERFECT_EXPLANATIONS));
 
 export const PRETERITE_IMPERFECT_FORMS: Record<string, [string, string]> = Object.fromEntries(
   [...new Set(templates.map((template) => template.infinitive))].map((infinitive) => [infinitive, ["preterite", "imperfect"]]),
