@@ -1,9 +1,11 @@
 import { SER_ESTAR_FORMS, SER_ESTAR_QUESTIONS } from "../ser-estar-data.ts";
 import type { ChartBlocks } from "../chart-blocks.ts";
 import type { QuizBank } from "../quiz-bank.ts";
+import { PAIRS } from "../sourced-pairs/ser-estar.ts";
 
 /** ser-estar: its question bank, forms table and reference chart. Only this quiz's page loads this file. */
 export const BANK: QuizBank = {
+  pairs: PAIRS,
   questions: SER_ESTAR_QUESTIONS,
   forms: SER_ESTAR_FORMS,
   chart: {

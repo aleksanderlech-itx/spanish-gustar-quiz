@@ -1,11 +1,13 @@
 import { SABER_CONOCER_CONJUGATIONS, SABER_CONOCER_FORMS, SABER_CONOCER_QUESTIONS } from "../saber-conocer-data.ts";
 import type { ChartBlocks } from "../chart-blocks.ts";
 import type { QuizBank } from "../quiz-bank.ts";
+import { PAIRS } from "../sourced-pairs/saber-conocer.ts";
 
 const SABER_CONOCER_VERB_LABELS = { saber: "Saber", conocer: "Conocer" } as const;
 
 /** saber-conocer: its question bank, forms table and reference chart. Only this quiz's page loads this file. */
 export const BANK: QuizBank = {
+  pairs: PAIRS,
   questions: SABER_CONOCER_QUESTIONS,
   forms: SABER_CONOCER_FORMS,
   chart: {

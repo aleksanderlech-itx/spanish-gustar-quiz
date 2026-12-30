@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/por-para.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 
 const seed = [
   // --- Duration (por) ---
@@ -196,7 +197,7 @@ export const POR_PARA_QUESTIONS: Question[] = seed.map(([id, before, after, answ
   explanation,
   translation: en,
   level,
-})).map(applySourcedQuestionPair);
+})).map(sourcedPairApplier(PAIRS));
 
 export const POR_PARA_FORMS: Record<string, [string, string]> = {
   "por-para": ["por", "para"],

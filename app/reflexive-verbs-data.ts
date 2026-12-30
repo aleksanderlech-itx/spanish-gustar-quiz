@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/reflexive-verbs.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { REFLEXIVE_VERB_EXPLANATIONS } from "./explanations-reflexive-verbs.ts";
 
@@ -200,7 +201,7 @@ export const REFLEXIVE_VERB_QUESTIONS: Question[] = seed.map(([id, usage, before
   tense,
   level,
   blankHint,
-})).map(applySourcedQuestionPair).map(withItemExplanation(REFLEXIVE_VERB_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(REFLEXIVE_VERB_EXPLANATIONS));
 
 /** One entry per usage, so the shared "second filter" can list them. */
 export const REFLEXIVE_FORMS: Record<ReflexiveUsage, [string, string]> = {

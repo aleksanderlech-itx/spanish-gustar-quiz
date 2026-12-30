@@ -43,6 +43,10 @@ const EVERY_PAGE = [
   "consent-banner.tsx", "consent-settings-button.tsx", "site-footer.tsx",
 ].map((name) => join(appDir, name));
 
+// Generated sentence tables: one per quiz in sourced-pairs/, and the all-quizzes file that joins them.
+const isSentenceTable = (file) => basename(dirname(file)) === "sourced-pairs" || basename(file) === "sourced-quiz-content.ts";
+const isQuizBankModule = (file) => basename(dirname(file)) === "quiz-banks";
+
 const isBank = (file) => {
   const name = basename(file);
   // stored-data.ts is backup and restore code, not a bank.
@@ -51,7 +55,7 @@ const isBank = (file) => {
 
 test("modules loaded on every page do not reach a question bank", () => {
   const modules = reachable(EVERY_PAGE);
-  const banks = [...modules.keys()].filter(isBank);
+  const banks = [...modules.keys()].filter((file) => isBank(file) || isSentenceTable(file) || isQuizBankModule(file));
   const chains = banks.map((bank) => {
     const chain = [];
     for (let file = bank; file; file = modules.get(file)) chain.push(basename(file));
@@ -94,6 +98,12 @@ for (const [route, dataFile] of Object.entries(QUIZ_ROUTES)) {
     assert.ok(existsSync(wrapper), `${route} needs a quiz-with-bank.tsx`);
     const banks = [...reachable([wrapper, ...EVERY_PAGE]).keys()].filter(isBank).map((file) => basename(file));
     assert.deepEqual(banks, [dataFile]);
+    // Its own bank module and its own sentence table, and nothing from another quiz.
+    const own = basename(dataFile) === "quiz-data.ts" ? "gustar.ts" : dataFile.replace(/-data\.ts$/, ".ts");
+    const modules = [...reachable([wrapper, ...EVERY_PAGE]).keys()];
+    assert.deepEqual(modules.filter(isQuizBankModule).map((file) => basename(file)), [own]);
+    assert.deepEqual(modules.filter((file) => basename(dirname(file)) === "sourced-pairs").map((file) => basename(file)), [own]);
+    assert.ok(!modules.some((file) => basename(file) === "sourced-quiz-content.ts"));
     const page = readFileSync(join(appDir, route, "page.tsx"), "utf8");
     assert.match(page, /from "\.\/quiz-with-bank"/);
     assert.doesNotMatch(page, /from "\.\.\/quiz-page"/);

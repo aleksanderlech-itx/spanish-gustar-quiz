@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/present-continuous.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { PRESENT_CONTINUOUS_EXPLANATIONS } from "./explanations-present-continuous.ts";
 
@@ -205,7 +206,7 @@ export const PRESENT_CONTINUOUS_QUESTIONS: Question[] = seed.map(([id, group, be
   translation: en,
   level,
   blankHint,
-})).map(applySourcedQuestionPair).map(withItemExplanation(PRESENT_CONTINUOUS_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(PRESENT_CONTINUOUS_EXPLANATIONS));
 
 /** One entry per group, so the shared "second filter" can list them. */
 export const PRESENT_CONTINUOUS_FORMS: Record<PresentContinuousGroup, [string, string]> = {

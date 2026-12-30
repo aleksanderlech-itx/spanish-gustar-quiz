@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/conditionals.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { CONDITIONALS_EXPLANATIONS } from "./explanations-conditionals.ts";
 import { IRREGULAR_CONDITIONAL_STEMS } from "./conditionals-stems.ts";
@@ -219,7 +220,7 @@ export const CONDITIONALS_QUESTIONS: Question[] = seed.map(([id, group, before, 
   translation: en,
   level,
   blankHint,
-})).map(applySourcedQuestionPair).map(withItemExplanation(CONDITIONALS_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(CONDITIONALS_EXPLANATIONS));
 
 /** One entry per group, so the shared "second filter" can list them. */
 export const CONDITIONALS_FORMS: Record<ConditionalsGroup, [string, string]> = {

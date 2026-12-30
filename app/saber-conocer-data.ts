@@ -1,5 +1,6 @@
 import type { Question } from "./quiz-data";
-import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
+import { PAIRS } from "./sourced-pairs/saber-conocer.ts";
+import { sourcedPairApplier } from "./sourced-pair.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { SABER_CONOCER_EXPLANATIONS } from "./explanations-saber-conocer.ts";
 
@@ -197,7 +198,7 @@ export const SABER_CONOCER_QUESTIONS: Question[] = seed.map(([id, usage, before,
   level,
   // The usage label would give the answer away, so the blank shows both verbs instead.
   blankHint: "saber / conocer",
-})).map(applySourcedQuestionPair).map(withItemExplanation(SABER_CONOCER_EXPLANATIONS));
+})).map(sourcedPairApplier(PAIRS)).map(withItemExplanation(SABER_CONOCER_EXPLANATIONS));
 
 /** One entry per usage, so the shared "second filter" can list them. */
 export const SABER_CONOCER_FORMS: Record<SaberConocerUsage, [string, string]> = {

@@ -1,6 +1,7 @@
 import type { QuizMetaEntry } from "./quiz-meta.ts";
 import type { ChartBlocks } from "./chart-blocks.ts";
 import type { Question } from "./quiz-data";
+import type { SourcedPair } from "./sourced-pair.ts";
 
 /**
  * A quiz's reference chart (issue #151). `sections`: "shared" is one section for the whole topic; "group" is
@@ -18,6 +19,8 @@ export type ChartSpec = {
 /** The heavy part of a quiz: its question bank, forms table and reference chart. One module per quiz in `quiz-banks/`. */
 export type QuizBank = {
   questions: Question[];
+  /** The quiz's sourced sentence pairs by question id (app/sourced-pairs/): its example sentences come from here. */
+  pairs: Record<number, SourcedPair>;
   forms: Record<string, [string, string]>;
   chart: ChartSpec;
 };
