@@ -2,6 +2,7 @@ import type { Question } from "./quiz-data";
 import { applySourcedQuestionPair } from "./sourced-quiz-content.ts";
 import { withItemExplanation } from "./item-explanation.ts";
 import { CONDITIONALS_EXPLANATIONS } from "./explanations-conditionals.ts";
+import { IRREGULAR_CONDITIONAL_STEMS } from "./conditionals-stems.ts";
 
 /**
  * Subtopic groups. They double as the topic's "Usage" filter values and the Mistake notebook chips
@@ -11,11 +12,7 @@ import { CONDITIONALS_EXPLANATIONS } from "./explanations-conditionals.ts";
 export const CONDITIONALS_GROUPS = ["real-condition", "imperfect-subjunctive", "regular-conditional", "irregular-conditional", "past-unreal", "polite-conditional"] as const;
 export type ConditionalsGroup = (typeof CONDITIONALS_GROUPS)[number];
 
-/** The twelve verbs with an irregular stem in the future and the conditional. */
-export const IRREGULAR_CONDITIONAL_STEMS: Record<string, string> = {
-  poder: "podr", tener: "tendr", hacer: "har", decir: "dir", querer: "querr", saber: "sabr",
-  salir: "saldr", venir: "vendr", poner: "pondr", haber: "habr", caber: "cabr", valer: "valdr",
-};
+export { IRREGULAR_CONDITIONAL_STEMS };
 
 type Seed = readonly [
   /** Permanent question id. Never reuse or renumber: stored progress points at it. */

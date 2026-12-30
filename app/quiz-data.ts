@@ -46,7 +46,7 @@ export type GustarQuestion = Question & {
   isActivity: boolean;
 };
 
-export const isGustarQuestion = (question: Question): question is GustarQuestion => "objectPronoun" in question;
+export { isGustarQuestion } from "./question-kinds.ts";
 
 const PRONOUNS = ["me", "te", "le", "nos", "les"];
 

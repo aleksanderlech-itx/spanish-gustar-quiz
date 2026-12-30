@@ -1,5 +1,6 @@
-import { isGustarQuestion, type Question } from "./quiz-data.ts";
-import { groupLabel, type QuizId } from "./quiz-config.ts";
+import { isGustarQuestion } from "./question-kinds.ts";
+import type { Question } from "./quiz-data.ts";
+import { groupLabel, type QuizId } from "./quiz-meta.ts";
 import type { QuizResult } from "./quiz-logic";
 
 export type RecentRound = { quizTitle: string; date: string; percent: number; mode?: "regular" | "review" };

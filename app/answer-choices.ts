@@ -1,4 +1,4 @@
-import { type Question } from "./quiz-data";
+import type { Question } from "./quiz-data";
 
 export const shuffle = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5);
 

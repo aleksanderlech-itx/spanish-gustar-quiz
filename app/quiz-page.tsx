@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { type QuizId } from "./quiz-config";
+import type { QuizId } from "./quiz-meta";
 import TopicDetail from "./topic-detail";
 import Round from "./round";
 import VerbChart from "./verb-chart";

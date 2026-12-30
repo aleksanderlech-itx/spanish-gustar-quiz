@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "../site-config";
 import { QUIZ_CONTENT } from "../quiz-content";
-import QuizPage from "../quiz-page";
+import QuizWithBank from "./quiz-with-bank";
 
 const TITLE = "Por vs Para Quiz - Free Spanish Practice";
 const DESCRIPTION =
@@ -52,7 +52,7 @@ export default function PorParaQuizPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <QuizPage quizId="por-para" />
+      <QuizWithBank />
     </>
   );
 }

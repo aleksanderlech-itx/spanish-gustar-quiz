@@ -1,4 +1,4 @@
-import type { QuizId } from "./quiz-config";
+import type { QuizId } from "./quiz-meta";
 import { SOURCED_QUIZ_PAIRS } from "./sourced-quiz-content.ts";
 
 export type QuizExample = { es: string; en: string };
